@@ -1,0 +1,17 @@
+{
+  "name": "formroom",
+  "description": "Turn a short design interview into three working directions, a client-reviewed moodboard and an approved landing page.",
+  "version": "1.0.0",
+  "author": {
+    "name": "kyzdes"
+  },
+  "homepage": "https://kyzdes.github.io/formroom/",
+  "repository": "https://github.com/kyzdes/formroom",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "landing-page",
+    "moodboard",
+    "art-direction"
+  ]
+}

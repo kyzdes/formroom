@@ -1,0 +1,4381 @@
+{
+  "briefs": 60,
+  "directions": 180,
+  "published": 54,
+  "series": [
+    {
+      "name": "Luma 02",
+      "category": "Предметный бренд",
+      "product": "Design a responsive launch page for a fictional rechargeable reading lamp named Luma 02.",
+      "interaction": "Try the light",
+      "states": [
+        [
+          "daylight",
+          "Дневной"
+        ],
+        [
+          "amber",
+          "Янтарный"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Предметная съёмка",
+          "composition": "studio",
+          "visualDecision": "Боковой свет, алюминий и книга на тёмном дубе.",
+          "directionPrompt": "Place the lamp on the right two thirds of the frame against a charcoal wall, on an oak desk. Keep the entire head and the illuminated page visible. Raking light from the left should reveal one narrow highlight on the aluminium. Place the headline low on the left. On mobile, show the whole lamp and book above the action."
+        },
+        {
+          "name": "Редакционный разворот",
+          "composition": "editorial",
+          "visualDecision": "Общий план у окна и крупная деталь читаются как две фотографии журнала.",
+          "directionPrompt": "Use a cream editorial spread with a large serif headline. On the left show a wide photograph of a reading desk at dusk. On the right show the same lamp lighting a page in close-up, with a short caption under it. Put the primary action beside the close-up. Update the light in both images. On mobile, show the close-up, the action and then the wide photograph."
+        },
+        {
+          "name": "Чертёж света",
+          "composition": "drawing",
+          "visualDecision": "Вид сбоку показывает траекторию луча и освещённую страницу.",
+          "directionPrompt": "Draw the lamp in side elevation on a graphite field. Show the hinge, head and beam as fine lines, and place two small labels outside the silhouette. The open book is the target of the beam. In Daylight use a cool beam and in Amber use a warm beam. Preserve the geometry. Put the warm or cool patch on the page itself. On mobile, keep the diagram above a full-width control."
+        }
+      ],
+      "selectedDirection": "Предметная съёмка",
+      "story-heading": "One more chapter.",
+      "offer-heading": "A place beside your book."
+    },
+    {
+      "name": "Margem Oficina",
+      "category": "Архитектурное бюро",
+      "product": "Design a responsive portfolio for the fictional Portuguese architecture practice Margem Oficina.",
+      "interaction": "View project",
+      "states": [
+        [
+          "tide",
+          "Tide House"
+        ],
+        [
+          "clay",
+          "Clay Court"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Кинопанорама",
+          "composition": "cinema",
+          "visualDecision": "Фотография во всю ширину, название поверх ландшафта и монтажная полоса проектов.",
+          "directionPrompt": "Fill the first view with an edge-to-edge architectural photograph. Keep the building clearly visible to the right and put the large white headline into the quieter left side. Set the studio name in the upper margin. Anchor a dark project strip, both names and the dossier action below the photograph. Keep the scene and text legible over the courtyard as well as the coast."
+        },
+        {
+          "name": "Каталог бюро",
+          "composition": "index",
+          "visualDecision": "Крупный набор, кирпично-красная метка и архивная фотография с полями.",
+          "directionPrompt": "Build a Swiss-influenced printed project index on off-white stock. Set the shared headline at poster scale in a compact sans serif. Put a numbered two-project register on the left, with a brick-red marker for the selected row, and a generous inset photograph on the right. Use a location and year caption directly beneath it. Opening the dossier should feel like opening a catalog entry. On mobile put the register before the photograph."
+        },
+        {
+          "name": "Проектное досье",
+          "composition": "plan",
+          "visualDecision": "План на кобальтовом поле и небольшая фотография сопоставляют пространство и материал.",
+          "directionPrompt": "Use a cobalt drafting sheet as the primary view. Draw a readable diagrammatic floor plan in white for each project, with thicker wall lines, fine furniture, openings, a north arrow and two meaningful space labels. Tide House has a linear living wing facing a terrace. Clay Court turns inward around the central patio and pool. Add a small photographic material view. Changing projects must swap the plan, photograph and dossier facts together."
+        }
+      ],
+      "selectedDirection": "Кинопанорама",
+      "story-heading": "Where a house meets the ground.",
+      "offer-heading": "Tell us about your ground."
+    },
+    {
+      "name": "Spool",
+      "category": "Веб-приложение",
+      "product": "Design and implement Spool, a responsive browser mixer for the original 32-second ambient loop “Low Water”.",
+      "interaction": "Mix and download",
+      "states": [
+        [
+          "on",
+          "Включён"
+        ],
+        [
+          "off",
+          "Без баса"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Катушечная дека",
+          "composition": "tape",
+          "visualDecision": "Две катушки, тёплая приборная панель и механические клавиши.",
+          "directionPrompt": "Frame the mixer as a 1970s portable reel-to-reel deck, using bone enamel, dark tape, two large punched reels and rust-orange transport controls. The reels turn only during playback. Show the time in a dark instrument window and the three stem switches on the lower fascia. Keep the controls touch-friendly and honor reduced motion."
+        },
+        {
+          "name": "Многодорожечный редактор",
+          "composition": "tracks",
+          "visualDecision": "Три реальные формы волны стоят на одной шкале времени.",
+          "directionPrompt": "Use an ink-blue digital audio workspace. Draw the three real waveforms as distinct broad cyan, violet and yellow-green tracks on a shared 0–32 second timeline. Give each row its own labeled mute control. A white playhead traverses all lanes in sync with the sound and pauses in place. Desaturate a muted track. On mobile keep the full timeline visible without horizontal scrolling."
+        },
+        {
+          "name": "Обложка пластинки",
+          "composition": "sleeve",
+          "visualDecision": "Красное солнце, типографика конверта и управление в списке дорожек.",
+          "directionPrompt": "Compose the mixer like an independent record sleeve. Use a square analogue photograph of a red sun over blue-black tidal water as cover art. Pair it with very large condensed type, warm uncoated paper, a simple track listing and understated switches. Put Play and elapsed time next to the title. Expose the three mute states visibly even when the audio is paused. Stack the cover above the controls on mobile."
+        }
+      ],
+      "selectedDirection": "Обложка пластинки",
+      "story-heading": "The space between the chimes.",
+      "offer-heading": "Cut your own copy."
+    },
+    {
+      "name": "Adora",
+      "category": "Бизнес",
+      "product": "Adora publishes generation, installed capacity and operating results for its wind and solar portfolio.",
+      "interaction": "Open report",
+      "states": [
+        [
+          "a",
+          "2025"
+        ],
+        [
+          "b",
+          "2024"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Ветровой горизонт",
+          "composition": "wide",
+          "visualDecision": "Линия ветряков держит горизонт за заголовком.",
+          "directionPrompt": "Treatment: Offshore horizon. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #102e35, #e8f2eb, #168276. Label the control “Reporting year” and make the change from FY 2025 to FY 2024 immediately visible. Let the wind turbines trace a horizon behind the headline."
+        },
+        {
+          "name": "Год в цифрах",
+          "composition": "board",
+          "visualDecision": "Выработка и мощность стоят отдельными строками рядом с площадкой.",
+          "directionPrompt": "Treatment: Generation ledger. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #102e35, #e8f2eb, #168276. Label the control “Reporting year” and make the change from FY 2025 to FY 2024 immediately visible. Stack generation and capacity alongside the site photograph."
+        },
+        {
+          "name": "Полевой отчёт",
+          "composition": "folio",
+          "visualDecision": "Широкое фото станции открывает годовой отчёт.",
+          "directionPrompt": "Treatment: Field annual. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #102e35, #e8f2eb, #168276. Label the control “Reporting year” and make the change from FY 2025 to FY 2024 immediately visible. Open the annual report with a wide site photograph."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "FY 2025",
+          "facts": [
+            [
+              "Generation",
+              "4.8 TWh"
+            ],
+            [
+              "Capacity",
+              "2.4 GW"
+            ],
+            [
+              "Availability",
+              "96%"
+            ]
+          ]
+        },
+        {
+          "state": "FY 2024",
+          "facts": [
+            [
+              "Generation",
+              "4.2 TWh"
+            ],
+            [
+              "Capacity",
+              "2.1 GW"
+            ],
+            [
+              "Availability",
+              "94%"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Год в цифрах",
+      "story-heading": "The first full year offshore.",
+      "offer-heading": "Take the annual figures."
+    },
+    {
+      "name": "Beans",
+      "category": "Технологии",
+      "product": "Beans is an independent AI studio investigating efficient language and vision models. The research sections contain animated ordered dithering.",
+      "interaction": "Read research note",
+      "states": [
+        [
+          "a",
+          "Язык"
+        ],
+        [
+          "b",
+          "Зрение"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Швейцарский указатель",
+          "composition": "index",
+          "visualDecision": "Названия исследований стоят в нумерованном реестре.",
+          "directionPrompt": "Treatment: Swiss programme index. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #272a29, #f0f0e9, #c54c36. Label the control “Research programme” and make the change from Language to Vision immediately visible. Set the programmes in a numbered typographic register."
+        },
+        {
+          "name": "Растровая лаборатория",
+          "composition": "plate",
+          "visualDecision": "Точки собирают изображение исследовательского сигнала.",
+          "directionPrompt": "Treatment: Raster research sheet. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #272a29, #f0f0e9, #c54c36. Label the control “Research programme” and make the change from Language to Vision immediately visible. Use a fine dot field to reveal the research signal."
+        },
+        {
+          "name": "Наборная афиша",
+          "composition": "poster",
+          "visualDecision": "Короткий заголовок набран как афиша лаборатории.",
+          "directionPrompt": "Treatment: Typographic broadside. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #272a29, #f0f0e9, #c54c36. Label the control “Research programme” and make the change from Language to Vision immediately visible. Turn the studio statement into condensed display type."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Language",
+          "facts": [
+            [
+              "Focus",
+              "Language"
+            ],
+            [
+              "Model",
+              "Bean S"
+            ],
+            [
+              "Study",
+              "Token efficiency"
+            ]
+          ]
+        },
+        {
+          "state": "Vision",
+          "facts": [
+            [
+              "Focus",
+              "Vision"
+            ],
+            [
+              "Model",
+              "Bean V"
+            ],
+            [
+              "Study",
+              "Patch sampling"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Швейцарский указатель",
+      "story-heading": "What fits on the smaller bench?",
+      "offer-heading": "Take a model card to the bench."
+    },
+    {
+      "name": "Elbow Works",
+      "category": "Предметы",
+      "product": "A compact two-finger desktop arm picks and places small parts at a workbench.",
+      "interaction": "Add arm to bag",
+      "states": [
+        [
+          "a",
+          "Сложен"
+        ],
+        [
+          "b",
+          "Развёрнут"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Стенд прототипа",
+          "composition": "stage",
+          "visualDecision": "Манипулятор целиком виден на студийном стенде.",
+          "directionPrompt": "Treatment: Workbench specimen. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #302523, #f3e8da, #ba613c. Label the control “Arm position” and make the change from Folded to Extended immediately visible. Show the full articulated arm on a studio bench."
+        },
+        {
+          "name": "Кинематика захвата",
+          "composition": "plate",
+          "visualDecision": "Ломаная линия связывает шарниры и рабочую точку.",
+          "directionPrompt": "Treatment: Reach diagram. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #302523, #f3e8da, #ba613c. Label the control “Arm position” and make the change from Folded to Extended immediately visible. Draw the hinges and gripper as a labelled reach diagram."
+        },
+        {
+          "name": "Промышленный плакат",
+          "composition": "poster",
+          "visualDecision": "Белый корпус сопоставлен с крупным цветовым полем.",
+          "directionPrompt": "Treatment: Industrial campaign. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #302523, #f3e8da, #ba613c. Label the control “Arm position” and make the change from Folded to Extended immediately visible. Pair the white shell with a broad industrial colour block."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Folded",
+          "facts": [
+            [
+              "Reach",
+              "420 mm"
+            ],
+            [
+              "Payload",
+              "350 g"
+            ],
+            [
+              "Price",
+              "€480"
+            ]
+          ]
+        },
+        {
+          "state": "Extended",
+          "facts": [
+            [
+              "Reach",
+              "420 mm"
+            ],
+            [
+              "Gripper",
+              "Two fingers"
+            ],
+            [
+              "Price",
+              "€480"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Промышленный плакат",
+      "story-heading": "A second hand for a small part.",
+      "offer-heading": "Make room for the arm."
+    },
+    {
+      "name": "Strata Bureau",
+      "category": "Предметы",
+      "product": "A print studio turns sketches into tactile FDM prototypes. Compare a pleated vessel with an open lattice sample.",
+      "interaction": "Request a print",
+      "states": [
+        [
+          "a",
+          "Складка"
+        ],
+        [
+          "b",
+          "Решётка"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Матовое изделие",
+          "composition": "stage",
+          "visualDecision": "Скользящий свет проявляет рёбра печатной формы.",
+          "directionPrompt": "Treatment: Matte specimen. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #322039, #f2e9f0, #955b9a. Label the control “Sample” and make the change from Pleat to Lattice immediately visible. Use grazing light to reveal the printed ribs."
+        },
+        {
+          "name": "Полка образцов",
+          "composition": "contact",
+          "visualDecision": "Образец и фактуру слоёв можно рассмотреть рядом.",
+          "directionPrompt": "Treatment: Sample shelf. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #322039, #f2e9f0, #955b9a. Label the control “Sample” and make the change from Pleat to Lattice immediately visible. Place the sample and its layer texture side by side."
+        },
+        {
+          "name": "Журнал слоёв",
+          "composition": "folio",
+          "visualDecision": "Складки сосуда читаются на широкой фотографии.",
+          "directionPrompt": "Treatment: Layer journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #322039, #f2e9f0, #955b9a. Label the control “Sample” and make the change from Pleat to Lattice immediately visible. Give the pleated vessel a wide image with a short caption."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Pleat",
+          "facts": [
+            [
+              "Technique",
+              "FDM"
+            ],
+            [
+              "Layer",
+              "0.20 mm"
+            ],
+            [
+              "Sample",
+              "Pleat 01"
+            ]
+          ]
+        },
+        {
+          "state": "Lattice",
+          "facts": [
+            [
+              "Technique",
+              "FDM"
+            ],
+            [
+              "Layer",
+              "0.16 mm"
+            ],
+            [
+              "Sample",
+              "Lattice 02"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Матовое изделие",
+      "story-heading": "A fold you can feel with a thumbnail.",
+      "offer-heading": "Start with a section."
+    },
+    {
+      "name": "North Signal",
+      "category": "Технологии",
+      "product": "A defence technology studio studies environmental sensing and equipment reliability. Its orange-and-black Swiss issue notes use animated halftones only inside research sections.",
+      "interaction": "Open field note",
+      "states": [
+        [
+          "a",
+          "Побережье"
+        ],
+        [
+          "b",
+          "Нагорье"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Чёрно-оранжевый реестр",
+          "composition": "index",
+          "visualDecision": "Полевые записи организованы по среде испытания.",
+          "directionPrompt": "Treatment: Black-orange register. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #1f2020, #eae6dd, #f3853f. Label the control “Systems research” and make the change from Coast to Highland immediately visible. Index the field notes by test environment."
+        },
+        {
+          "name": "Полевой растр",
+          "composition": "plate",
+          "visualDecision": "Оранжевые точки описывают условия полевых испытаний.",
+          "directionPrompt": "Treatment: Field halftone. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #1f2020, #eae6dd, #f3853f. Label the control “Systems research” and make the change from Coast to Highland immediately visible. Use orange dot density to depict changing field conditions."
+        },
+        {
+          "name": "Швейцарский лист",
+          "composition": "poster",
+          "visualDecision": "Крупный шрифт и чёрное поле держат строгую сетку.",
+          "directionPrompt": "Treatment: Swiss field bulletin. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #1f2020, #eae6dd, #f3853f. Label the control “Systems research” and make the change from Coast to Highland immediately visible. Anchor the grid with condensed type and a black ground."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Coast",
+          "facts": [
+            [
+              "Study",
+              "Shoreline"
+            ],
+            [
+              "Period",
+              "12 weeks"
+            ],
+            [
+              "Material",
+              "Sealed enclosure"
+            ]
+          ]
+        },
+        {
+          "state": "Highland",
+          "facts": [
+            [
+              "Study",
+              "Upland"
+            ],
+            [
+              "Period",
+              "8 weeks"
+            ],
+            [
+              "Material",
+              "Insulated sleeve"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Полевой растр",
+      "story-heading": "The notebook that stayed dry.",
+      "offer-heading": "Take a station notebook."
+    },
+    {
+      "name": "Lilt Wallet",
+      "category": "Приложения",
+      "product": "Preview a fictional crypto on-ramp and off-ramp. Choose a token and change the amount to see an illustrative quote in a frosted mobile wallet.",
+      "interaction": "Preview exchange",
+      "states": [
+        [
+          "a",
+          "Купить"
+        ],
+        [
+          "b",
+          "Продать"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Стеклянный кошелёк",
+          "composition": "pocket",
+          "visualDecision": "Сумма и токен помещаются в двух матовых строках.",
+          "directionPrompt": "Treatment: Frosted pocket wallet. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #183045, #eaf3f7, #75adc8. Label the control “Direction” and make the change from Buy to Sell immediately visible. Put the amount and token in two frosted rows."
+        },
+        {
+          "name": "Пульт обмена",
+          "composition": "instrument",
+          "visualDecision": "Пересчёт котировки занимает центр светлого пульта.",
+          "directionPrompt": "Treatment: Exchange console. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #183045, #eaf3f7, #75adc8. Label the control “Direction” and make the change from Buy to Sell immediately visible. Make the recalculated quote the centre of the light console."
+        },
+        {
+          "name": "Билет котировки",
+          "composition": "board",
+          "visualDecision": "Курс, сумма и комиссия читаются как квитанция.",
+          "directionPrompt": "Treatment: Quote slip. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #183045, #eaf3f7, #75adc8. Label the control “Direction” and make the change from Buy to Sell immediately visible. Align rate, amount and fee like a transaction slip."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Buy",
+          "facts": [
+            [
+              "Asset",
+              "ETH"
+            ],
+            [
+              "Rate",
+              "$2,400"
+            ],
+            [
+              "Fee",
+              "0.8%"
+            ]
+          ]
+        },
+        {
+          "state": "Sell",
+          "facts": [
+            [
+              "Asset",
+              "ETH"
+            ],
+            [
+              "Rate",
+              "$2,400"
+            ],
+            [
+              "Fee",
+              "0.8%"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Пульт обмена",
+      "story-heading": "What the fee takes from a round number.",
+      "offer-heading": "Keep the quote you just made."
+    },
+    {
+      "name": "Counterform",
+      "category": "Культура",
+      "product": "An independent branding studio working across packaging and printed identities. Explore the system behind each commission.",
+      "interaction": "Open identity case",
+      "states": [
+        [
+          "a",
+          "Parcel"
+        ],
+        [
+          "b",
+          "Resonance"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Плакатная айдентика",
+          "composition": "poster",
+          "visualDecision": "Цветовая плашка продолжает графику печатного кейса.",
+          "directionPrompt": "Treatment: Identity poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #17294b, #edf0f7, #436bc3. Label the control “Identity” and make the change from Parcel to Resonance immediately visible. Extend the printed identity into the poster colour block."
+        },
+        {
+          "name": "Стол проб",
+          "composition": "contact",
+          "visualDecision": "Упаковка, печать и детали собраны на одном листе.",
+          "directionPrompt": "Treatment: Proofing table. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #17294b, #edf0f7, #436bc3. Label the control “Identity” and make the change from Parcel to Resonance immediately visible. Gather packaging, print and detail shots on one proof sheet."
+        },
+        {
+          "name": "Реестр знаков",
+          "composition": "index",
+          "visualDecision": "Выбранный клиент выделен в коротком списке кейсов.",
+          "directionPrompt": "Treatment: Mark register. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #17294b, #edf0f7, #436bc3. Label the control “Identity” and make the change from Parcel to Resonance immediately visible. Highlight the selected client in the case register."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Parcel",
+          "facts": [
+            [
+              "Client",
+              "Parcel"
+            ],
+            [
+              "Scope",
+              "Packaging"
+            ],
+            [
+              "Year",
+              "2025"
+            ]
+          ]
+        },
+        {
+          "state": "Resonance",
+          "facts": [
+            [
+              "Client",
+              "Resonance"
+            ],
+            [
+              "Scope",
+              "Print identity"
+            ],
+            [
+              "Year",
+              "2024"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Плакатная айдентика",
+      "story-heading": "The parcel that became the proof.",
+      "offer-heading": "Bring the thing that gets printed."
+    },
+    {
+      "name": "Marea Optics",
+      "category": "Магазины",
+      "product": "A small Miami Beach eyewear shop curates acetate frames in coastal colours.",
+      "interaction": "Add frame to bag",
+      "states": [
+        [
+          "a",
+          "Медовая"
+        ],
+        [
+          "b",
+          "Лагуна"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Полдень в Майами",
+          "composition": "wide",
+          "visualDecision": "Солнечная тень подчёркивает цвет ацетатной оправы.",
+          "directionPrompt": "Treatment: Miami noon. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #3d2129, #f8e6e6, #b65769. Label the control “Frame” and make the change from Honey Oval to Lagoon Square immediately visible. Use a hard coastal shadow to reveal the acetate colour."
+        },
+        {
+          "name": "Оптический журнал",
+          "composition": "folio",
+          "visualDecision": "Оправа и подпись образуют журнальный разворот.",
+          "directionPrompt": "Treatment: Optical journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #3d2129, #f8e6e6, #b65769. Label the control “Frame” and make the change from Honey Oval to Lagoon Square immediately visible. Pair the frame photograph with a fashion-editorial caption."
+        },
+        {
+          "name": "Лоток оправ",
+          "composition": "contact",
+          "visualDecision": "Общий вид оправы дополнен деталями дужки и шарнира.",
+          "directionPrompt": "Treatment: Frame tray. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #3d2129, #f8e6e6, #b65769. Label the control “Frame” and make the change from Honey Oval to Lagoon Square immediately visible. Show the frame beside its temple and hinge details."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Honey Oval",
+          "facts": [
+            [
+              "Material",
+              "Acetate"
+            ],
+            [
+              "Width",
+              "136 mm"
+            ],
+            [
+              "Price",
+              "$155"
+            ]
+          ]
+        },
+        {
+          "state": "Lagoon Square",
+          "facts": [
+            [
+              "Material",
+              "Acetate"
+            ],
+            [
+              "Width",
+              "140 mm"
+            ],
+            [
+              "Price",
+              "$165"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Лоток оправ",
+      "story-heading": "A frame for the walk back.",
+      "offer-heading": "Which pair is yours?"
+    },
+    {
+      "name": "Areia Mission",
+      "category": "Технологии",
+      "product": "An editorial Mars mission atlas connects orbital reconnaissance and close surface observations.",
+      "interaction": "Open mission log",
+      "states": [
+        [
+          "a",
+          "Хребет"
+        ],
+        [
+          "b",
+          "Кратер"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Панорама поверхности",
+          "composition": "wide",
+          "visualDecision": "Красный рельеф Марса занимает весь первый кадр.",
+          "directionPrompt": "Treatment: Surface panorama. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #38201d, #f1dfcc, #bd5b3e. Label the control “Terrain” and make the change from Ridge to Crater immediately visible. Let the red Martian terrain fill the opening frame."
+        },
+        {
+          "name": "Журнал миссии",
+          "composition": "index",
+          "visualDecision": "Номер наблюдения и местность читаются как запись миссии.",
+          "directionPrompt": "Treatment: Mission register. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #38201d, #f1dfcc, #bd5b3e. Label the control “Terrain” and make the change from Ridge to Crater immediately visible. Set the terrain and observation facts like a mission entry."
+        },
+        {
+          "name": "Орбитальный атлас",
+          "composition": "plate",
+          "visualDecision": "Трасса наблюдения наложена на контурную карту.",
+          "directionPrompt": "Treatment: Orbital atlas. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #38201d, #f1dfcc, #bd5b3e. Label the control “Terrain” and make the change from Ridge to Crater immediately visible. Trace the survey traverse across a contour diagram."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Ridge",
+          "facts": [
+            [
+              "Region",
+              "Aeolis"
+            ],
+            [
+              "Sol",
+              "146"
+            ],
+            [
+              "Observation",
+              "Surface relief"
+            ]
+          ]
+        },
+        {
+          "state": "Crater",
+          "facts": [
+            [
+              "Region",
+              "Isidis"
+            ],
+            [
+              "Sol",
+              "183"
+            ],
+            [
+              "Observation",
+              "Impact basin"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Орбитальный атлас",
+      "story-heading": "Two ways to read red ground.",
+      "offer-heading": "File a surface observation."
+    },
+    {
+      "name": "Calmly",
+      "category": "Приложения",
+      "product": "A desktop wellness dashboard brings fictional activity, recovery, training and nutrition measurements into one place.",
+      "interaction": "View day summary",
+      "states": [
+        [
+          "a",
+          "Сегодня"
+        ],
+        [
+          "b",
+          "Вчера"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Сводка дня",
+          "composition": "board",
+          "visualDecision": "Шаги, сон и питание собраны в дневную сводку.",
+          "directionPrompt": "Treatment: Daily overview. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Day” and make the change from Today to Yesterday immediately visible. Bring steps, sleep and nutrition into a daily overview."
+        },
+        {
+          "name": "Панель показателей",
+          "composition": "instrument",
+          "visualDecision": "Штриховой график настроения занимает верхнюю тёмную карту.",
+          "directionPrompt": "Treatment: Monitoring console. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Day” and make the change from Today to Yesterday immediately visible. Let the mood barcode span the top dark card."
+        },
+        {
+          "name": "Вертикальный обход",
+          "composition": "pocket",
+          "visualDecision": "Карты дня умещаются в узком окне приложения.",
+          "directionPrompt": "Treatment: Vertical rounds. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Day” and make the change from Today to Yesterday immediately visible. Fit the day’s metric cards into a narrower workspace."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Today",
+          "facts": [
+            [
+              "Steps",
+              "8,240"
+            ],
+            [
+              "Sleep",
+              "86%"
+            ],
+            [
+              "Energy",
+              "1,860 kcal"
+            ]
+          ]
+        },
+        {
+          "state": "Yesterday",
+          "facts": [
+            [
+              "Steps",
+              "6,810"
+            ],
+            [
+              "Sleep",
+              "79%"
+            ],
+            [
+              "Energy",
+              "1,640 kcal"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Вертикальный обход",
+      "story-heading": "The walk that disappears in a weekly total.",
+      "offer-heading": "Keep a note beside the numbers."
+    },
+    {
+      "name": "Needle Library",
+      "category": "Культура",
+      "product": "An independent vinyl selection for readers of Haruki Murakami, with original jazz-inspired audio studies and record sleeves.",
+      "interaction": "Play",
+      "states": [
+        [
+          "a",
+          "Ночной джаз"
+        ],
+        [
+          "b",
+          "Дождь"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Виниловый конверт",
+          "composition": "stage",
+          "visualDecision": "Виниловый конверт остаётся главным объектом проигрывателя.",
+          "directionPrompt": "Treatment: Record jacket. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #332b20, #f1e9d8, #d99435. Label the control “Record” and make the change from After Dark to Blue Rain immediately visible. Keep the vinyl jacket as the player’s focal object."
+        },
+        {
+          "name": "Ночная дека",
+          "composition": "instrument",
+          "visualDecision": "Клавиши и время стоят рядом с выбранной пластинкой.",
+          "directionPrompt": "Treatment: Night deck. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #332b20, #f1e9d8, #d99435. Label the control “Record” and make the change from After Dark to Blue Rain immediately visible. Put the transport and time readout next to the selected record."
+        },
+        {
+          "name": "Записки слушателя",
+          "composition": "folio",
+          "visualDecision": "Подпись к обложке вводит историю ночного прослушивания.",
+          "directionPrompt": "Treatment: Listener notes. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #332b20, #f1e9d8, #d99435. Label the control “Record” and make the change from After Dark to Blue Rain immediately visible. Frame the sleeve with a late-night listening note."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "After Dark",
+          "facts": [
+            [
+              "Side",
+              "A"
+            ],
+            [
+              "Tempo",
+              "72 bpm"
+            ],
+            [
+              "Session",
+              "After Dark"
+            ]
+          ]
+        },
+        {
+          "state": "Blue Rain",
+          "facts": [
+            [
+              "Side",
+              "B"
+            ],
+            [
+              "Tempo",
+              "84 bpm"
+            ],
+            [
+              "Session",
+              "Blue Rain"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Виниловый конверт",
+      "story-heading": "The last record before closing.",
+      "offer-heading": "File the side that stayed with you."
+    },
+    {
+      "name": "Flint & Flume",
+      "category": "Предметы",
+      "product": "One low ceramic crescent rests on a shelf. The afternoon shadow brings out the surface of the same form in two glazes.",
+      "interaction": "Shop the forms",
+      "states": [
+        [
+          "a",
+          "Глина"
+        ],
+        [
+          "b",
+          "Дым"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Тихая полка",
+          "composition": "wide",
+          "visualDecision": "Одна форма стоит на длинной полке в боковом свете.",
+          "directionPrompt": "Treatment: Quiet shelf. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #302523, #f3e8da, #ba613c. Label the control “Glaze” and make the change from Clay to Smoke immediately visible. Keep a single low form on a shelf in side light."
+        },
+        {
+          "name": "Этюд глазури",
+          "composition": "folio",
+          "visualDecision": "Подпись к крупной фотографии фиксирует выбранную глазурь.",
+          "directionPrompt": "Treatment: Glaze study. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #302523, #f3e8da, #ba613c. Label the control “Glaze” and make the change from Clay to Smoke immediately visible. Caption the large ceramic photograph with the selected glaze."
+        },
+        {
+          "name": "Объект в нише",
+          "composition": "stage",
+          "visualDecision": "Светлая глина и тёмный уголь занимают одну выставочную нишу.",
+          "directionPrompt": "Treatment: Niche display. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #302523, #f3e8da, #ba613c. Label the control “Glaze” and make the change from Clay to Smoke immediately visible. Use the same exhibition niche for both glaze finishes."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Clay",
+          "facts": [
+            [
+              "Glaze",
+              "Clay"
+            ],
+            [
+              "Form",
+              "Crescent"
+            ],
+            [
+              "Edition",
+              "01"
+            ]
+          ]
+        },
+        {
+          "state": "Smoke",
+          "facts": [
+            [
+              "Glaze",
+              "Smoke"
+            ],
+            [
+              "Form",
+              "Crescent"
+            ],
+            [
+              "Edition",
+              "01"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Этюд глазури",
+      "story-heading": "The ash drew the curve.",
+      "offer-heading": "Choose the finish for your shelf."
+    },
+    {
+      "name": "Gradient Loom",
+      "category": "Приложения",
+      "product": "A live backdrop instrument for motion titles. Palette changes recolour the field and the title proof. Pause motion or export the current palette.",
+      "interaction": "Export palette",
+      "states": [
+        [
+          "a",
+          "Опал"
+        ],
+        [
+          "b",
+          "Мох"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Поле титра",
+          "composition": "wide",
+          "visualDecision": "Цветовое поле служит фоном для пробного титра.",
+          "directionPrompt": "Treatment: Full-field title. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Palette” and make the change from Opal to Moss immediately visible. Use the live field behind an actual title proof."
+        },
+        {
+          "name": "Пульт колориста",
+          "composition": "instrument",
+          "visualDecision": "Пауза и палитра доступны возле цветового прибора.",
+          "directionPrompt": "Treatment: Colour desk. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Palette” and make the change from Opal to Moss immediately visible. Keep pause and palette selection within reach of the colour instrument."
+        },
+        {
+          "name": "Проба титров",
+          "composition": "folio",
+          "visualDecision": "Образец титра соседствует с подписями цветовых остановок.",
+          "directionPrompt": "Treatment: Title proof. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Palette” and make the change from Opal to Moss immediately visible. Pair the title proof with labelled colour stops."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Opal",
+          "facts": [
+            [
+              "Palette",
+              "Opal"
+            ],
+            [
+              "Stops",
+              "3"
+            ],
+            [
+              "Motion",
+              "Loop"
+            ]
+          ]
+        },
+        {
+          "state": "Moss",
+          "facts": [
+            [
+              "Palette",
+              "Moss"
+            ],
+            [
+              "Stops",
+              "3"
+            ],
+            [
+              "Motion",
+              "Loop"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pro Status",
+      "category": "Предметы",
+      "product": "A portable ultra-short-throw projector sits close to the viewing surface. Compare two real placements in a living space.",
+      "interaction": "Add projector to bag",
+      "states": [
+        [
+          "a",
+          "У стены"
+        ],
+        [
+          "b",
+          "На полке"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Домашний сеанс",
+          "composition": "wide",
+          "visualDecision": "Проекция на стене показывает масштаб устройства в комнате.",
+          "directionPrompt": "Treatment: Room projection. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #17294b, #edf0f7, #436bc3. Label the control “Placement” and make the change from Wall to Shelf immediately visible. Show the projection in the room to establish scale."
+        },
+        {
+          "name": "Объектив крупно",
+          "composition": "stage",
+          "visualDecision": "Маленький корпус и оптика вынесены на выставочное поле.",
+          "directionPrompt": "Treatment: Optical specimen. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #17294b, #edf0f7, #436bc3. Label the control “Placement” and make the change from Wall to Shelf immediately visible. Give the small projector and optics a dedicated product stage."
+        },
+        {
+          "name": "План проекции",
+          "composition": "plate",
+          "visualDecision": "Схема луча поясняет близкое положение у стены.",
+          "directionPrompt": "Treatment: Projection plan. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #17294b, #edf0f7, #436bc3. Label the control “Placement” and make the change from Wall to Shelf immediately visible. Draw the short optical path between projector and wall."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Wall",
+          "facts": [
+            [
+              "Placement",
+              "Wall"
+            ],
+            [
+              "Throw",
+              "0.23 to 1"
+            ],
+            [
+              "Price",
+              "$490"
+            ]
+          ]
+        },
+        {
+          "state": "Shelf",
+          "facts": [
+            [
+              "Placement",
+              "Shelf"
+            ],
+            [
+              "Throw",
+              "0.23 to 1"
+            ],
+            [
+              "Price",
+              "$490"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Объектив крупно",
+      "story-heading": "Leave the middle of the room empty.",
+      "offer-heading": "Build your screening corner."
+    },
+    {
+      "name": "Daymark Atelier",
+      "category": "Архитектура",
+      "product": "One courtyard pavilion is photographed from a fixed viewpoint under four different skies. Local time can select the light automatically.",
+      "interaction": "Use local time",
+      "states": [
+        [
+          "a",
+          "Утро"
+        ],
+        [
+          "b",
+          "Сумерки"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Часы двора",
+          "composition": "wide",
+          "visualDecision": "Свет меняется на одном фасаде с одной точки съёмки.",
+          "directionPrompt": "Treatment: Courtyard hours. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #332b20, #f1e9d8, #d99435. Label the control “Time of day” and make the change from Morning to Blue hour immediately visible. Change the light across a locked architectural viewpoint."
+        },
+        {
+          "name": "Световой дневник",
+          "composition": "folio",
+          "visualDecision": "Утренний и вечерний кадры читаются как дневник наблюдений.",
+          "directionPrompt": "Treatment: Daylight diary. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #332b20, #f1e9d8, #d99435. Label the control “Time of day” and make the change from Morning to Blue hour immediately visible. Treat morning and dusk as entries in a daylight diary."
+        },
+        {
+          "name": "Таблица освещения",
+          "composition": "plate",
+          "visualDecision": "Световой путь вынесен на лист рядом с видом фасада.",
+          "directionPrompt": "Treatment: Illumination plate. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #332b20, #f1e9d8, #d99435. Label the control “Time of day” and make the change from Morning to Blue hour immediately visible. Put the light-path diagram next to a facade photograph."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Morning",
+          "facts": [
+            [
+              "Time",
+              "08:00"
+            ],
+            [
+              "Surface",
+              "Cedar"
+            ],
+            [
+              "Orientation",
+              "East"
+            ]
+          ]
+        },
+        {
+          "state": "Blue hour",
+          "facts": [
+            [
+              "Time",
+              "19:30"
+            ],
+            [
+              "Surface",
+              "Cedar"
+            ],
+            [
+              "Orientation",
+              "East"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Часы двора",
+      "story-heading": "The house stays still.",
+      "offer-heading": "Name an elevation to watch."
+    },
+    {
+      "name": "Várzea Field Trust",
+      "category": "Сообщество",
+      "product": "An Amazon wildlife conservation group documents canopy birds and river mammals through two field programmes.",
+      "interaction": "Open field journal",
+      "states": [
+        [
+          "a",
+          "Полог"
+        ],
+        [
+          "b",
+          "Река"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Полог леса",
+          "composition": "wide",
+          "visualDecision": "Птица и речной зверь показывают две среды Амазонии.",
+          "directionPrompt": "Treatment: Canopy panorama. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #23352c, #eaf0e4, #658657. Label the control “Field programme” and make the change from Canopy to River immediately visible. Use the canopy bird and river mammal to distinguish habitats."
+        },
+        {
+          "name": "Полевой дневник",
+          "composition": "folio",
+          "visualDecision": "Заметка наблюдателя стоит рядом с фотографией животного.",
+          "directionPrompt": "Treatment: Field notebook. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #23352c, #eaf0e4, #658657. Label the control “Field programme” and make the change from Canopy to River immediately visible. Put the field observer’s note alongside the wildlife photograph."
+        },
+        {
+          "name": "Атлас наблюдений",
+          "composition": "contact",
+          "visualDecision": "Фотографии среды и животного работают как атлас.",
+          "directionPrompt": "Treatment: Sightings atlas. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #23352c, #eaf0e4, #658657. Label the control “Field programme” and make the change from Canopy to River immediately visible. Arrange the habitat and animal photographs as an atlas."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Canopy",
+          "facts": [
+            [
+              "Programme",
+              "Canopy"
+            ],
+            [
+              "Species",
+              "Scarlet macaw"
+            ],
+            [
+              "Season",
+              "Wet season"
+            ]
+          ]
+        },
+        {
+          "state": "River",
+          "facts": [
+            [
+              "Programme",
+              "Tributary"
+            ],
+            [
+              "Species",
+              "River otter"
+            ],
+            [
+              "Season",
+              "Dry season"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Атлас наблюдений",
+      "story-heading": "The path that turns into a creek.",
+      "offer-heading": "Take a notebook to the water."
+    },
+    {
+      "name": "Flute House NYC",
+      "category": "Здоровье",
+      "product": "A New York wellness centre pairs breathwork with restorative rest. Vertical fluting refracts the gradient across the opening screen.",
+      "interaction": "Reserve a session",
+      "states": [
+        [
+          "a",
+          "Отдых"
+        ],
+        [
+          "b",
+          "Дыхание"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Рифлёная завеса",
+          "composition": "wide",
+          "visualDecision": "Вертикальные рёбра преломляют цвет у названия практики.",
+          "directionPrompt": "Treatment: Fluted curtain. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Session” and make the change from Restore to Breathe immediately visible. Refract the session colours through vertical fluting."
+        },
+        {
+          "name": "Дыхательный такт",
+          "composition": "folio",
+          "visualDecision": "Ритм рифления соседствует с тихой антиквой.",
+          "directionPrompt": "Treatment: Breathing spread. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Session” and make the change from Restore to Breathe immediately visible. Pair the fluted rhythm with quiet serif typography."
+        },
+        {
+          "name": "Городской абонемент",
+          "composition": "poster",
+          "visualDecision": "Название практики читается как городская клубная афиша.",
+          "directionPrompt": "Treatment: Urban club poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Session” and make the change from Restore to Breathe immediately visible. Set the practice name like a poster for a city club."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Restore",
+          "facts": [
+            [
+              "Session",
+              "Restore"
+            ],
+            [
+              "Duration",
+              "45 min"
+            ],
+            [
+              "Studio",
+              "Lower East Side"
+            ]
+          ]
+        },
+        {
+          "state": "Breathe",
+          "facts": [
+            [
+              "Session",
+              "Breathe"
+            ],
+            [
+              "Duration",
+              "30 min"
+            ],
+            [
+              "Studio",
+              "Lower East Side"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Рифлёная завеса",
+      "story-heading": "Behind the second door.",
+      "offer-heading": "Leave a little room in the day."
+    },
+    {
+      "name": "Dot Domestic",
+      "category": "Предметы",
+      "product": "A friendly retro-futurist housekeeping robot shares a room-by-room cleaning log and runs a new local clean cycle.",
+      "interaction": "Start cleaning",
+      "states": [
+        [
+          "a",
+          "Гостиная"
+        ],
+        [
+          "b",
+          "Кухня"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Ретрофутуристическая витрина",
+          "composition": "stage",
+          "visualDecision": "Мятная эмаль и округлая форма отсылают к бытовой технике.",
+          "directionPrompt": "Treatment: Retro appliance. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #102e35, #e8f2eb, #168276. Label the control “Room” and make the change from Living room to Kitchen immediately visible. Let the mint enamel and rounded shell evoke a domestic appliance."
+        },
+        {
+          "name": "Домашний диспетчер",
+          "composition": "pocket",
+          "visualDecision": "Комната, площадь и запуск собраны в коротком пульте.",
+          "directionPrompt": "Treatment: Room controller. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #102e35, #e8f2eb, #168276. Label the control “Room” and make the change from Living room to Kitchen immediately visible. Keep the room, area and cleaning action together."
+        },
+        {
+          "name": "Отчёт по комнатам",
+          "composition": "contact",
+          "visualDecision": "Фотографии комнат дают контекст отчёту уборки.",
+          "directionPrompt": "Treatment: Room contact sheet. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #102e35, #e8f2eb, #168276. Label the control “Room” and make the change from Living room to Kitchen immediately visible. Use room photographs as evidence in the cleaning report."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Living room",
+          "facts": [
+            [
+              "Room",
+              "Living room"
+            ],
+            [
+              "Area",
+              "21 m²"
+            ],
+            [
+              "Last run",
+              "12 min"
+            ]
+          ]
+        },
+        {
+          "state": "Kitchen",
+          "facts": [
+            [
+              "Room",
+              "Kitchen"
+            ],
+            [
+              "Area",
+              "12 m²"
+            ],
+            [
+              "Last run",
+              "8 min"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Ретрофутуристическая витрина",
+      "story-heading": "The chair that moved after breakfast.",
+      "offer-heading": "Keep a record of this run."
+    },
+    {
+      "name": "Pinfield",
+      "category": "Приложения",
+      "product": "Search an image library by material or subject and save images to a personal board.",
+      "interaction": "Open saved board",
+      "states": [
+        [
+          "a",
+          "Предметы"
+        ],
+        [
+          "b",
+          "Пространства"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Стена находок",
+          "composition": "contact",
+          "visualDecision": "Сетка находок меняется при поиске материала.",
+          "directionPrompt": "Treatment: Discovery wall. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #38352d, #f5eedf, #a3844f. Label the control “Collection” and make the change from Objects to Spaces immediately visible. Filter the discovery grid by material as the visitor types."
+        },
+        {
+          "name": "Карманная подборка",
+          "composition": "pocket",
+          "visualDecision": "Поиск и сохранение доступны в узкой подборке.",
+          "directionPrompt": "Treatment: Pocket pins. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #38352d, #f5eedf, #a3844f. Label the control “Collection” and make the change from Objects to Spaces immediately visible. Keep search and saving usable within a narrow collection."
+        },
+        {
+          "name": "Библиотечный каталог",
+          "composition": "index",
+          "visualDecision": "Две коллекции стоят в каталоге рядом с изображениями.",
+          "directionPrompt": "Treatment: Design library. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #38352d, #f5eedf, #a3844f. Label the control “Collection” and make the change from Objects to Spaces immediately visible. Index both collections next to the image library."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Objects",
+          "facts": [
+            [
+              "Collection",
+              "Objects"
+            ],
+            [
+              "Subjects",
+              "Still life"
+            ],
+            [
+              "Action",
+              "Save pins"
+            ]
+          ]
+        },
+        {
+          "state": "Spaces",
+          "facts": [
+            [
+              "Collection",
+              "Spaces"
+            ],
+            [
+              "Subjects",
+              "Architecture"
+            ],
+            [
+              "Action",
+              "Save pins"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Стена находок",
+      "story-heading": "The image with the green edge.",
+      "offer-heading": "Take your edit into the meeting."
+    },
+    {
+      "name": "Riser Desk",
+      "category": "Приложения",
+      "product": "Inspect an amber-marked lower valve on a white wireframe pipe assembly, then record the issue status.",
+      "interaction": "Update issue",
+      "states": [
+        [
+          "a",
+          "Весь узел"
+        ],
+        [
+          "b",
+          "Неисправность"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Диспетчерская",
+          "composition": "instrument",
+          "visualDecision": "Манометр и янтарный нижний клапан читаются в одной сборке.",
+          "directionPrompt": "Treatment: Service console. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #332b20, #f1e9d8, #d99435. Label the control “Assembly” and make the change from Overview to Fault immediately visible. Show the gauge and amber lower valve in one assembly."
+        },
+        {
+          "name": "Разрез узла",
+          "composition": "plate",
+          "visualDecision": "Белая сетка подчёркивает отводы, крепёж и маховик.",
+          "directionPrompt": "Treatment: Assembly plate. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #332b20, #f1e9d8, #d99435. Label the control “Assembly” and make the change from Overview to Fault immediately visible. Expose the bends, bolts and spoked handle through the mesh."
+        },
+        {
+          "name": "Карточка осмотра",
+          "composition": "board",
+          "visualDecision": "Карточка осмотра связывает состояние с дефектным узлом.",
+          "directionPrompt": "Treatment: Inspection desk. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #332b20, #f1e9d8, #d99435. Label the control “Assembly” and make the change from Overview to Fault immediately visible. Pair the inspection status with the highlighted faulty component."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Overview",
+          "facts": [
+            [
+              "Asset",
+              "PR-04"
+            ],
+            [
+              "Level",
+              "Basement"
+            ],
+            [
+              "Status",
+              "Open"
+            ]
+          ]
+        },
+        {
+          "state": "Fault",
+          "facts": [
+            [
+              "Asset",
+              "LV-02"
+            ],
+            [
+              "Level",
+              "Lower valve"
+            ],
+            [
+              "Status",
+              "Open"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ridge & Slate",
+      "category": "Архитектура",
+      "product": "A local roofing crew documents a slate repair from weathered surface to finished ridge and accepts sample estimates.",
+      "interaction": "Get an estimate",
+      "states": [
+        [
+          "a",
+          "После"
+        ],
+        [
+          "b",
+          "До"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Работа на крыше",
+          "composition": "wide",
+          "visualDecision": "Короткий ролик показывает переход от осмотра к готовому шиферу.",
+          "directionPrompt": "Treatment: Roof in motion. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #38352d, #f5eedf, #a3844f. Label the control “Roof condition” and make the change from After to Before immediately visible. Use a short film to move from survey to finished slate."
+        },
+        {
+          "name": "Дневник ремонта",
+          "composition": "folio",
+          "visualDecision": "Состояние кровли видно на двух сопоставимых фотографиях.",
+          "directionPrompt": "Treatment: Repair diary. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #38352d, #f5eedf, #a3844f. Label the control “Roof condition” and make the change from After to Before immediately visible. Compare the condition of the same roof in two photographs."
+        },
+        {
+          "name": "Сметная ведомость",
+          "composition": "index",
+          "visualDecision": "Сводка ремонта соседствует с запросом сметы.",
+          "directionPrompt": "Treatment: Survey register. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #38352d, #f5eedf, #a3844f. Label the control “Roof condition” and make the change from After to Before immediately visible. Place the repair record next to the estimate action."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "After",
+          "facts": [
+            [
+              "Surface",
+              "Slate"
+            ],
+            [
+              "Scope",
+              "Ridge repair"
+            ],
+            [
+              "Area",
+              "84 m²"
+            ]
+          ]
+        },
+        {
+          "state": "Before",
+          "facts": [
+            [
+              "Surface",
+              "Slate"
+            ],
+            [
+              "Scope",
+              "Initial survey"
+            ],
+            [
+              "Area",
+              "84 m²"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ru & Jun Orchids",
+      "category": "Магазины",
+      "product": "A specialist orchid shop pairs living plants with fine Ru and Jun ceramic vessels.",
+      "interaction": "Add orchid to bag",
+      "states": [
+        [
+          "a",
+          "Жу"
+        ],
+        [
+          "b",
+          "Цзюнь"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Коллекционный сосуд",
+          "composition": "stage",
+          "visualDecision": "Орхидея и сосуд образуют один коллекционный предмет.",
+          "directionPrompt": "Treatment: Collector’s vessel. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #322039, #f2e9f0, #955b9a. Label the control “Ware” and make the change from Ru ware to Jun ware immediately visible. Keep the orchid and its glazed vessel in one product frame."
+        },
+        {
+          "name": "Ботанический альбом",
+          "composition": "folio",
+          "visualDecision": "Цветок подписан рядом с названием обжига.",
+          "directionPrompt": "Treatment: Botanical album. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #322039, #f2e9f0, #955b9a. Label the control “Ware” and make the change from Ru ware to Jun ware immediately visible. Caption the bloom with its ceramic ware tradition."
+        },
+        {
+          "name": "Витрина глазурей",
+          "composition": "contact",
+          "visualDecision": "Глазури и крупные детали видны на общем листе.",
+          "directionPrompt": "Treatment: Glaze cabinet. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #322039, #f2e9f0, #955b9a. Label the control “Ware” and make the change from Ru ware to Jun ware immediately visible. Bring glaze colours and close details onto the same sheet."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Ru ware",
+          "facts": [
+            [
+              "Plant",
+              "White moth orchid"
+            ],
+            [
+              "Ware",
+              "Ru"
+            ],
+            [
+              "Price",
+              "$78"
+            ]
+          ]
+        },
+        {
+          "state": "Jun ware",
+          "facts": [
+            [
+              "Plant",
+              "Magenta orchid"
+            ],
+            [
+              "Ware",
+              "Jun"
+            ],
+            [
+              "Price",
+              "$92"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Коллекционный сосуд",
+      "story-heading": "Choose the pot while the flower is open.",
+      "offer-heading": "Bring a pairing home."
+    },
+    {
+      "name": "Grazing Light",
+      "category": "Архитектура",
+      "product": "An interior design practice specialises in architectural lighting, from concealed grazing light to a dining pendant.",
+      "interaction": "Request a consultation",
+      "states": [
+        [
+          "a",
+          "Галерея"
+        ],
+        [
+          "b",
+          "Столовая"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Архитектура света",
+          "composition": "wide",
+          "visualDecision": "Световой градиент рисует каменную поверхность помещения.",
+          "directionPrompt": "Treatment: Light in space. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #38352d, #f5eedf, #a3844f. Label the control “Commission” and make the change from Stone hall to Dining room immediately visible. Use grazing light to describe the stone wall itself."
+        },
+        {
+          "name": "Интерьерный разворот",
+          "composition": "folio",
+          "visualDecision": "Широкий интерьер раскрывает работу одного источника.",
+          "directionPrompt": "Treatment: Interior feature. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #38352d, #f5eedf, #a3844f. Label the control “Commission” and make the change from Stone hall to Dining room immediately visible. Use a wide interior to reveal the single light source."
+        },
+        {
+          "name": "Сценарий освещения",
+          "composition": "plate",
+          "visualDecision": "Схема связывает источник с освещённой плоскостью.",
+          "directionPrompt": "Treatment: Lighting plan. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #38352d, #f5eedf, #a3844f. Label the control “Commission” and make the change from Stone hall to Dining room immediately visible. Diagram the relationship between source and illuminated surface."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Stone hall",
+          "facts": [
+            [
+              "Place",
+              "Stone hall"
+            ],
+            [
+              "Method",
+              "Wall grazing"
+            ],
+            [
+              "Year",
+              "2025"
+            ]
+          ]
+        },
+        {
+          "state": "Dining room",
+          "facts": [
+            [
+              "Place",
+              "Dining room"
+            ],
+            [
+              "Method",
+              "Pendant light"
+            ],
+            [
+              "Year",
+              "2024"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Архитектура света",
+      "story-heading": "Look at the stone before the fitting.",
+      "offer-heading": "Tell us about one room at one hour."
+    },
+    {
+      "name": "Cover Charge",
+      "category": "Культура",
+      "product": "A restaurant branding practice translates two distinctive dining concepts into menus, packaging and signage.",
+      "interaction": "Open restaurant case",
+      "states": [
+        [
+          "a",
+          "Бистро"
+        ],
+        [
+          "b",
+          "Рыбный бар"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Меню как плакат",
+          "composition": "poster",
+          "visualDecision": "Шрифтовой плакат продолжает цвет ресторанного меню.",
+          "directionPrompt": "Treatment: Menu poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #30231e, #f7e8d8, #c04d34. Label the control “Identity” and make the change from Bar Alba to Maré immediately visible. Continue the restaurant menu colours into the typographic poster."
+        },
+        {
+          "name": "Стол ресторатора",
+          "composition": "contact",
+          "visualDecision": "Меню, салфетка и упаковка лежат рядом как материалы кейса.",
+          "directionPrompt": "Treatment: Restaurateur’s table. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #30231e, #f7e8d8, #c04d34. Label the control “Identity” and make the change from Bar Alba to Maré immediately visible. Show the menu, napkin and packaging together as case evidence."
+        },
+        {
+          "name": "Записная книга",
+          "composition": "folio",
+          "visualDecision": "История заведения раскрывается через его печатные детали.",
+          "directionPrompt": "Treatment: Service notebook. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #30231e, #f7e8d8, #c04d34. Label the control “Identity” and make the change from Bar Alba to Maré immediately visible. Tell the restaurant’s story through its printed details."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Bar Alba",
+          "facts": [
+            [
+              "Client",
+              "Bar Alba"
+            ],
+            [
+              "Work",
+              "Identity and menus"
+            ],
+            [
+              "Year",
+              "2025"
+            ]
+          ]
+        },
+        {
+          "state": "Maré",
+          "facts": [
+            [
+              "Client",
+              "Maré"
+            ],
+            [
+              "Work",
+              "Packaging and print"
+            ],
+            [
+              "Year",
+              "2024"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Меню как плакат",
+      "story-heading": "The menu after Friday service.",
+      "offer-heading": "What is on your counter?"
+    },
+    {
+      "name": "Studio Okabe",
+      "category": "Архитектура",
+      "product": "A Kyoto practice builds homes in timber and concrete. Five residences, a practice statement and a record of twelve studio distinctions accompany a commissions form.",
+      "interaction": "Enquire about a commission",
+      "states": [
+        [
+          "a",
+          "Двор"
+        ],
+        [
+          "b",
+          "Сад"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Дом в саду",
+          "composition": "wide",
+          "visualDecision": "Фасад и сад задают масштаб каждого дома.",
+          "directionPrompt": "Treatment: Garden residence. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #23352c, #eaf0e4, #658657. Label the control “Residence” and make the change from Cedar Court to Stone Garden immediately visible. Use facade and garden to establish each residence’s scale."
+        },
+        {
+          "name": "Реестр построек",
+          "composition": "index",
+          "visualDecision": "Пять домов можно перелистать из нумерованного реестра.",
+          "directionPrompt": "Treatment: Residence index. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #23352c, #eaf0e4, #658657. Label the control “Residence” and make the change from Cedar Court to Stone Garden immediately visible. Let the visitor select all five houses from the numbered index."
+        },
+        {
+          "name": "Альбом пяти домов",
+          "composition": "contact",
+          "visualDecision": "Фотографии построек образуют архитектурный альбом.",
+          "directionPrompt": "Treatment: Five houses. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #23352c, #eaf0e4, #658657. Label the control “Residence” and make the change from Cedar Court to Stone Garden immediately visible. Arrange the built projects as an architecture album."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Cedar Court",
+          "facts": [
+            [
+              "Location",
+              "Sakyo"
+            ],
+            [
+              "Year",
+              "2025"
+            ],
+            [
+              "Area",
+              "124 m²"
+            ]
+          ]
+        },
+        {
+          "state": "Stone Garden",
+          "facts": [
+            [
+              "Location",
+              "Uji"
+            ],
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Area",
+              "108 m²"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Реестр построек",
+      "story-heading": "A room measured from the maple.",
+      "offer-heading": "Which part of a site stays with you?"
+    },
+    {
+      "name": "Tread Objects",
+      "category": "Магазины",
+      "product": "An independent footwear shop launches fresh road and trail silhouettes and groups its arrivals by use.",
+      "interaction": "Add shoes to bag",
+      "states": [
+        [
+          "a",
+          "Город"
+        ],
+        [
+          "b",
+          "Тропа"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Запуск пары",
+          "composition": "poster",
+          "visualDecision": "Плотный шрифт и цвет подошвы создают плакат запуска.",
+          "directionPrompt": "Treatment: Drop poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #272c22, #f0efda, #9aaf54. Label the control “Collection” and make the change from Road to Trail immediately visible. Take the sole colour into a dense launch poster."
+        },
+        {
+          "name": "Кроссовок на подиуме",
+          "composition": "stage",
+          "visualDecision": "Боковой силуэт кроссовка вынесен на подиум.",
+          "directionPrompt": "Treatment: Shoe plinth. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #272c22, #f0efda, #9aaf54. Label the control “Collection” and make the change from Road to Trail immediately visible. Set the shoe silhouette on a dedicated product plinth."
+        },
+        {
+          "name": "Рейл новинок",
+          "composition": "contact",
+          "visualDecision": "Беговые и трейловые пары стоят рядом с деталями материалов.",
+          "directionPrompt": "Treatment: Arrival rail. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #272c22, #f0efda, #9aaf54. Label the control “Collection” and make the change from Road to Trail immediately visible. Pair road and trail shoes with their material details."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Road",
+          "facts": [
+            [
+              "Model",
+              "Road 01"
+            ],
+            [
+              "Use",
+              "Road"
+            ],
+            [
+              "Price",
+              "€145"
+            ]
+          ]
+        },
+        {
+          "state": "Trail",
+          "facts": [
+            [
+              "Model",
+              "Trail 02"
+            ],
+            [
+              "Use",
+              "Trail"
+            ],
+            [
+              "Price",
+              "€165"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Кроссовок на подиуме",
+      "story-heading": "One pair ends at the kerb.",
+      "offer-heading": "Where will this pair go?"
+    },
+    {
+      "name": "Common Plot",
+      "category": "Сообщество",
+      "product": "A neighbourhood allotment has volunteer shifts, a seasonal planting calendar and a photo journal.",
+      "interaction": "Join a shift",
+      "states": [
+        [
+          "a",
+          "Весна"
+        ],
+        [
+          "b",
+          "Лето"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Садовый альманах",
+          "composition": "folio",
+          "visualDecision": "Сезон и посадочная культура задают страницу альманаха.",
+          "directionPrompt": "Treatment: Garden almanac. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #23352c, #eaf0e4, #658657. Label the control “Season” and make the change from Spring to Summer immediately visible. Organise the almanac page around the season and crop."
+        },
+        {
+          "name": "Сезонная теплица",
+          "composition": "contact",
+          "visualDecision": "Участок, рассада и люди собраны как журнал сада.",
+          "directionPrompt": "Treatment: Seasonal greenhouse. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #23352c, #eaf0e4, #658657. Label the control “Season” and make the change from Spring to Summer immediately visible. Group beds, seedlings and volunteers into a garden journal."
+        },
+        {
+          "name": "Афиша посадок",
+          "composition": "poster",
+          "visualDecision": "Даты посадки и запись волонтёров поданы как местная афиша.",
+          "directionPrompt": "Treatment: Planting poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #23352c, #eaf0e4, #658657. Label the control “Season” and make the change from Spring to Summer immediately visible. Make the planting dates and volunteer action read like a local poster."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Spring",
+          "facts": [
+            [
+              "Month",
+              "April"
+            ],
+            [
+              "Plant",
+              "Radish"
+            ],
+            [
+              "Shift",
+              "Saturday morning"
+            ]
+          ]
+        },
+        {
+          "state": "Summer",
+          "facts": [
+            [
+              "Month",
+              "July"
+            ],
+            [
+              "Plant",
+              "Tomato"
+            ],
+            [
+              "Shift",
+              "Wednesday evening"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Сезонная теплица",
+      "story-heading": "The row with the crooked label.",
+      "offer-heading": "Take a turn at the plot."
+    },
+    {
+      "name": "Iris Vale",
+      "category": "Культура",
+      "product": "A freelance product photographer presents selected assignments, a client list and an enquiry form for studio commissions.",
+      "interaction": "Enquire about a shoot",
+      "states": [
+        [
+          "a",
+          "Стекло"
+        ],
+        [
+          "b",
+          "Металл"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Полный кадр",
+          "composition": "wide",
+          "visualDecision": "Один студийный натюрморт занимает всю обложку.",
+          "directionPrompt": "Treatment: Full frame. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #17294b, #edf0f7, #436bc3. Label the control “Assignment” and make the change from Glass to Metal immediately visible. Give a single commissioned still life the full opening frame."
+        },
+        {
+          "name": "Контактный отпечаток",
+          "composition": "contact",
+          "visualDecision": "Разные съёмки читаются как контактный отпечаток фотографа.",
+          "directionPrompt": "Treatment: Contact print. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #17294b, #edf0f7, #436bc3. Label the control “Assignment” and make the change from Glass to Metal immediately visible. Present different assignments as a photographer’s contact print."
+        },
+        {
+          "name": "Список съёмок",
+          "composition": "index",
+          "visualDecision": "Имя клиента связано с выбранным натюрмортом.",
+          "directionPrompt": "Treatment: Assignment index. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #17294b, #edf0f7, #436bc3. Label the control “Assignment” and make the change from Glass to Metal immediately visible. Tie the client name to the selected still life."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Glass",
+          "facts": [
+            [
+              "Client",
+              "Facet Glass"
+            ],
+            [
+              "Assignment",
+              "Refraction"
+            ],
+            [
+              "Year",
+              "2025"
+            ]
+          ]
+        },
+        {
+          "state": "Metal",
+          "facts": [
+            [
+              "Client",
+              "Mono Works"
+            ],
+            [
+              "Assignment",
+              "Reflection"
+            ],
+            [
+              "Year",
+              "2024"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Контактный отпечаток",
+      "story-heading": "The reflection was the subject.",
+      "offer-heading": "What should the light describe?"
+    },
+    {
+      "name": "Birch Fold",
+      "category": "Путешествия",
+      "product": "A small mountain cabin offers a quiet retreat among birches. Check the interior and select a sample stay.",
+      "interaction": "Choose a stay",
+      "states": [
+        [
+          "a",
+          "Снаружи"
+        ],
+        [
+          "b",
+          "Внутри"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Окно в лес",
+          "composition": "wide",
+          "visualDecision": "Маленькая хижина остаётся видна в масштабе леса.",
+          "directionPrompt": "Treatment: Forest window. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #23352c, #eaf0e4, #658657. Label the control “Cabin view” and make the change from Outside to Inside immediately visible. Keep the cabin small enough to show the forest around it."
+        },
+        {
+          "name": "Гостевая тетрадь",
+          "composition": "folio",
+          "visualDecision": "Интерьер и подписи складываются в гостевую тетрадь.",
+          "directionPrompt": "Treatment: Guest journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #23352c, #eaf0e4, #658657. Label the control “Cabin view” and make the change from Outside to Inside immediately visible. Use the interior and its captions as a guest journal."
+        },
+        {
+          "name": "Ключ от хижины",
+          "composition": "stage",
+          "visualDecision": "Вид хижины и выбор дат находятся в одной спокойной композиции.",
+          "directionPrompt": "Treatment: Cabin key. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #23352c, #eaf0e4, #658657. Label the control “Cabin view” and make the change from Outside to Inside immediately visible. Keep the cabin view and date selection in one quiet composition."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Outside",
+          "facts": [
+            [
+              "Sleeps",
+              "2 guests"
+            ],
+            [
+              "Setting",
+              "Alpine birches"
+            ],
+            [
+              "Stay",
+              "2 nights"
+            ]
+          ]
+        },
+        {
+          "state": "Inside",
+          "facts": [
+            [
+              "Sleeps",
+              "2 guests"
+            ],
+            [
+              "Setting",
+              "Window seat"
+            ],
+            [
+              "Stay",
+              "2 nights"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Ключ от хижины",
+      "story-heading": "The window seat on the second morning.",
+      "offer-heading": "Choose your two mornings."
+    },
+    {
+      "name": "Common Steam",
+      "category": "Здоровье",
+      "product": "A neighbourhood bathhouse brings cedar heat and a tiled cold plunge into a shared session schedule.",
+      "interaction": "Book a session",
+      "states": [
+        [
+          "a",
+          "Сауна"
+        ],
+        [
+          "b",
+          "Купель"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Парная панорама",
+          "composition": "wide",
+          "visualDecision": "Тёплое дерево и холодная плитка меняют всю сцену.",
+          "directionPrompt": "Treatment: Steam panorama. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #112c38, #e3f1ec, #428c92. Label the control “Bath room” and make the change from Sauna to Plunge immediately visible. Change the scene between warm cedar and cool tile."
+        },
+        {
+          "name": "Клубная афиша",
+          "composition": "poster",
+          "visualDecision": "Крупная клубная афиша ведёт к выбору посещения.",
+          "directionPrompt": "Treatment: Club poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #112c38, #e3f1ec, #428c92. Label the control “Bath room” and make the change from Sauna to Plunge immediately visible. Let a bold club poster lead to session booking."
+        },
+        {
+          "name": "Ритуал посещения",
+          "composition": "folio",
+          "visualDecision": "Подпись к помещению объясняет последовательность посещения.",
+          "directionPrompt": "Treatment: Bathing journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #112c38, #e3f1ec, #428c92. Label the control “Bath room” and make the change from Sauna to Plunge immediately visible. Use the room caption to explain the bathing session."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Sauna",
+          "facts": [
+            [
+              "Session",
+              "Sauna"
+            ],
+            [
+              "Duration",
+              "50 min"
+            ],
+            [
+              "Room",
+              "Cedar room"
+            ]
+          ]
+        },
+        {
+          "state": "Plunge",
+          "facts": [
+            [
+              "Session",
+              "Plunge"
+            ],
+            [
+              "Duration",
+              "25 min"
+            ],
+            [
+              "Room",
+              "Tiled room"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Парная панорама",
+      "story-heading": "The sound after the cedar door closes.",
+      "offer-heading": "Choose a room and an hour."
+    },
+    {
+      "name": "Traverse Journal",
+      "category": "Путешествия",
+      "product": "Small-group adventures pair a mountain traverse with a coastal kayak journey. Compare distances and trip lengths.",
+      "interaction": "Choose a departure",
+      "states": [
+        [
+          "a",
+          "Гребень"
+        ],
+        [
+          "b",
+          "Фьорд"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Линия горизонта",
+          "composition": "wide",
+          "visualDecision": "Горный гребень и фьорд показаны с дальнего плана.",
+          "directionPrompt": "Treatment: Expedition horizon. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #112c38, #e3f1ec, #428c92. Label the control “Expedition” and make the change from High ridge to Fjord immediately visible. Show ridge and fjord in long-distance landscape views."
+        },
+        {
+          "name": "Маршрутный лист",
+          "composition": "plate",
+          "visualDecision": "Маршрут нанесён на рельеф, рядом указаны длина и дни.",
+          "directionPrompt": "Treatment: Expedition route. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #112c38, #e3f1ec, #428c92. Label the control “Expedition” and make the change from High ridge to Fjord immediately visible. Plot the route over contours alongside distance and days."
+        },
+        {
+          "name": "Путевые заметки",
+          "composition": "folio",
+          "visualDecision": "Дневник поездки связывает ландшафт с программой выезда.",
+          "directionPrompt": "Treatment: Field dispatch. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #112c38, #e3f1ec, #428c92. Label the control “Expedition” and make the change from High ridge to Fjord immediately visible. Connect the landscape to the departure programme in a travel journal."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "High ridge",
+          "facts": [
+            [
+              "Distance",
+              "34 km"
+            ],
+            [
+              "Duration",
+              "3 days"
+            ],
+            [
+              "Group",
+              "6 walkers"
+            ]
+          ]
+        },
+        {
+          "state": "Fjord",
+          "facts": [
+            [
+              "Distance",
+              "22 km"
+            ],
+            [
+              "Duration",
+              "2 days"
+            ],
+            [
+              "Group",
+              "4 paddlers"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Путевые заметки",
+      "story-heading": "The hut at the second saddle.",
+      "offer-heading": "Put a route on the calendar."
+    },
+    {
+      "name": "Pine Kiln",
+      "category": "Магазины",
+      "product": "A vintage Chinese ceramics shop presents cobalt porcelain and celadon with the visual rhythm of a 1970s export catalogue.",
+      "interaction": "Add piece to bag",
+      "states": [
+        [
+          "a",
+          "Чайник"
+        ],
+        [
+          "b",
+          "Чаша"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Экспортный плакат",
+          "composition": "poster",
+          "visualDecision": "Кобальтовая роспись сочетается с набором экспортного плаката.",
+          "directionPrompt": "Treatment: Export poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #30231e, #f7e8d8, #c04d34. Label the control “Piece” and make the change from Teapot to Bowl immediately visible. Pair cobalt brushwork with export-poster lettering."
+        },
+        {
+          "name": "Фарфоровый шкаф",
+          "composition": "contact",
+          "visualDecision": "Чайник, чаша и детали образуют фарфоровый шкаф.",
+          "directionPrompt": "Treatment: Porcelain cabinet. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #30231e, #f7e8d8, #c04d34. Label the control “Piece” and make the change from Teapot to Bowl immediately visible. Arrange the teapot, bowl and details as a porcelain cabinet."
+        },
+        {
+          "name": "Каталог чайной",
+          "composition": "folio",
+          "visualDecision": "Подписи раскрывают форму и покрытие чайной посуды.",
+          "directionPrompt": "Treatment: Tea catalogue. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #30231e, #f7e8d8, #c04d34. Label the control “Piece” and make the change from Teapot to Bowl immediately visible. Caption each tea vessel with its shape and finish."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Teapot",
+          "facts": [
+            [
+              "Ware",
+              "Porcelain"
+            ],
+            [
+              "Finish",
+              "Cobalt brush"
+            ],
+            [
+              "Price",
+              "$88"
+            ]
+          ]
+        },
+        {
+          "state": "Bowl",
+          "facts": [
+            [
+              "Ware",
+              "Stoneware"
+            ],
+            [
+              "Finish",
+              "Celadon"
+            ],
+            [
+              "Price",
+              "$46"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Фарфоровый шкаф",
+      "story-heading": "The blue goes around the corner.",
+      "offer-heading": "Choose a piece for the table."
+    },
+    {
+      "name": "Turn Market",
+      "category": "Магазины",
+      "product": "A mobile shopping feed balances new arrivals and sale pieces. Item details show the current price and a local shopping bag.",
+      "interaction": "View shopping bag",
+      "states": [
+        [
+          "a",
+          "Новинки"
+        ],
+        [
+          "b",
+          "Скидки"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Карманная витрина",
+          "composition": "pocket",
+          "visualDecision": "Новинки и скидки переключаются внутри мобильной витрины.",
+          "directionPrompt": "Treatment: Pocket storefront. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #3d2129, #f8e6e6, #b65769. Label the control “Feed” and make the change from New arrivals to Sale immediately visible. Switch new arrivals and sale items within the mobile storefront."
+        },
+        {
+          "name": "Стена находок",
+          "composition": "contact",
+          "visualDecision": "Товар и цена читаются прямо на стене покупок.",
+          "directionPrompt": "Treatment: Shopping wall. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #3d2129, #f8e6e6, #b65769. Label the control “Feed” and make the change from New arrivals to Sale immediately visible. Keep object and price readable on the shopping wall."
+        },
+        {
+          "name": "Афиша распродажи",
+          "composition": "poster",
+          "visualDecision": "Скидочная цена становится частью крупной афиши.",
+          "directionPrompt": "Treatment: Sale poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #3d2129, #f8e6e6, #b65769. Label the control “Feed” and make the change from New arrivals to Sale immediately visible. Make the discounted price part of a bold sale poster."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "New arrivals",
+          "facts": [
+            [
+              "Department",
+              "Arrivals"
+            ],
+            [
+              "Edit",
+              "Accessories"
+            ],
+            [
+              "Items",
+              "2"
+            ]
+          ]
+        },
+        {
+          "state": "Sale",
+          "facts": [
+            [
+              "Department",
+              "Sale"
+            ],
+            [
+              "Edit",
+              "Home and clothing"
+            ],
+            [
+              "Items",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Карманная витрина",
+      "story-heading": "What fits on one small shelf?",
+      "offer-heading": "Take your edit to the till."
+    },
+    {
+      "name": "Dusk Dial",
+      "category": "Приложения",
+      "product": "A quiet smart-home sleep controller sets the brightness and warmth of bedroom lamps and switches the room off.",
+      "interaction": "Switch lights off",
+      "states": [
+        [
+          "a",
+          "Чтение"
+        ],
+        [
+          "b",
+          "Сон"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Световой диск",
+          "composition": "instrument",
+          "visualDecision": "Радиальная шкала показывает фактическую яркость спальни.",
+          "directionPrompt": "Treatment: Light dial. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #332b20, #f1e9d8, #d99435. Label the control “Scene” and make the change from Reading to Sleep immediately visible. Display the actual bedroom brightness on a radial dial."
+        },
+        {
+          "name": "Пульт у кровати",
+          "composition": "pocket",
+          "visualDecision": "Сцена и питание помещаются в прикроватном пульте.",
+          "directionPrompt": "Treatment: Bedside remote. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #332b20, #f1e9d8, #d99435. Label the control “Scene” and make the change from Reading to Sleep immediately visible. Fit scene selection and power into a bedside remote."
+        },
+        {
+          "name": "Сценарии спальни",
+          "composition": "board",
+          "visualDecision": "Тёплая и приглушённая сцены сопоставлены по параметрам.",
+          "directionPrompt": "Treatment: Room scenes. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #332b20, #f1e9d8, #d99435. Label the control “Scene” and make the change from Reading to Sleep immediately visible. Compare the warm and dim scenes by their values."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Reading",
+          "facts": [
+            [
+              "Scene",
+              "Reading"
+            ],
+            [
+              "Warmth",
+              "3,100 K"
+            ],
+            [
+              "Brightness",
+              "62%"
+            ]
+          ]
+        },
+        {
+          "state": "Sleep",
+          "facts": [
+            [
+              "Scene",
+              "Sleep"
+            ],
+            [
+              "Warmth",
+              "2,200 K"
+            ],
+            [
+              "Brightness",
+              "14%"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Световой диск",
+      "story-heading": "The page and the pillow.",
+      "offer-heading": "Keep this particular evening light."
+    },
+    {
+      "name": "Fold Store",
+      "category": "Магазины",
+      "product": "A complete mobile shopping flow takes a selected bag from product detail to bag, delivery and local order confirmation.",
+      "interaction": "Add to bag",
+      "states": [
+        [
+          "a",
+          "Бордо"
+        ],
+        [
+          "b",
+          "Мел"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Покупка в ладони",
+          "composition": "pocket",
+          "visualDecision": "Цвет сумки сохраняется до подтверждения мобильного заказа.",
+          "directionPrompt": "Treatment: Pocket checkout. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #3d2235, #f3e8ed, #bd577c. Label the control “Colour” and make the change from Oxblood to Chalk immediately visible. Preserve the bag colour through mobile order confirmation."
+        },
+        {
+          "name": "Каталог аксессуаров",
+          "composition": "folio",
+          "visualDecision": "Один аксессуар раскрывается как разворот каталога.",
+          "directionPrompt": "Treatment: Accessories lookbook. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #3d2235, #f3e8ed, #bd577c. Label the control “Colour” and make the change from Oxblood to Chalk immediately visible. Give the single accessory a catalogue spread."
+        },
+        {
+          "name": "Заказ по шагам",
+          "composition": "index",
+          "visualDecision": "Выбор исполнения, корзина и доставка читаются как бланк заказа.",
+          "directionPrompt": "Treatment: Order slip. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #3d2235, #f3e8ed, #bd577c. Label the control “Colour” and make the change from Oxblood to Chalk immediately visible. Set variant, bag and delivery options as an order slip."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Oxblood",
+          "facts": [
+            [
+              "Style",
+              "Crescent"
+            ],
+            [
+              "Leather",
+              "Oxblood"
+            ],
+            [
+              "Price",
+              "$148"
+            ]
+          ]
+        },
+        {
+          "state": "Chalk",
+          "facts": [
+            [
+              "Style",
+              "Crescent"
+            ],
+            [
+              "Leather",
+              "Chalk"
+            ],
+            [
+              "Price",
+              "$148"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Заказ по шагам",
+      "story-heading": "The crescent on the back of a chair.",
+      "offer-heading": "Choose your Crescent."
+    },
+    {
+      "name": "Basin Electric",
+      "category": "Бизнес",
+      "product": "A renewable operator shares solar and hydro output, capacity and annual reports in a public investor library.",
+      "interaction": "Open annual report",
+      "states": [
+        [
+          "a",
+          "2025"
+        ],
+        [
+          "b",
+          "2024"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Баланс энергии",
+          "composition": "board",
+          "visualDecision": "Годовые показатели выстроены в короткий энергетический баланс.",
+          "directionPrompt": "Treatment: Energy balance. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #332b20, #f1e9d8, #d99435. Label the control “Reporting year” and make the change from FY 2025 to FY 2024 immediately visible. Arrange annual figures as an energy balance sheet."
+        },
+        {
+          "name": "Солнечное поле",
+          "composition": "wide",
+          "visualDecision": "Поля солнечных панелей и вода представляют активы компании.",
+          "directionPrompt": "Treatment: Solar panorama. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #332b20, #f1e9d8, #d99435. Label the control “Reporting year” and make the change from FY 2025 to FY 2024 immediately visible. Represent the company’s assets with solar fields and water."
+        },
+        {
+          "name": "Библиотека отчётов",
+          "composition": "index",
+          "visualDecision": "Отчёты выбираются из годового реестра.",
+          "directionPrompt": "Treatment: Reports library. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #332b20, #f1e9d8, #d99435. Label the control “Reporting year” and make the change from FY 2025 to FY 2024 immediately visible. Organise annual reports in a year-by-year register."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "FY 2025",
+          "facts": [
+            [
+              "Generation",
+              "910 GWh"
+            ],
+            [
+              "Capacity",
+              "510 MW"
+            ],
+            [
+              "Share",
+              "61% solar"
+            ]
+          ]
+        },
+        {
+          "state": "FY 2024",
+          "facts": [
+            [
+              "Generation",
+              "780 GWh"
+            ],
+            [
+              "Capacity",
+              "460 MW"
+            ],
+            [
+              "Share",
+              "56% solar"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Баланс энергии",
+      "story-heading": "When the river and the sun share a grid.",
+      "offer-heading": "Keep a year of Basin figures."
+    },
+    {
+      "name": "Post by Rail",
+      "category": "Путешествия",
+      "product": "A travel writer publishes long-form field stories from harbours and train compartments, arranged by category with a newsletter sign-up.",
+      "interaction": "Read dispatch",
+      "states": [
+        [
+          "a",
+          "Берген"
+        ],
+        [
+          "b",
+          "Поезд"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Путевой журнал",
+          "composition": "folio",
+          "visualDecision": "Путевые записи занимают место рядом с окном вагона.",
+          "directionPrompt": "Treatment: Travel journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #112c38, #e3f1ec, #428c92. Label the control “Dispatch” and make the change from Bergen to Night train immediately visible. Place the dispatch alongside a carriage-window photograph."
+        },
+        {
+          "name": "Окно вагона",
+          "composition": "wide",
+          "visualDecision": "Пейзаж ведёт читателя в избранную историю.",
+          "directionPrompt": "Treatment: Carriage window. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #112c38, #e3f1ec, #428c92. Label the control “Dispatch” and make the change from Bergen to Night train immediately visible. Lead into the featured story with a landscape panorama."
+        },
+        {
+          "name": "Открытки в пути",
+          "composition": "contact",
+          "visualDecision": "Детали пути читаются как набор отправленных открыток.",
+          "directionPrompt": "Treatment: Postcard rack. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #112c38, #e3f1ec, #428c92. Label the control “Dispatch” and make the change from Bergen to Night train immediately visible. Treat journey details as a set of posted cards."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Bergen",
+          "facts": [
+            [
+              "Place",
+              "Bergen"
+            ],
+            [
+              "Category",
+              "Harbours"
+            ],
+            [
+              "Read",
+              "4 min"
+            ]
+          ]
+        },
+        {
+          "state": "Night train",
+          "facts": [
+            [
+              "Place",
+              "Hardangervidda"
+            ],
+            [
+              "Category",
+              "Rail"
+            ],
+            [
+              "Read",
+              "5 min"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Открытки в пути",
+      "story-heading": "Written between two stops.",
+      "offer-heading": "Take a dispatch off the train."
+    },
+    {
+      "name": "Arc Visor",
+      "category": "Предметы",
+      "product": "A graphite VR headset launch pairs a dramatic dimensional product view with optical specifications and a local pre-order reservation.",
+      "interaction": "Reserve a headset",
+      "states": [
+        [
+          "a",
+          "Корпус"
+        ],
+        [
+          "b",
+          "Оптика"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Орбитальная витрина",
+          "composition": "stage",
+          "visualDecision": "Объёмный визор можно развернуть от корпуса к линзам.",
+          "directionPrompt": "Treatment: Orbit showcase. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #1a2842, #ebeefa, #415bb3. Label the control “View” and make the change from Exterior to Optics immediately visible. Allow the dimensional visor to turn from shell to optics."
+        },
+        {
+          "name": "Оптический горизонт",
+          "composition": "wide",
+          "visualDecision": "Тёмная оптика задаёт горизонт запуска.",
+          "directionPrompt": "Treatment: Optical horizon. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #1a2842, #ebeefa, #415bb3. Label the control “View” and make the change from Exterior to Optics immediately visible. Let the dark optics dominate the launch horizon."
+        },
+        {
+          "name": "Паспорт гарнитуры",
+          "composition": "plate",
+          "visualDecision": "Оптический паспорт сопоставлен с вращаемой моделью.",
+          "directionPrompt": "Treatment: Optics plate. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #1a2842, #ebeefa, #415bb3. Label the control “View” and make the change from Exterior to Optics immediately visible. Pair the optical specifications with a rotatable model."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Exterior",
+          "facts": [
+            [
+              "Optics",
+              "Pancake"
+            ],
+            [
+              "Refresh",
+              "90 Hz"
+            ],
+            [
+              "Weight",
+              "410 g"
+            ]
+          ]
+        },
+        {
+          "state": "Optics",
+          "facts": [
+            [
+              "Optics",
+              "Pancake"
+            ],
+            [
+              "Field",
+              "105 degrees"
+            ],
+            [
+              "Weight",
+              "410 g"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Орбитальная витрина",
+      "story-heading": "The minute after you put it on.",
+      "offer-heading": "Put the visor on your calendar."
+    },
+    {
+      "name": "Slip Room",
+      "category": "Культура",
+      "product": "A two-room Brooklyn ceramic studio opens wheel and glaze sessions to the neighbourhood.",
+      "interaction": "Book a studio class",
+      "states": [
+        [
+          "a",
+          "Круг"
+        ],
+        [
+          "b",
+          "Глазурь"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "У гончарного круга",
+          "composition": "wide",
+          "visualDecision": "Руки у круга показывают реальную работу мастерской.",
+          "directionPrompt": "Treatment: At the wheel. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #302523, #f3e8da, #ba613c. Label the control “Studio practice” and make the change from Throwing to Glazing immediately visible. Show working hands at the wheel to establish the studio practice."
+        },
+        {
+          "name": "Полка мастерской",
+          "composition": "contact",
+          "visualDecision": "Сырые и готовые изделия видны рядом на рабочей полке.",
+          "directionPrompt": "Treatment: Studio shelf. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #302523, #f3e8da, #ba613c. Label the control “Studio practice” and make the change from Throwing to Glazing immediately visible. Place unfinished and fired pieces together on a working shelf."
+        },
+        {
+          "name": "Дневник обжига",
+          "composition": "folio",
+          "visualDecision": "Глазурование раскрывается как запись в дневнике мастерской.",
+          "directionPrompt": "Treatment: Firing diary. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #302523, #f3e8da, #ba613c. Label the control “Studio practice” and make the change from Throwing to Glazing immediately visible. Present glazing as an entry in the studio journal."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Throwing",
+          "facts": [
+            [
+              "Practice",
+              "Wheel"
+            ],
+            [
+              "Duration",
+              "2 hours"
+            ],
+            [
+              "Seats",
+              "6"
+            ]
+          ]
+        },
+        {
+          "state": "Glazing",
+          "facts": [
+            [
+              "Practice",
+              "Glaze"
+            ],
+            [
+              "Duration",
+              "90 min"
+            ],
+            [
+              "Seats",
+              "8"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Полка мастерской",
+      "story-heading": "The first bowl leans a little.",
+      "offer-heading": "Save a place at the bench."
+    },
+    {
+      "name": "Pip Loop",
+      "category": "Предметы",
+      "product": "An AI pendant with a small pixel face responds to a tap, wakes up and remembers a locally saved moment.",
+      "interaction": "Tap Pip",
+      "states": [
+        [
+          "a",
+          "Спит"
+        ],
+        [
+          "b",
+          "Проснулся"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Предмет-компаньон",
+          "composition": "stage",
+          "visualDecision": "Кулон и пиксельное лицо работают как единый предмет.",
+          "directionPrompt": "Treatment: Companion specimen. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Companion” and make the change from Sleepy to Awake immediately visible. Treat pendant shell and pixel face as one object."
+        },
+        {
+          "name": "Карманный питомец",
+          "composition": "pocket",
+          "visualDecision": "Состояние питомца видно на экране в ладони.",
+          "directionPrompt": "Treatment: Pocket pet. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Companion” and make the change from Sleepy to Awake immediately visible. Keep the companion’s mood visible in a pocket-sized screen."
+        },
+        {
+          "name": "Ярлык игрушки",
+          "composition": "poster",
+          "visualDecision": "Цвет шнура и игрушечная форма задают графику ярлыка.",
+          "directionPrompt": "Treatment: Toy label. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Companion” and make the change from Sleepy to Awake immediately visible. Use the cord colour and toy silhouette in the label graphic."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Sleepy",
+          "facts": [
+            [
+              "Mood",
+              "Sleepy"
+            ],
+            [
+              "Display",
+              "Dot matrix"
+            ],
+            [
+              "Loop",
+              "Orange cord"
+            ]
+          ]
+        },
+        {
+          "state": "Awake",
+          "facts": [
+            [
+              "Mood",
+              "Awake"
+            ],
+            [
+              "Display",
+              "Dot matrix"
+            ],
+            [
+              "Loop",
+              "Orange cord"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Предмет-компаньон",
+      "story-heading": "A face on the key hook.",
+      "offer-heading": "Give this Pip something to keep."
+    },
+    {
+      "name": "Span Modules",
+      "category": "Предметы",
+      "product": "A modular sofa configurator lets buyers choose the seats, colour and upholstery, then save their arrangement.",
+      "interaction": "Save configuration",
+      "states": [
+        [
+          "a",
+          "Два места"
+        ],
+        [
+          "b",
+          "Три места"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Мебельный подиум",
+          "composition": "stage",
+          "visualDecision": "Два и три места показаны с одной точки перед диваном.",
+          "directionPrompt": "Treatment: Sofa plinth. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #38352d, #f5eedf, #a3844f. Label the control “Seats” and make the change from Two seats to Three seats immediately visible. Show two and three seats from one frontal viewpoint."
+        },
+        {
+          "name": "План модулей",
+          "composition": "plate",
+          "visualDecision": "Схема показывает число модулей и ширину сборки.",
+          "directionPrompt": "Treatment: Module plan. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #38352d, #f5eedf, #a3844f. Label the control “Seats” and make the change from Two seats to Three seats immediately visible. Diagram the module count and total width."
+        },
+        {
+          "name": "Альбом обивки",
+          "composition": "folio",
+          "visualDecision": "Обивка, цвет и итоговая цена собраны как заказ материала.",
+          "directionPrompt": "Treatment: Upholstery book. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #38352d, #f5eedf, #a3844f. Label the control “Seats” and make the change from Two seats to Three seats immediately visible. Present fabric, colour and price as an upholstery order."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Two seats",
+          "facts": [
+            [
+              "Width",
+              "180 cm"
+            ],
+            [
+              "Modules",
+              "2"
+            ],
+            [
+              "Base",
+              "€1,600"
+            ]
+          ]
+        },
+        {
+          "state": "Three seats",
+          "facts": [
+            [
+              "Width",
+              "260 cm"
+            ],
+            [
+              "Modules",
+              "3"
+            ],
+            [
+              "Base",
+              "€2,250"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Альбом обивки",
+      "story-heading": "The extra seat that fits the wall.",
+      "offer-heading": "Take the sofa into your room plan."
+    },
+    {
+      "name": "Setlist Training",
+      "category": "Приложения",
+      "product": "A training activity app times a strength or running session and records it in a local activity log.",
+      "interaction": "Start workout",
+      "states": [
+        [
+          "a",
+          "Силовая"
+        ],
+        [
+          "b",
+          "Бег"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Спортивный секундомер",
+          "composition": "instrument",
+          "visualDecision": "Секундомер и характер интервалов занимают рабочий пульт.",
+          "directionPrompt": "Treatment: Training timer. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #17294b, #edf0f7, #436bc3. Label the control “Workout” and make the change from Strength to Run immediately visible. Let the stopwatch and interval pattern dominate the console."
+        },
+        {
+          "name": "Дневник движения",
+          "composition": "pocket",
+          "visualDecision": "Завершённое занятие появляется в мобильном журнале.",
+          "directionPrompt": "Treatment: Pocket activity log. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #17294b, #edf0f7, #436bc3. Label the control “Workout” and make the change from Strength to Run immediately visible. Add the completed session to a pocket activity log."
+        },
+        {
+          "name": "Табло тренировки",
+          "composition": "board",
+          "visualDecision": "Тип занятия и цель собраны как строка спортивного табло.",
+          "directionPrompt": "Treatment: Training board. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #17294b, #edf0f7, #436bc3. Label the control “Workout” and make the change from Strength to Run immediately visible. Set activity type and target like a training scoreboard."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Strength",
+          "facts": [
+            [
+              "Session",
+              "Strength"
+            ],
+            [
+              "Plan",
+              "3 sets"
+            ],
+            [
+              "Target",
+              "18 min"
+            ]
+          ]
+        },
+        {
+          "state": "Run",
+          "facts": [
+            [
+              "Session",
+              "Run"
+            ],
+            [
+              "Plan",
+              "Steady pace"
+            ],
+            [
+              "Target",
+              "25 min"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Minute Index",
+      "category": "Приложения",
+      "product": "A team analytics dashboard compares fictional meeting time, participation and focus, with a downloadable team report.",
+      "interaction": "Export team report",
+      "states": [
+        [
+          "a",
+          "Неделя"
+        ],
+        [
+          "b",
+          "Прошлая"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Недельная сводка",
+          "composition": "board",
+          "visualDecision": "Недельные часы и участие соседствуют с графиком по дням.",
+          "directionPrompt": "Treatment: Weekly summary. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #1a2842, #ebeefa, #415bb3. Label the control “Period” and make the change from This week to Last week immediately visible. Pair weekly hours and participation with the daily chart."
+        },
+        {
+          "name": "Пульс встреч",
+          "composition": "instrument",
+          "visualDecision": "Линия встреч показывает пики рабочей недели.",
+          "directionPrompt": "Treatment: Meeting pulse. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #1a2842, #ebeefa, #415bb3. Label the control “Period” and make the change from This week to Last week immediately visible. Use the meeting trace to show the week’s peaks."
+        },
+        {
+          "name": "Редакционная ведомость",
+          "composition": "index",
+          "visualDecision": "Цифры команды поданы как ведомость для экспорта.",
+          "directionPrompt": "Treatment: Team ledger. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #1a2842, #ebeefa, #415bb3. Label the control “Period” and make the change from This week to Last week immediately visible. Arrange team figures as an exportable ledger."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "This week",
+          "facts": [
+            [
+              "Meetings",
+              "18"
+            ],
+            [
+              "Time",
+              "12.4 h"
+            ],
+            [
+              "Participation",
+              "74%"
+            ]
+          ]
+        },
+        {
+          "state": "Last week",
+          "facts": [
+            [
+              "Meetings",
+              "23"
+            ],
+            [
+              "Time",
+              "16.8 h"
+            ],
+            [
+              "Participation",
+              "68%"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Редакционная ведомость",
+      "story-heading": "Where did Thursday afternoon go?",
+      "offer-heading": "Bring the figures to the next planning session."
+    },
+    {
+      "name": "Atelier Nordhavn",
+      "category": "Архитектура",
+      "product": "Fourteen Copenhagen architects present a rotating Harbour Bath House model and six built works with a year, location and floor area.",
+      "interaction": "Open project dossier",
+      "states": [
+        [
+          "a",
+          "Купальня"
+        ],
+        [
+          "b",
+          "Двор"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Макет на столе",
+          "composition": "plate",
+          "visualDecision": "Деревянные ступени купальни можно осмотреть во вращении.",
+          "directionPrompt": "Treatment: Model-room table. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #112c38, #e3f1ec, #428c92. Label the control “Project” and make the change from Harbour Bath to Brick Court immediately visible. Rotate the stepped timber bath model on a study table."
+        },
+        {
+          "name": "Гавань в движении",
+          "composition": "wide",
+          "visualDecision": "Объём гавани сочетается с крупным заявлением бюро.",
+          "directionPrompt": "Treatment: Harbour panorama. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #112c38, #e3f1ec, #428c92. Label the control “Project” and make the change from Harbour Bath to Brick Court immediately visible. Pair the dimensional harbour with the practice statement."
+        },
+        {
+          "name": "Реестр бюро",
+          "composition": "index",
+          "visualDecision": "Шесть построек выбираются из каталога бюро.",
+          "directionPrompt": "Treatment: Practice index. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #112c38, #e3f1ec, #428c92. Label the control “Project” and make the change from Harbour Bath to Brick Court immediately visible. Let visitors select all six built works from the practice index."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Harbour Bath",
+          "facts": [
+            [
+              "Place",
+              "Sydhavn"
+            ],
+            [
+              "Year",
+              "2025"
+            ],
+            [
+              "Area",
+              "620 m²"
+            ]
+          ]
+        },
+        {
+          "state": "Brick Court",
+          "facts": [
+            [
+              "Place",
+              "Nørrebro"
+            ],
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Area",
+              "1,820 m²"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Макет на столе",
+      "story-heading": "The route to the water.",
+      "offer-heading": "Start with a public place."
+    },
+    {
+      "name": "Trail Pocket",
+      "category": "Приложения",
+      "product": "An iPhone hiking home screen compares local trailheads and opens a route for a walk.",
+      "interaction": "Start hike",
+      "states": [
+        [
+          "a",
+          "Вереск"
+        ],
+        [
+          "b",
+          "Сосны"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Карманный маршрут",
+          "composition": "pocket",
+          "visualDecision": "Путь, набор высоты и запуск помещаются в карманный экран.",
+          "directionPrompt": "Treatment: Pocket path. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #23352c, #eaf0e4, #658657. Label the control “Route” and make the change from Heather Ridge to Pine Loop immediately visible. Fit route, elevation and start into one pocket workspace."
+        },
+        {
+          "name": "Окно на тропу",
+          "composition": "wide",
+          "visualDecision": "Фотография тропы и профиль показывают характер похода.",
+          "directionPrompt": "Treatment: Trail window. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #23352c, #eaf0e4, #658657. Label the control “Route” and make the change from Heather Ridge to Pine Loop immediately visible. Use trail photography and elevation to show the walk’s character."
+        },
+        {
+          "name": "Топографическая карта",
+          "composition": "plate",
+          "visualDecision": "Высотный профиль служит основной навигационной схемой.",
+          "directionPrompt": "Treatment: Trail map. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #23352c, #eaf0e4, #658657. Label the control “Route” and make the change from Heather Ridge to Pine Loop immediately visible. Use elevation as the principal route diagram."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Heather Ridge",
+          "facts": [
+            [
+              "Distance",
+              "5.8 km"
+            ],
+            [
+              "Elevation",
+              "240 m"
+            ],
+            [
+              "Time",
+              "1 h 45"
+            ]
+          ]
+        },
+        {
+          "state": "Pine Loop",
+          "facts": [
+            [
+              "Distance",
+              "3.6 km"
+            ],
+            [
+              "Elevation",
+              "95 m"
+            ],
+            [
+              "Time",
+              "55 min"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Relay Works",
+      "category": "Технологии",
+      "product": "A defence start-up presents weather-resilient enclosures and materials testing through a moving dithered field.",
+      "interaction": "Open test note",
+      "states": [
+        [
+          "a",
+          "Погода"
+        ],
+        [
+          "b",
+          "Материалы"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Сигнальная афиша",
+          "composition": "poster",
+          "visualDecision": "Крупный набор сопоставлен с анимированным полем точек.",
+          "directionPrompt": "Treatment: Signal broadside. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #1f2020, #eae6dd, #f3853f. Label the control “Field study” and make the change from Weather to Materials immediately visible. Pair condensed display type with a moving dither field."
+        },
+        {
+          "name": "Растровый полигон",
+          "composition": "plate",
+          "visualDecision": "Плотность растра передаёт смену исследовательского режима.",
+          "directionPrompt": "Treatment: Raster field. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #1f2020, #eae6dd, #f3853f. Label the control “Field study” and make the change from Weather to Materials immediately visible. Vary raster density between research modes."
+        },
+        {
+          "name": "Испытательный журнал",
+          "composition": "index",
+          "visualDecision": "Погодные и материальные испытания стоят в одном реестре.",
+          "directionPrompt": "Treatment: Test register. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #1f2020, #eae6dd, #f3853f. Label the control “Field study” and make the change from Weather to Materials immediately visible. Index weather and materials tests as separate entries."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Weather",
+          "facts": [
+            [
+              "Test",
+              "Wet weather"
+            ],
+            [
+              "Unit",
+              "Housing 08"
+            ],
+            [
+              "Duration",
+              "72 h"
+            ]
+          ]
+        },
+        {
+          "state": "Materials",
+          "facts": [
+            [
+              "Test",
+              "Materials"
+            ],
+            [
+              "Unit",
+              "Panel 12"
+            ],
+            [
+              "Duration",
+              "48 h"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Растровый полигон",
+      "story-heading": "Label the specimen before the rain.",
+      "offer-heading": "Carry the exposure record."
+    },
+    {
+      "name": "Alder Row · Mill",
+      "category": "Архитектура",
+      "product": "Thirty-six apartments occupy a restored textile mill in Manchester, from £285,000. Explore the building and request a viewing.",
+      "interaction": "Arrange a viewing",
+      "states": [
+        [
+          "a",
+          "Фасад"
+        ],
+        [
+          "b",
+          "Лофт"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Мельница у канала",
+          "composition": "wide",
+          "visualDecision": "Длинный кирпичный фасад читается с противоположного берега.",
+          "directionPrompt": "Treatment: Mill on the canal. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #30231e, #f7e8d8, #c04d34. Label the control “Mill view” and make the change from Exterior to Loft immediately visible. Read the long brick facade from across the canal."
+        },
+        {
+          "name": "История кирпича",
+          "composition": "folio",
+          "visualDecision": "История фабрики продолжается в светлом интерьере.",
+          "directionPrompt": "Treatment: Brickwork feature. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #30231e, #f7e8d8, #c04d34. Label the control “Mill view” and make the change from Exterior to Loft immediately visible. Carry the mill story into a naturally lit loft."
+        },
+        {
+          "name": "Альбом лофтов",
+          "composition": "contact",
+          "visualDecision": "Фасад, окно и двор собраны в альбом здания.",
+          "directionPrompt": "Treatment: Loft album. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #30231e, #f7e8d8, #c04d34. Label the control “Mill view” and make the change from Exterior to Loft immediately visible. Collect facade, window and courtyard details into a building album."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Exterior",
+          "facts": [
+            [
+              "Homes",
+              "36"
+            ],
+            [
+              "From",
+              "£285,000"
+            ],
+            [
+              "Place",
+              "Manchester"
+            ]
+          ]
+        },
+        {
+          "state": "Loft",
+          "facts": [
+            [
+              "Homes",
+              "36"
+            ],
+            [
+              "From",
+              "£285,000"
+            ],
+            [
+              "Place",
+              "Manchester"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Альбом лофтов",
+      "story-heading": "Where the looms once stood.",
+      "offer-heading": "Walk the building in person."
+    },
+    {
+      "name": "Northwind Robotics",
+      "category": "Технологии",
+      "product": "A warehouse picking arm works across 60 fulfilment centres. Three performance figures and two customer stories lead to a local live demo booking.",
+      "interaction": "Book a live demo",
+      "states": [
+        [
+          "a",
+          "Посылки"
+        ],
+        [
+          "b",
+          "Контейнеры"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Ячейка склада",
+          "composition": "wide",
+          "visualDecision": "Полный кадр показывает робота в работающей складской ячейке.",
+          "directionPrompt": "Treatment: Warehouse cell. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #1f2020, #eae6dd, #f3853f. Label the control “Customer story” and make the change from Parcel to Tote immediately visible. Frame the robot inside a working fulfilment cell."
+        },
+        {
+          "name": "Производительность",
+          "composition": "board",
+          "visualDecision": "Три цифры показывают масштаб и производительность.",
+          "directionPrompt": "Treatment: Picking figures. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #1f2020, #eae6dd, #f3853f. Label the control “Customer story” and make the change from Parcel to Tote immediately visible. Give scale and performance three explicit readings."
+        },
+        {
+          "name": "Истории смены",
+          "composition": "folio",
+          "visualDecision": "Два клиентских сценария поданы как записи рабочей смены.",
+          "directionPrompt": "Treatment: Shift journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #1f2020, #eae6dd, #f3853f. Label the control “Customer story” and make the change from Parcel to Tote immediately visible. Tell the two customer scenarios as shift reports."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Parcel",
+          "facts": [
+            [
+              "Sites",
+              "60 centres"
+            ],
+            [
+              "Rate",
+              "720 picks per hour"
+            ],
+            [
+              "Accuracy",
+              "99.2%"
+            ]
+          ]
+        },
+        {
+          "state": "Tote",
+          "facts": [
+            [
+              "Sites",
+              "60 centres"
+            ],
+            [
+              "Rate",
+              "610 picks per hour"
+            ],
+            [
+              "Accuracy",
+              "99.5%"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Производительность",
+      "story-heading": "The tote that changed the trial.",
+      "offer-heading": "See your kind of load in the cell."
+    },
+    {
+      "name": "Bedform Slicer",
+      "category": "Приложения",
+      "product": "A browser workbench orients a sample model, adjusts layer height and previews layers before exporting a slice summary.",
+      "interaction": "Export slice summary",
+      "states": [
+        [
+          "a",
+          "Сосуд"
+        ],
+        [
+          "b",
+          "Кронштейн"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Стол слайсера",
+          "composition": "plate",
+          "visualDecision": "Модель стоит на сетке стола с отмеченным текущим срезом.",
+          "directionPrompt": "Treatment: Print bed. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #1a2842, #ebeefa, #415bb3. Label the control “Model” and make the change from Vessel to Bracket immediately visible. Put the model on a gridded bed with a visible slicing plane."
+        },
+        {
+          "name": "Пульт слоёв",
+          "composition": "instrument",
+          "visualDecision": "Пульт связывает масштаб, слой и положение среза.",
+          "directionPrompt": "Treatment: Layer console. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #1a2842, #ebeefa, #415bb3. Label the control “Model” and make the change from Vessel to Bracket immediately visible. Connect scale, layer height and section position on the console."
+        },
+        {
+          "name": "Лист подготовки",
+          "composition": "board",
+          "visualDecision": "Параметры подготовки собраны в экспортируемую спецификацию.",
+          "directionPrompt": "Treatment: Preparation sheet. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #1a2842, #ebeefa, #415bb3. Label the control “Model” and make the change from Vessel to Bracket immediately visible. Collect the preparation settings into an exportable specification."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Vessel",
+          "facts": [
+            [
+              "Model",
+              "Vessel"
+            ],
+            [
+              "Height",
+              "82 mm"
+            ],
+            [
+              "Layer",
+              "0.20 mm"
+            ]
+          ]
+        },
+        {
+          "state": "Bracket",
+          "facts": [
+            [
+              "Model",
+              "Bracket"
+            ],
+            [
+              "Height",
+              "46 mm"
+            ],
+            [
+              "Layer",
+              "0.20 mm"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Лист подготовки",
+      "story-heading": "The layer that gave the lip away.",
+      "offer-heading": "File a slice summary."
+    },
+    {
+      "name": "Baseline School",
+      "category": "Здоровье",
+      "product": "A tennis school offers serve and rally coaching on its bright local courts. Choose a programme and a class time.",
+      "interaction": "Book a court session",
+      "states": [
+        [
+          "a",
+          "Подача"
+        ],
+        [
+          "b",
+          "Розыгрыш"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Корт как афиша",
+          "composition": "poster",
+          "visualDecision": "Линии корта и цвет грунта задают характер плаката.",
+          "directionPrompt": "Treatment: Court poster. Set the headline in condensed poster type. Join a broad ink-colour panel with a contrasting rectangular piece of the scene. Work with #272c22, #f0efda, #9aaf54. Label the control “Programme” and make the change from Serve to Rally immediately visible. Take the court lines and clay colour into the poster."
+        },
+        {
+          "name": "Подача в движении",
+          "composition": "wide",
+          "visualDecision": "Дальний план показывает жест подачи на полном корте.",
+          "directionPrompt": "Treatment: Service panorama. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #272c22, #f0efda, #9aaf54. Label the control “Programme” and make the change from Serve to Rally immediately visible. Frame the serve against the full court."
+        },
+        {
+          "name": "Школа на бумаге",
+          "composition": "folio",
+          "visualDecision": "Занятия подачи и розыгрыша собраны в программу школы.",
+          "directionPrompt": "Treatment: Tennis programme. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #272c22, #f0efda, #9aaf54. Label the control “Programme” and make the change from Serve to Rally immediately visible. Arrange serve and rally sessions as a school programme."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Serve",
+          "facts": [
+            [
+              "Focus",
+              "Serve"
+            ],
+            [
+              "Level",
+              "Improver"
+            ],
+            [
+              "Length",
+              "55 min"
+            ]
+          ]
+        },
+        {
+          "state": "Rally",
+          "facts": [
+            [
+              "Focus",
+              "Rally"
+            ],
+            [
+              "Level",
+              "Beginner"
+            ],
+            [
+              "Length",
+              "55 min"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Подача в движении",
+      "story-heading": "What happens after the first good ball?",
+      "offer-heading": "Pick your next 55 minutes."
+    },
+    {
+      "name": "Mise",
+      "category": "Приложения",
+      "product": "One roast chicken recipe for four, 75 minutes, nine ingredients to tick off and six guided cooking steps.",
+      "interaction": "Start cooking",
+      "states": [
+        [
+          "a",
+          "Состав"
+        ],
+        [
+          "b",
+          "Шаги"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Кухонная карточка",
+          "composition": "pocket",
+          "visualDecision": "Фото блюда, состав и переход к шагам помещаются на телефоне.",
+          "directionPrompt": "Treatment: Pocket recipe. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #23352c, #eaf0e4, #658657. Label the control “Recipe view” and make the change from Ingredients to Method immediately visible. Fit the dish photograph, ingredients and guided method on a phone."
+        },
+        {
+          "name": "Разворот повара",
+          "composition": "folio",
+          "visualDecision": "Готовая курица и подпись к рецепту образуют кулинарный разворот.",
+          "directionPrompt": "Treatment: Cook’s spread. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #23352c, #eaf0e4, #658657. Label the control “Recipe view” and make the change from Ingredients to Method immediately visible. Pair the finished chicken with an editorial recipe caption."
+        },
+        {
+          "name": "Стол приготовления",
+          "composition": "board",
+          "visualDecision": "Галочки ингредиентов и этапы работают как стол подготовки.",
+          "directionPrompt": "Treatment: Prep station. Build an overview with prominent numbers and legible working panels. Make values, context and the primary action visible together. Work with #23352c, #eaf0e4, #658657. Label the control “Recipe view” and make the change from Ingredients to Method immediately visible. Make the ingredient checklist and stages function as a prep station."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Ingredients",
+          "facts": [
+            [
+              "Serves",
+              "4 people"
+            ],
+            [
+              "Time",
+              "75 min"
+            ],
+            [
+              "Ingredients",
+              "9"
+            ]
+          ]
+        },
+        {
+          "state": "Method",
+          "facts": [
+            [
+              "Serves",
+              "4 people"
+            ],
+            [
+              "Time",
+              "75 min"
+            ],
+            [
+              "Steps",
+              "6"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Кухонная карточка",
+      "story-heading": "The corner piece belongs to the cook.",
+      "offer-heading": "What is left to buy?"
+    },
+    {
+      "name": "Trail · Summit",
+      "category": "Приложения",
+      "product": "An iPhone home screen highlights an 11.4 km recommendation, gain, estimated time, trailhead weather and three saved routes.",
+      "interaction": "Start hike",
+      "states": [
+        [
+          "a",
+          "Кварцевый"
+        ],
+        [
+          "b",
+          "Озёрный"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Главная тропа",
+          "composition": "wide",
+          "visualDecision": "Кварцевый гребень открывает подробную карточку маршрута.",
+          "directionPrompt": "Treatment: Recommended ridge. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #23352c, #eaf0e4, #658657. Label the control “Route” and make the change from Quartz Ridge to Lake Lookout immediately visible. Lead with Quartz Ridge and its route detail."
+        },
+        {
+          "name": "Походный компас",
+          "composition": "pocket",
+          "visualDecision": "Погода, три сохранённых пути и запуск находятся в мобильном блоке.",
+          "directionPrompt": "Treatment: Hiking compass. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #23352c, #eaf0e4, #658657. Label the control “Route” and make the change from Quartz Ridge to Lake Lookout immediately visible. Keep weather, three saved routes and start in one mobile block."
+        },
+        {
+          "name": "Паспорт маршрута",
+          "composition": "plate",
+          "visualDecision": "Набор высоты и дистанция образуют паспорт похода.",
+          "directionPrompt": "Treatment: Route plate. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #23352c, #eaf0e4, #658657. Label the control “Route” and make the change from Quartz Ridge to Lake Lookout immediately visible. Pair elevation and distance in a route dossier."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Quartz Ridge",
+          "facts": [
+            [
+              "Distance",
+              "11.4 km"
+            ],
+            [
+              "Elevation",
+              "640 m"
+            ],
+            [
+              "Time",
+              "3 h 45"
+            ]
+          ]
+        },
+        {
+          "state": "Lake Lookout",
+          "facts": [
+            [
+              "Distance",
+              "7.2 km"
+            ],
+            [
+              "Elevation",
+              "310 m"
+            ],
+            [
+              "Time",
+              "2 h 15"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Паспорт маршрута",
+      "story-heading": "Where the two paths part.",
+      "offer-heading": "Put one walk in your pocket."
+    },
+    {
+      "name": "Lattice",
+      "category": "Технологии",
+      "product": "A materials AI lab opens with a rotatable crystal and presents three research areas, four recent papers and open roles.",
+      "interaction": "Read research note",
+      "states": [
+        [
+          "a",
+          "Кубическая"
+        ],
+        [
+          "b",
+          "Алмазная"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Кристаллографический лист",
+          "composition": "plate",
+          "visualDecision": "Узлы и связи читаются как кристаллографическая модель.",
+          "directionPrompt": "Treatment: Crystal plate. Build a technical plate that pairs a labelled drawing or diagram with the selected item dossier and a scale of relevant parameters. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Structure” and make the change from Cubic to Diamond immediately visible. Render atomic sites and bonds as a crystallographic specimen."
+        },
+        {
+          "name": "Лабораторный прибор",
+          "composition": "instrument",
+          "visualDecision": "Вращение даёт рассмотреть объём ячейки с другого угла.",
+          "directionPrompt": "Treatment: Lattice instrument. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Structure” and make the change from Cubic to Diamond immediately visible. Let rotation reveal the unit cell from another angle."
+        },
+        {
+          "name": "Атлас исследований",
+          "composition": "index",
+          "visualDecision": "Кристалл соседствует с перечнем исследований лаборатории.",
+          "directionPrompt": "Treatment: Research atlas. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #2d2645, #eeebf6, #8c73bd. Label the control “Structure” and make the change from Cubic to Diamond immediately visible. Place the crystal beside the lab’s research register."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Cubic",
+          "facts": [
+            [
+              "Lattice",
+              "Cubic"
+            ],
+            [
+              "View",
+              "Unit cell"
+            ],
+            [
+              "Method",
+              "Structure search"
+            ]
+          ]
+        },
+        {
+          "state": "Diamond",
+          "facts": [
+            [
+              "Lattice",
+              "Diamond"
+            ],
+            [
+              "View",
+              "Unit cell"
+            ],
+            [
+              "Method",
+              "Bond screening"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Лабораторный прибор",
+      "story-heading": "Start with the empty space.",
+      "offer-heading": "Keep a cell study."
+    },
+    {
+      "name": "Forma Milano",
+      "category": "Магазины",
+      "product": "Milan maker Forma leads with its €1,950 Arco lounge chair, followed by four more pieces, named designers and Milan and New York showroom addresses.",
+      "interaction": "Add piece to bag",
+      "states": [
+        [
+          "a",
+          "Arco"
+        ],
+        [
+          "b",
+          "Скамья"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Кресло в галерее",
+          "composition": "stage",
+          "visualDecision": "Изгиб дерева и оливковая обивка видны на первом плане.",
+          "directionPrompt": "Treatment: Chair gallery. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #23352c, #eaf0e4, #658657. Label the control “Piece” and make the change from Arco to Bench immediately visible. Foreground the ash curve and olive upholstery."
+        },
+        {
+          "name": "Миланский каталог",
+          "composition": "folio",
+          "visualDecision": "Цена и имя дизайнера стоят прямо у предмета.",
+          "directionPrompt": "Treatment: Milan catalogue. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #23352c, #eaf0e4, #658657. Label the control “Piece” and make the change from Arco to Bench immediately visible. Set the price and designer next to the piece."
+        },
+        {
+          "name": "Шоурум пяти вещей",
+          "composition": "contact",
+          "visualDecision": "Пять изделий последовательно раскрывают ассортимент шоурума.",
+          "directionPrompt": "Treatment: Five-piece showroom. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #23352c, #eaf0e4, #658657. Label the control “Piece” and make the change from Arco to Bench immediately visible. Use the five pieces to reveal the showroom collection."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Arco",
+          "facts": [
+            [
+              "Designer",
+              "Livia Neri"
+            ],
+            [
+              "Material",
+              "Ash and wool"
+            ],
+            [
+              "Price",
+              "€1,950"
+            ]
+          ]
+        },
+        {
+          "state": "Bench",
+          "facts": [
+            [
+              "Designer",
+              "Elio Sala"
+            ],
+            [
+              "Material",
+              "Oak and canvas"
+            ],
+            [
+              "Price",
+              "€980"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Миланский каталог",
+      "story-heading": "A chair you can walk around.",
+      "offer-heading": "Choose a piece to live with."
+    },
+    {
+      "name": "Tide Ceramics",
+      "category": "Магазины",
+      "product": "Two Cornish potters offer eight stoneware pieces from £24, a short kiln film, market dates and a wholesale enquiry.",
+      "interaction": "Add piece to bag",
+      "states": [
+        [
+          "a",
+          "Кружка"
+        ],
+        [
+          "b",
+          "Чаша"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Гончарная полка",
+          "composition": "contact",
+          "visualDecision": "Восемь форм различимы по силуэту, глазури и цене.",
+          "directionPrompt": "Treatment: Potter’s shelf. Compose a contact sheet. Set the main image against two smaller detail frames and captions, with the controls below the sheet. Work with #112c38, #e3f1ec, #428c92. Label the control “Piece” and make the change from Salt mug to Blue bowl immediately visible. Distinguish all eight forms by silhouette, glaze and price."
+        },
+        {
+          "name": "Береговая мастерская",
+          "composition": "wide",
+          "visualDecision": "Ведущий кадр сосуда вводит в историю береговой мастерской.",
+          "directionPrompt": "Treatment: Coastal workshop. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #112c38, #e3f1ec, #428c92. Label the control “Piece” and make the change from Salt mug to Blue bowl immediately visible. Lead from a vessel photograph into the coastal studio story."
+        },
+        {
+          "name": "Тетрадь керамистов",
+          "composition": "folio",
+          "visualDecision": "Записи об изделиях продолжаются коротким фильмом о печи.",
+          "directionPrompt": "Treatment: Studio journal. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #112c38, #e3f1ec, #428c92. Label the control “Piece” and make the change from Salt mug to Blue bowl immediately visible. Continue the ceramicists’ object notes with a short kiln film."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Salt mug",
+          "facts": [
+            [
+              "Glaze",
+              "Salt white"
+            ],
+            [
+              "Form",
+              "Mug"
+            ],
+            [
+              "Price",
+              "£28"
+            ]
+          ]
+        },
+        {
+          "state": "Blue bowl",
+          "facts": [
+            [
+              "Glaze",
+              "Sea blue"
+            ],
+            [
+              "Form",
+              "Bowl"
+            ],
+            [
+              "Price",
+              "£36"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Береговая мастерская",
+      "story-heading": "The mug by the kiln door.",
+      "offer-heading": "Take a pot from the shelf."
+    },
+    {
+      "name": "Alder Row · Homes",
+      "category": "Архитектура",
+      "product": "Four apartment types share a Manchester mill of 36 homes from £285,000. See floor areas, industrial history and shared spaces before selecting a viewing.",
+      "interaction": "Choose a viewing",
+      "states": [
+        [
+          "a",
+          "Студия"
+        ],
+        [
+          "b",
+          "Лофт"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Реестр квартир",
+          "composition": "index",
+          "visualDecision": "Четыре планировки сравниваются по площади и цене.",
+          "directionPrompt": "Treatment: Apartment register. Use a compact Swiss register. Place a numbered, selectable index at the left and the corresponding evidence and facts at the right. Work with #30231e, #f7e8d8, #c04d34. Label the control “Apartment type” and make the change from Loom studio to Weaver loft immediately visible. Compare the four apartment types by floor area and price."
+        },
+        {
+          "name": "Северное окно",
+          "composition": "wide",
+          "visualDecision": "Северное окно связывает лофт с его фабричным происхождением.",
+          "directionPrompt": "Treatment: North-light loft. Fill the opening view with the subject or live field. Put the title in the quieter part of the frame and pin the selection rail just below it. Work with #30231e, #f7e8d8, #c04d34. Label the control “Apartment type” and make the change from Loom studio to Weaver loft immediately visible. Use the north-light window to connect the loft to the old mill."
+        },
+        {
+          "name": "Архив фабрики",
+          "composition": "folio",
+          "visualDecision": "Архивный рассказ приводит к выбору квартиры и просмотру.",
+          "directionPrompt": "Treatment: Mill archive. Build an editorial spread with a generous serif title, a large illustration and a column of notes. Caption the selected subject next to the visual. Work with #30231e, #f7e8d8, #c04d34. Label the control “Apartment type” and make the change from Loom studio to Weaver loft immediately visible. Connect the mill archive to the apartment and viewing choice."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Loom studio",
+          "facts": [
+            [
+              "Area",
+              "43 m²"
+            ],
+            [
+              "Bedrooms",
+              "Studio"
+            ],
+            [
+              "Price",
+              "£285,000"
+            ]
+          ]
+        },
+        {
+          "state": "Weaver loft",
+          "facts": [
+            [
+              "Area",
+              "67 m²"
+            ],
+            [
+              "Bedrooms",
+              "1"
+            ],
+            [
+              "Price",
+              "£345,000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mara Lin / Low Tide",
+      "category": "Культура",
+      "product": "Now playing on iPhone. Start Mara Lin’s fictional track at 1:42 of 3:56, seek, play or pause, read original lyrics and open the three-song queue.",
+      "interaction": "Play",
+      "states": [
+        [
+          "a",
+          "Текст"
+        ],
+        [
+          "b",
+          "Очередь"
+        ]
+      ],
+      "directions": [
+        {
+          "name": "Экран пластинки",
+          "composition": "pocket",
+          "visualDecision": "Обложка, время и ход песни читаются как экран iPhone.",
+          "directionPrompt": "Treatment: Pocket sleeve. Design a narrow mobile screen around one large focal object. Use short sections and thumb-friendly controls. Preserve the proportions of the mobile workspace on desktop. Work with #1a2842, #ebeefa, #415bb3. Label the control “Player panel” and make the change from Lyrics to Up next immediately visible. Arrange sleeve, elapsed time and progress in an iPhone workspace."
+        },
+        {
+          "name": "Обложка на стене",
+          "composition": "stage",
+          "visualDecision": "Большая обложка и лаконичные клавиши образуют стенд релиза.",
+          "directionPrompt": "Treatment: Sleeve wall. Give the object its own exhibition stage. Use a large view, terse captions and a clearly visible selection near the object. Work with #1a2842, #ebeefa, #415bb3. Label the control “Player panel” and make the change from Lyrics to Up next immediately visible. Set the sleeve and restrained transport on a release wall."
+        },
+        {
+          "name": "Плеер эфира",
+          "composition": "instrument",
+          "visualDecision": "Пульт связывает текущую песню, текст и очередь из трёх треков.",
+          "directionPrompt": "Treatment: Broadcast player. Compose an instrument panel with a dominant working view, explicit states and a separate row of controls. Work with #1a2842, #ebeefa, #415bb3. Label the control “Player panel” and make the change from Lyrics to Up next immediately visible. Connect current track, lyrics and the three-song queue on one console."
+        }
+      ],
+      "exampleData": [
+        {
+          "state": "Lyrics",
+          "facts": [
+            [
+              "Artist",
+              "Mara Lin"
+            ],
+            [
+              "Track",
+              "Low Tide"
+            ],
+            [
+              "Length",
+              "3:56"
+            ]
+          ]
+        },
+        {
+          "state": "Up next",
+          "facts": [
+            [
+              "Artist",
+              "Mara Lin"
+            ],
+            [
+              "Track",
+              "Low Tide"
+            ],
+            [
+              "Length",
+              "3:56"
+            ]
+          ]
+        }
+      ],
+      "selectedDirection": "Обложка на стене",
+      "story-heading": "The line the water leaves.",
+      "offer-heading": "Keep the words after the last note."
+    }
+  ]
+}

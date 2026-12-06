@@ -1,0 +1,17 @@
+{
+  "name": "formroom",
+  "owner": {
+    "name": "kyzdes"
+  },
+  "plugins": [
+    {
+      "name": "formroom",
+      "source": "./plugins/formroom",
+      "description": "Art direction, interactive moodboards and responsive landing pages.",
+      "version": "1.0.0"
+    }
+  ],
+  "metadata": {
+    "description": "Art direction from a short interview to a working responsive site."
+  }
+}

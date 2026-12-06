@@ -1,0 +1,1244 @@
+[
+  {
+    "id": "spool",
+    "variant": "spool-sleeve",
+    "state": "on",
+    "states": [
+      [
+        "on",
+        "Включён"
+      ],
+      [
+        "off",
+        "Без баса"
+      ]
+    ],
+    "param": "bass",
+    "name": "Spool",
+    "type": "Музыкальное приложение",
+    "group": "apps",
+    "title": "Обложка пластинки",
+    "color": "#e5e3dc",
+    "story": "The space between the chimes.",
+    "offer": "Cut your own copy."
+  },
+  {
+    "id": "p08",
+    "variant": "p08-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Медовая"
+      ],
+      [
+        "b",
+        "Лагуна"
+      ]
+    ],
+    "param": "view",
+    "name": "Marea Optics",
+    "type": "Магазин оптики",
+    "group": "objects",
+    "title": "Лоток оправ",
+    "color": "#f8e6e6",
+    "story": "A frame for the walk back.",
+    "offer": "Which pair is yours?"
+  },
+  {
+    "id": "margem",
+    "variant": "margem-cinema",
+    "state": "tide",
+    "states": [
+      [
+        "tide",
+        "Tide House"
+      ],
+      [
+        "clay",
+        "Clay Court"
+      ]
+    ],
+    "param": "project",
+    "name": "Margem Oficina",
+    "type": "Архитектурное бюро",
+    "group": "spaces",
+    "title": "Кинопанорама",
+    "color": "#e5e3dc",
+    "story": "Where a house meets the ground.",
+    "offer": "Tell us about your ground."
+  },
+  {
+    "id": "p16",
+    "variant": "p16-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Полог"
+      ],
+      [
+        "b",
+        "Река"
+      ]
+    ],
+    "param": "view",
+    "name": "Várzea Field Trust",
+    "type": "Природоохранный фонд",
+    "group": "outdoors",
+    "title": "Атлас наблюдений",
+    "color": "#eaf0e4",
+    "story": "The path that turns into a creek.",
+    "offer": "Take a notebook to the water."
+  },
+  {
+    "id": "p09",
+    "variant": "p09-plate",
+    "state": "b",
+    "states": [
+      [
+        "a",
+        "Хребет"
+      ],
+      [
+        "b",
+        "Кратер"
+      ]
+    ],
+    "param": "view",
+    "name": "Areia Mission",
+    "type": "Журнал космической миссии",
+    "group": "research",
+    "title": "Орбитальный атлас",
+    "color": "#f1dfcc",
+    "story": "Two ways to read red ground.",
+    "offer": "File a surface observation."
+  },
+  {
+    "id": "p04",
+    "variant": "p04-stage",
+    "state": "b",
+    "states": [
+      [
+        "a",
+        "Складка"
+      ],
+      [
+        "b",
+        "Решётка"
+      ]
+    ],
+    "param": "view",
+    "name": "Strata Bureau",
+    "type": "Студия 3D-печати",
+    "group": "objects",
+    "title": "Матовое изделие",
+    "color": "#f2e9f0",
+    "story": "A fold you can feel with a thumbnail.",
+    "offer": "Start with a section."
+  },
+  {
+    "id": "p50",
+    "variant": "p50-wide",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Подача"
+      ],
+      [
+        "b",
+        "Розыгрыш"
+      ]
+    ],
+    "param": "view",
+    "name": "Baseline School",
+    "type": "Теннисная школа",
+    "group": "outdoors",
+    "title": "Подача в движении",
+    "color": "#f0efda",
+    "story": "What happens after the first good ball?",
+    "offer": "Pick your next 55 minutes."
+  },
+  {
+    "id": "p17",
+    "variant": "p17-wide",
+    "state": "b",
+    "states": [
+      [
+        "a",
+        "Отдых"
+      ],
+      [
+        "b",
+        "Дыхание"
+      ]
+    ],
+    "param": "view",
+    "name": "Flute House NYC",
+    "type": "Велнес-студия",
+    "group": "outdoors",
+    "title": "Рифлёная завеса",
+    "color": "#eeebf6",
+    "story": "Behind the second door.",
+    "offer": "Leave a little room in the day."
+  },
+  {
+    "id": "p24",
+    "variant": "p24-poster",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Бистро"
+      ],
+      [
+        "b",
+        "Рыбный бар"
+      ]
+    ],
+    "param": "view",
+    "name": "Cover Charge",
+    "type": "Брендинг ресторанов",
+    "group": "culture",
+    "title": "Меню как плакат",
+    "color": "#f7e8d8",
+    "story": "The menu after Friday service.",
+    "offer": "What is on your counter?"
+  },
+  {
+    "id": "p53",
+    "variant": "p53-instrument",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Кубическая"
+      ],
+      [
+        "b",
+        "Алмазная"
+      ]
+    ],
+    "param": "view",
+    "name": "Lattice",
+    "type": "Исследовательская лаборатория",
+    "group": "research",
+    "title": "Лабораторный прибор",
+    "color": "#eeebf6",
+    "story": "Start with the empty space.",
+    "offer": "Keep a cell study."
+  },
+  {
+    "id": "luma",
+    "variant": "luma-studio",
+    "state": "amber",
+    "states": [
+      [
+        "daylight",
+        "Дневной"
+      ],
+      [
+        "amber",
+        "Янтарный"
+      ]
+    ],
+    "param": "light",
+    "name": "Luma 02",
+    "type": "Предметный дизайн",
+    "group": "objects",
+    "title": "Предметная съёмка",
+    "color": "#e5e3dc",
+    "story": "One more chapter.",
+    "offer": "A place beside your book."
+  },
+  {
+    "id": "p07",
+    "variant": "p07-poster",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Parcel"
+      ],
+      [
+        "b",
+        "Resonance"
+      ]
+    ],
+    "param": "view",
+    "name": "Counterform",
+    "type": "Агентство айдентики",
+    "group": "culture",
+    "title": "Плакатная айдентика",
+    "color": "#edf0f7",
+    "story": "The parcel that became the proof.",
+    "offer": "Bring the thing that gets printed."
+  },
+  {
+    "id": "p51",
+    "variant": "p51-pocket",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Состав"
+      ],
+      [
+        "b",
+        "Шаги"
+      ]
+    ],
+    "param": "view",
+    "name": "Mise",
+    "type": "Кулинарное приложение",
+    "group": "apps",
+    "title": "Кухонная карточка",
+    "color": "#eaf0e4",
+    "story": "The corner piece belongs to the cook.",
+    "offer": "What is left to buy?"
+  },
+  {
+    "id": "p40",
+    "variant": "p40-stage",
+    "state": "b",
+    "states": [
+      [
+        "a",
+        "Спит"
+      ],
+      [
+        "b",
+        "Проснулся"
+      ]
+    ],
+    "param": "view",
+    "name": "Pip Loop",
+    "type": "Интерактивный кулон",
+    "group": "objects",
+    "title": "Предмет-компаньон",
+    "color": "#eeebf6",
+    "story": "A face on the key hook.",
+    "offer": "Give this Pip something to keep."
+  },
+  {
+    "id": "p31",
+    "variant": "p31-folio",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Гребень"
+      ],
+      [
+        "b",
+        "Фьорд"
+      ]
+    ],
+    "param": "view",
+    "name": "Traverse Journal",
+    "type": "Приключенческие туры",
+    "group": "outdoors",
+    "title": "Путевые заметки",
+    "color": "#e3f1ec",
+    "story": "The hut at the second saddle.",
+    "offer": "Put a route on the calendar."
+  },
+  {
+    "id": "p28",
+    "variant": "p28-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Стекло"
+      ],
+      [
+        "b",
+        "Металл"
+      ]
+    ],
+    "param": "view",
+    "name": "Iris Vale",
+    "type": "Предметная фотография",
+    "group": "culture",
+    "title": "Контактный отпечаток",
+    "color": "#edf0f7",
+    "story": "The reflection was the subject.",
+    "offer": "What should the light describe?"
+  },
+  {
+    "id": "p44",
+    "variant": "p44-plate",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Купальня"
+      ],
+      [
+        "b",
+        "Двор"
+      ]
+    ],
+    "param": "view",
+    "name": "Atelier Nordhavn",
+    "type": "Архитектурное бюро",
+    "group": "spaces",
+    "title": "Макет на столе",
+    "color": "#e3f1ec",
+    "story": "The route to the water.",
+    "offer": "Start with a public place."
+  },
+  {
+    "id": "p26",
+    "variant": "p26-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Город"
+      ],
+      [
+        "b",
+        "Тропа"
+      ]
+    ],
+    "param": "view",
+    "name": "Tread Objects",
+    "type": "Магазин кроссовок",
+    "group": "objects",
+    "title": "Кроссовок на подиуме",
+    "color": "#f0efda",
+    "story": "One pair ends at the kerb.",
+    "offer": "Where will this pair go?"
+  },
+  {
+    "id": "p32",
+    "variant": "p32-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Чайник"
+      ],
+      [
+        "b",
+        "Чаша"
+      ]
+    ],
+    "param": "view",
+    "name": "Pine Kiln",
+    "type": "Магазин керамики",
+    "group": "objects",
+    "title": "Фарфоровый шкаф",
+    "color": "#f7e8d8",
+    "story": "The blue goes around the corner.",
+    "offer": "Choose a piece for the table."
+  },
+  {
+    "id": "p10",
+    "variant": "p10-pocket",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Сегодня"
+      ],
+      [
+        "b",
+        "Вчера"
+      ]
+    ],
+    "param": "view",
+    "name": "Calmly",
+    "type": "Приложение для здоровья",
+    "group": "apps",
+    "title": "Вертикальный обход",
+    "color": "#eeebf6",
+    "story": "The walk that disappears in a weekly total.",
+    "offer": "Keep a note beside the numbers."
+  },
+  {
+    "id": "p15",
+    "variant": "p15-wide",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Утро"
+      ],
+      [
+        "b",
+        "Сумерки"
+      ]
+    ],
+    "param": "view",
+    "name": "Daymark Atelier",
+    "type": "Архитектурное исследование",
+    "group": "spaces",
+    "title": "Часы двора",
+    "color": "#f1e9d8",
+    "story": "The house stays still.",
+    "offer": "Name an elevation to watch."
+  },
+  {
+    "id": "p57",
+    "variant": "p57-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Текст"
+      ],
+      [
+        "b",
+        "Очередь"
+      ]
+    ],
+    "param": "view",
+    "name": "Mara Lin / Low Tide",
+    "type": "Музыкальный плеер",
+    "group": "culture",
+    "title": "Обложка на стене",
+    "color": "#ebeefa",
+    "story": "The line the water leaves.",
+    "offer": "Keep the words after the last note."
+  },
+  {
+    "id": "p27",
+    "variant": "p27-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Весна"
+      ],
+      [
+        "b",
+        "Лето"
+      ]
+    ],
+    "param": "view",
+    "name": "Common Plot",
+    "type": "Общественный сад",
+    "group": "outdoors",
+    "title": "Сезонная теплица",
+    "color": "#eaf0e4",
+    "story": "The row with the crooked label.",
+    "offer": "Take a turn at the plot."
+  },
+  {
+    "id": "p38",
+    "variant": "p38-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Корпус"
+      ],
+      [
+        "b",
+        "Оптика"
+      ]
+    ],
+    "param": "view",
+    "name": "Arc Visor",
+    "type": "VR-гарнитура",
+    "group": "objects",
+    "title": "Орбитальная витрина",
+    "color": "#ebeefa",
+    "story": "The minute after you put it on.",
+    "offer": "Put the visor on your calendar."
+  },
+  {
+    "id": "p14",
+    "variant": "p14-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "У стены"
+      ],
+      [
+        "b",
+        "На полке"
+      ]
+    ],
+    "param": "view",
+    "name": "Pro Status",
+    "type": "Домашний проектор",
+    "group": "objects",
+    "title": "Объектив крупно",
+    "color": "#edf0f7",
+    "story": "Leave the middle of the room empty.",
+    "offer": "Build your screening corner."
+  },
+  {
+    "id": "p37",
+    "variant": "p37-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Берген"
+      ],
+      [
+        "b",
+        "Поезд"
+      ]
+    ],
+    "param": "view",
+    "name": "Post by Rail",
+    "type": "Путевой журнал",
+    "group": "culture",
+    "title": "Открытки в пути",
+    "color": "#e3f1ec",
+    "story": "Written between two stops.",
+    "offer": "Take a dispatch off the train."
+  },
+  {
+    "id": "p55",
+    "variant": "p55-wide",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Кружка"
+      ],
+      [
+        "b",
+        "Чаша"
+      ]
+    ],
+    "param": "view",
+    "name": "Tide Ceramics",
+    "type": "Магазин студийной керамики",
+    "group": "objects",
+    "title": "Береговая мастерская",
+    "color": "#e3f1ec",
+    "story": "The mug by the kiln door.",
+    "offer": "Take a pot from the shelf."
+  },
+  {
+    "id": "p06",
+    "variant": "p06-instrument",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Купить"
+      ],
+      [
+        "b",
+        "Продать"
+      ]
+    ],
+    "param": "view",
+    "name": "Lilt Wallet",
+    "type": "Цифровой кошелёк",
+    "group": "apps",
+    "title": "Пульт обмена",
+    "color": "#eaf3f7",
+    "story": "What the fee takes from a round number.",
+    "offer": "Keep the quote you just made."
+  },
+  {
+    "id": "p25",
+    "variant": "p25-index",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Двор"
+      ],
+      [
+        "b",
+        "Сад"
+      ]
+    ],
+    "param": "view",
+    "name": "Studio Okabe",
+    "type": "Архитектурное бюро",
+    "group": "spaces",
+    "title": "Реестр построек",
+    "color": "#eaf0e4",
+    "story": "A room measured from the maple.",
+    "offer": "Which part of a site stays with you?"
+  },
+  {
+    "id": "p18",
+    "variant": "p18-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Гостиная"
+      ],
+      [
+        "b",
+        "Кухня"
+      ]
+    ],
+    "param": "view",
+    "name": "Dot Domestic",
+    "type": "Домашняя робототехника",
+    "group": "objects",
+    "title": "Ретрофутуристическая витрина",
+    "color": "#e8f2eb",
+    "story": "The chair that moved after breakfast.",
+    "offer": "Keep a record of this run."
+  },
+  {
+    "id": "p46",
+    "variant": "p46-plate",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Погода"
+      ],
+      [
+        "b",
+        "Материалы"
+      ]
+    ],
+    "param": "view",
+    "name": "Relay Works",
+    "type": "Инженерная студия",
+    "group": "research",
+    "title": "Растровый полигон",
+    "color": "#eae6dd",
+    "story": "Label the specimen before the rain.",
+    "offer": "Carry the exposure record."
+  },
+  {
+    "id": "p54",
+    "variant": "p54-folio",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Arco"
+      ],
+      [
+        "b",
+        "Скамья"
+      ]
+    ],
+    "param": "view",
+    "name": "Forma Milano",
+    "type": "Галерея мебели",
+    "group": "objects",
+    "title": "Миланский каталог",
+    "color": "#eaf0e4",
+    "story": "A chair you can walk around.",
+    "offer": "Choose a piece to live with."
+  },
+  {
+    "id": "p43",
+    "variant": "p43-index",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Неделя"
+      ],
+      [
+        "b",
+        "Прошлая"
+      ]
+    ],
+    "param": "view",
+    "name": "Minute Index",
+    "type": "Аналитика встреч",
+    "group": "apps",
+    "title": "Редакционная ведомость",
+    "color": "#ebeefa",
+    "story": "Where did Thursday afternoon go?",
+    "offer": "Bring the figures to the next planning session."
+  },
+  {
+    "id": "p39",
+    "variant": "p39-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Круг"
+      ],
+      [
+        "b",
+        "Глазурь"
+      ]
+    ],
+    "param": "view",
+    "name": "Slip Room",
+    "type": "Керамическая мастерская",
+    "group": "outdoors",
+    "title": "Полка мастерской",
+    "color": "#f3e8da",
+    "story": "The first bowl leans a little.",
+    "offer": "Save a place at the bench."
+  },
+  {
+    "id": "p01",
+    "variant": "p01-board",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "2025"
+      ],
+      [
+        "b",
+        "2024"
+      ]
+    ],
+    "param": "view",
+    "name": "Adora",
+    "type": "Отчёт энергокомпании",
+    "group": "research",
+    "title": "Год в цифрах",
+    "color": "#e8f2eb",
+    "story": "The first full year offshore.",
+    "offer": "Take the annual figures."
+  },
+  {
+    "id": "p35",
+    "variant": "p35-index",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Бордо"
+      ],
+      [
+        "b",
+        "Мел"
+      ]
+    ],
+    "param": "view",
+    "name": "Fold Store",
+    "type": "Магазин сумок",
+    "group": "objects",
+    "title": "Заказ по шагам",
+    "color": "#f3e8ed",
+    "story": "The crescent on the back of a chair.",
+    "offer": "Choose your Crescent."
+  },
+  {
+    "id": "p19",
+    "variant": "p19-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Предметы"
+      ],
+      [
+        "b",
+        "Пространства"
+      ]
+    ],
+    "param": "view",
+    "name": "Pinfield",
+    "type": "Поиск визуальных референсов",
+    "group": "apps",
+    "title": "Стена находок",
+    "color": "#f5eedf",
+    "story": "The image with the green edge.",
+    "offer": "Take your edit into the meeting."
+  },
+  {
+    "id": "p23",
+    "variant": "p23-wide",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Галерея"
+      ],
+      [
+        "b",
+        "Столовая"
+      ]
+    ],
+    "param": "view",
+    "name": "Grazing Light",
+    "type": "Студия светового дизайна",
+    "group": "spaces",
+    "title": "Архитектура света",
+    "color": "#f5eedf",
+    "story": "Look at the stone before the fitting.",
+    "offer": "Tell us about one room at one hour."
+  },
+  {
+    "id": "p33",
+    "variant": "p33-pocket",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Новинки"
+      ],
+      [
+        "b",
+        "Скидки"
+      ]
+    ],
+    "param": "view",
+    "name": "Turn Market",
+    "type": "Шопинг-приложение",
+    "group": "apps",
+    "title": "Карманная витрина",
+    "color": "#f8e6e6",
+    "story": "What fits on one small shelf?",
+    "offer": "Take your edit to the till."
+  },
+  {
+    "id": "p05",
+    "variant": "p05-plate",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Побережье"
+      ],
+      [
+        "b",
+        "Нагорье"
+      ]
+    ],
+    "param": "view",
+    "name": "North Signal",
+    "type": "Технологическая студия",
+    "group": "research",
+    "title": "Полевой растр",
+    "color": "#eae6dd",
+    "story": "The notebook that stayed dry.",
+    "offer": "Take a station notebook."
+  },
+  {
+    "id": "p22",
+    "variant": "p22-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Жу"
+      ],
+      [
+        "b",
+        "Цзюнь"
+      ]
+    ],
+    "param": "view",
+    "name": "Ru & Jun Orchids",
+    "type": "Магазин орхидей",
+    "group": "objects",
+    "title": "Коллекционный сосуд",
+    "color": "#f2e9f0",
+    "story": "Choose the pot while the flower is open.",
+    "offer": "Bring a pairing home."
+  },
+  {
+    "id": "p49",
+    "variant": "p49-board",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Сосуд"
+      ],
+      [
+        "b",
+        "Кронштейн"
+      ]
+    ],
+    "param": "view",
+    "name": "Bedform Slicer",
+    "type": "Подготовка к 3D-печати",
+    "group": "apps",
+    "title": "Лист подготовки",
+    "color": "#ebeefa",
+    "story": "The layer that gave the lip away.",
+    "offer": "File a slice summary."
+  },
+  {
+    "id": "p29",
+    "variant": "p29-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Снаружи"
+      ],
+      [
+        "b",
+        "Внутри"
+      ]
+    ],
+    "param": "view",
+    "name": "Birch Fold",
+    "type": "Аренда горной хижины",
+    "group": "spaces",
+    "title": "Ключ от хижины",
+    "color": "#eaf0e4",
+    "story": "The window seat on the second morning.",
+    "offer": "Choose your two mornings."
+  },
+  {
+    "id": "p48",
+    "variant": "p48-board",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Посылки"
+      ],
+      [
+        "b",
+        "Контейнеры"
+      ]
+    ],
+    "param": "view",
+    "name": "Northwind Robotics",
+    "type": "Промышленная робототехника",
+    "group": "research",
+    "title": "Производительность",
+    "color": "#eae6dd",
+    "story": "The tote that changed the trial.",
+    "offer": "See your kind of load in the cell."
+  },
+  {
+    "id": "p41",
+    "variant": "p41-folio",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Два места"
+      ],
+      [
+        "b",
+        "Три места"
+      ]
+    ],
+    "param": "view",
+    "name": "Span Modules",
+    "type": "Конфигуратор мебели",
+    "group": "objects",
+    "title": "Альбом обивки",
+    "color": "#f5eedf",
+    "story": "The extra seat that fits the wall.",
+    "offer": "Take the sofa into your room plan."
+  },
+  {
+    "id": "p02",
+    "variant": "p02-index",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Язык"
+      ],
+      [
+        "b",
+        "Зрение"
+      ]
+    ],
+    "param": "view",
+    "name": "Beans",
+    "type": "Исследовательская студия",
+    "group": "research",
+    "title": "Швейцарский указатель",
+    "color": "#f0f0e9",
+    "story": "What fits on the smaller bench?",
+    "offer": "Take a model card to the bench."
+  },
+  {
+    "id": "p30",
+    "variant": "p30-wide",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Сауна"
+      ],
+      [
+        "b",
+        "Купель"
+      ]
+    ],
+    "param": "view",
+    "name": "Common Steam",
+    "type": "Сауна и клуб здоровья",
+    "group": "outdoors",
+    "title": "Парная панорама",
+    "color": "#e3f1ec",
+    "story": "The sound after the cedar door closes.",
+    "offer": "Choose a room and an hour."
+  },
+  {
+    "id": "p47",
+    "variant": "p47-contact",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Фасад"
+      ],
+      [
+        "b",
+        "Лофт"
+      ]
+    ],
+    "param": "view",
+    "name": "Alder Row · Mill",
+    "type": "Жилая архитектура",
+    "group": "spaces",
+    "title": "Альбом лофтов",
+    "color": "#f7e8d8",
+    "story": "Where the looms once stood.",
+    "offer": "Walk the building in person."
+  },
+  {
+    "id": "p11",
+    "variant": "p11-stage",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Ночной джаз"
+      ],
+      [
+        "b",
+        "Дождь"
+      ]
+    ],
+    "param": "view",
+    "name": "Needle Library",
+    "type": "Виниловый проигрыватель",
+    "group": "culture",
+    "title": "Виниловый конверт",
+    "color": "#f1e9d8",
+    "story": "The last record before closing.",
+    "offer": "File the side that stayed with you."
+  },
+  {
+    "id": "p52",
+    "variant": "p52-plate",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Кварцевый"
+      ],
+      [
+        "b",
+        "Озёрный"
+      ]
+    ],
+    "param": "view",
+    "name": "Trail · Summit",
+    "type": "Планировщик походов",
+    "group": "outdoors",
+    "title": "Паспорт маршрута",
+    "color": "#eaf0e4",
+    "story": "Where the two paths part.",
+    "offer": "Put one walk in your pocket."
+  },
+  {
+    "id": "p03",
+    "variant": "p03-poster",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Сложен"
+      ],
+      [
+        "b",
+        "Развёрнут"
+      ]
+    ],
+    "param": "view",
+    "name": "Elbow Works",
+    "type": "Настольная робототехника",
+    "group": "objects",
+    "title": "Промышленный плакат",
+    "color": "#f3e8da",
+    "story": "A second hand for a small part.",
+    "offer": "Make room for the arm."
+  },
+  {
+    "id": "p34",
+    "variant": "p34-instrument",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Чтение"
+      ],
+      [
+        "b",
+        "Сон"
+      ]
+    ],
+    "param": "view",
+    "name": "Dusk Dial",
+    "type": "Управление умным светом",
+    "group": "apps",
+    "title": "Световой диск",
+    "color": "#f1e9d8",
+    "story": "The page and the pillow.",
+    "offer": "Keep this particular evening light."
+  },
+  {
+    "id": "p36",
+    "variant": "p36-board",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "2025"
+      ],
+      [
+        "b",
+        "2024"
+      ]
+    ],
+    "param": "view",
+    "name": "Basin Electric",
+    "type": "Отчёт энергокомпании",
+    "group": "research",
+    "title": "Баланс энергии",
+    "color": "#f1e9d8",
+    "story": "When the river and the sun share a grid.",
+    "offer": "Keep a year of Basin figures."
+  },
+  {
+    "id": "p12",
+    "variant": "p12-folio",
+    "state": "a",
+    "states": [
+      [
+        "a",
+        "Глина"
+      ],
+      [
+        "b",
+        "Дым"
+      ]
+    ],
+    "param": "view",
+    "name": "Flint & Flume",
+    "type": "Магазин предметов",
+    "group": "objects",
+    "title": "Этюд глазури",
+    "color": "#f3e8da",
+    "story": "The ash drew the curve.",
+    "offer": "Choose the finish for your shelf."
+  }
+]

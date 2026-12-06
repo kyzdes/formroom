@@ -1,0 +1,29 @@
+{
+  "name": "formroom",
+  "description": "Three distinct art directions, an interactive client moodboard and a responsive landing page after approval.",
+  "version": "1.0.0",
+  "author": {
+    "name": "kyzdes"
+  },
+  "homepage": "https://kyzdes.github.io/formroom/",
+  "repository": "https://github.com/kyzdes/formroom",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Formroom",
+    "shortDescription": "От интервью до утверждённого лендинга",
+    "longDescription": "Собирает короткий бриф, показывает три разных дизайна на интерактивном мудборде и ведёт выбранный до готовой страницы.",
+    "developerName": "kyzdes",
+    "category": "Design",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://kyzdes.github.io/formroom/",
+    "brandColor": "#dc3e24",
+    "defaultPrompt": [
+      "Сделай со мной лендинг: начни с короткого интервью и покажи три направления на мудборде."
+    ]
+  }
+}
