@@ -54,6 +54,7 @@
   }
   const gallery = $('#gallery');
   if (gallery) {
+    const root = gallery.dataset.root || '';
     const projects = [...gallery.querySelectorAll('.project')];
     const topic = $('#gallery-topic');
     const deviceButtons = all('[data-device]');
@@ -68,16 +69,17 @@
     function updatePreview(project) {
       const data = project.dataset;
       const image = project.querySelector('.cover');
-      const base = 'wall/' + data.variant + '-' + data.state;
-      const source = base + (device === 'mobile' ? '-mobile.webp' : '.webp');
+      const base = root + 'wall/' + data.variant + '-' + data.state;
+      const revision = data.revision ? '?v=' + data.revision : '';
+      const source = base + (device === 'mobile' ? '-mobile.webp' : '.webp') + revision;
       if (image.getAttribute('src') !== source) {
         if (device === 'mobile') image.removeAttribute('srcset');
-        else image.srcset = base + '-480.webp 480w, ' + base + '.webp 960w';
+        else image.srcset = base + '-480.webp' + revision + ' 480w, ' + base + '.webp' + revision + ' 960w';
         image.src = source;
       }
       const state = JSON.parse(data.states).find(([value]) => value === data.state);
       project.querySelector('.live').href =
-        'examples/' + data.variant + '.html?' + new URLSearchParams({ [data.param]: data.state });
+        root + 'examples/' + data.variant + '.html?' + new URLSearchParams({ [data.param]: data.state });
       const flip = project.querySelector('[data-flip]');
       flip.title = 'Сейчас ' + state[1] + '. Сменить состояние';
       flip.setAttribute(

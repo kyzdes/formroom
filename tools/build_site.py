@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build the static public shell and downloadable plugin using the checked-in originals."""
 
+import hashlib
 import html
 import json
-from pathlib import Path
+import re
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -33,6 +35,30 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+NAMES = [
+    ("rakurs", "Ракурс", "Рабочее название. Один бриф можно увидеть с разных сторон."),
+    (
+        "pocherk",
+        "Почерк",
+        "У каждого сайта свой характер. Его видно по шрифту, композиции и деталям.",
+    ),
+    (
+        "proba",
+        "Проба",
+        "Слово из мастерской печатника. Можно примерить несколько версий до выбора.",
+    ),
+    (
+        "kroy",
+        "Крой",
+        "Один материал даёт разные силуэты. У сайтов по одному брифу тоже бывает разный крой.",
+    ),
+]
+
+
+def asset_version(relative):
+    return hashlib.sha256((DOCS / relative).read_bytes()).hexdigest()[:10]
+
+
 def sidebar(key, prefix):
     links = []
     for k, path, label, icon in NAV:
@@ -42,20 +68,30 @@ def sidebar(key, prefix):
         links.append(
             f'<a href="{prefix}{path or "index.html"}"{active}{attr}><i class="nav-icon {icon}" aria-hidden="true"></i>{label}</a>'
         )
-    logo = f'<a href="{prefix}index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i>Ракурс</a>'
+    logo = f'<a href="{prefix}index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i><span>Ракурс</span></a>'
     return f'''<a class="skip-main" href="#content">К содержанию</a><div class="mobile-bar">{logo}<button type="button" data-drawer aria-controls="rail" aria-expanded="false">Меню</button></div>
 <aside class="rail" id="rail"><div class="rail-head">{logo}<button type="button" data-drawer-close aria-label="Закрыть меню">×</button></div>
 <nav aria-label="Разделы сайта">{"".join(links)}</nav><div class="rail-foot"><p>Бесплатный плагин для <br>Codex и Claude Code</p><a href="{GIT}" data-event="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></aside><button class="scrim" data-scrim type="button" aria-label="Закрыть меню" hidden></button>'''
 
 
-def shell(key, title, prefix, body):
+def shell(key, title, prefix, body, *, name_preview=False):
     gallery_css = (
-        f'<link rel="stylesheet" href="{prefix}room/gallery.css?v={VERSION}">' if key == "gallery" else ""
+        f'<link rel="stylesheet" href="{prefix}room/gallery.css?v={asset_version("room/gallery.css")}">'
+        if key == "gallery"
+        else ""
     )
     url = PUBLIC + next(path for k, path, label, icon in NAV if k == key)
+    extras = f'<script defer src="{prefix}room/analytics.js?v={VERSION}"></script>'
+    if name_preview:
+        url = PUBLIC + "names/"
+        extras = (
+            f'<meta name="robots" content="noindex,follow">'
+            f'<link rel="stylesheet" href="{prefix}room/names.css?v={asset_version("room/names.css")}">'
+            f'<script defer src="{prefix}room/names.js?v={asset_version("room/names.js")}"></script>'
+        )
     return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f4">
 <title>{esc(title)} — Ракурс</title><meta name="description" content="Галерея сайтов и бесплатный плагин для Codex и Claude Code. Агент предлагает три дизайна по вашему брифу и собирает выбранный сайт.">
-<meta property="og:title" content="{esc(title)} — Ракурс"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{PUBLIC}room/share.jpg?v={VERSION}"><link rel="canonical" href="{url}"><link rel="icon" href="{prefix}room/mark.png?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}room/site.css?v={VERSION}">{gallery_css}<script defer src="{prefix}room/site.js?v={VERSION}"></script><script defer src="{prefix}room/analytics.js?v={VERSION}"></script></head>
+<meta property="og:title" content="{esc(title)} — Ракурс"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{PUBLIC}room/share.jpg?v={asset_version("room/share.jpg")}"><link rel="canonical" href="{url}"><link rel="icon" href="{prefix}room/mark.png?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}room/site.css?v={VERSION}">{gallery_css}<script defer src="{prefix}room/site.js?v={asset_version("room/site.js")}"></script>{extras}</head>
 <body data-page="{key}">{sidebar(key, prefix)}<main id="content" tabindex="-1">{body}<footer class="site-foot"><span>Ракурс</span><a href="{GIT}" data-event="github" target="_blank" rel="noopener">Исходный код ↗</a><a href="#content">Наверх ↑</a></footer></main></body></html>'''
 
 
@@ -74,37 +110,50 @@ DEPTH_BY_LAYOUT = {
     "index": 16,
     "board": 15,
 }
-OPENING_DEPTH = {"spool": 14, "p08": 20, "margem": 11, "p16": 18, "p09": 15, "p04": 13}
 
 
-def tile(project, index):
+def tile(project, index, prefix):
     variant, state = project["variant"], project["state"]
     name, category = esc(project["name"]), esc(project["type"])
     series = project["id"]
-    depth = OPENING_DEPTH.get(series, DEPTH_BY_LAYOUT.get(variant.rsplit("-", 1)[-1], 15))
-    preview = f"wall/{variant}-{state}"
-    href = f"examples/{variant}.html?{project['param']}={state}"
+    depth = project.get("depth", DEPTH_BY_LAYOUT.get(variant.rsplit("-", 1)[-1], 15))
+    preview = f"{prefix}wall/{variant}-{state}"
+    css = f"room/editions/{series}.css"
+    revision = asset_version(css) if (DOCS / css).is_file() else ""
+    query = f"?v={revision}" if revision else ""
+    href = f"{prefix}examples/{variant}.html?{project['param']}={state}"
     loading = 'fetchpriority="high"' if index == 0 else ('loading="lazy"' if index > 4 else "")
     states = esc(json.dumps(project["states"], ensure_ascii=False, separators=(",", ":")))
-    sizes = "(max-width: 550px) 50vw, (max-width: 800px) 40vw, (max-width: 1100px) 34vw, 27vw"
+    sizes = "(max-width: 740px) 50vw, (max-width: 800px) 34vw, (max-width: 925px) 41vw, 31vw"
     if index == 0:
         sizes = "(max-width: 550px) 100vw, " + sizes
-    return f'''<article id="site-{series}" class="project" data-group="{project["group"]}" data-series="{series}" data-variant="{variant}" data-param="{project["param"]}" data-state="{state}" data-states="{states}" data-depth="{depth}" style="--depth:{depth};--paper:{esc(project["color"])}">
+    return f'''<article id="site-{series}" class="project" data-group="{project["group"]}" data-series="{series}" data-variant="{variant}" data-param="{project["param"]}" data-state="{state}" data-states="{states}" data-depth="{depth}" data-revision="{revision}" style="--depth:{depth};--paper:{esc(project["color"])}">
 <a class="live" href="{href}" data-event="open-work" aria-label="Открыть сайт {name}. {category}">
-<img class="cover" src="{preview}.webp" srcset="{preview}-480.webp 480w, {preview}.webp 960w" sizes="{sizes}" width="960" height="2304" alt="{name} — {esc(project["title"])}" {loading} decoding="async">
+<img class="cover" src="{preview}.webp{query}" srcset="{preview}-480.webp{query} 480w, {preview}.webp{query} 960w" sizes="{sizes}" width="960" height="2304" alt="{name} — {esc(project["title"])}" {loading} decoding="async">
 <div class="caption"><div><strong class="project-name">{name}</strong><span class="project-type">{category}</span></div><span class="visit" aria-hidden="true">↗</span></div></a>
 <button type="button" class="flip" data-flip aria-label="Сменить состояние превью {name}" title="Сменить состояние превью"><span aria-hidden="true">⇄</span></button></article>'''
 
 
-def gallery(items):
+def naming_controls():
+    choices = []
+    for key, name, note in NAMES:
+        checked = " checked" if key == "rakurs" else ""
+        choices.append(
+            f'<label><input type="radio" name="name" value="{key}" data-note="{esc(note)}"{checked}><span>{name}</span></label>'
+        )
+    return f"""<section class="name-proof" aria-label="Сравнение названий"><fieldset><legend>Название в меню</legend><div class="name-choices">{"".join(choices)}</div></fieldset><p id="name-note" role="status">{NAMES[0][2]}</p></section>"""
+
+
+def gallery(items, prefix="", *, name_preview=False):
     topics = "".join(
         f'<option value="{key}">{("Все темы" if key == "all" else label)}</option>'
         for key, label in CATEGORIES.items()
     )
-    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>Опишите идею сайта. Вы получите три дизайна на выбор, а ваш ИИ-агент соберёт готовый лендинг.</p><a href="get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
+    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>Опишите идею сайта. Вы получите три дизайна на выбор, а ваш ИИ-агент соберёт готовый лендинг.</p><a href="{prefix}get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
+{naming_controls() if name_preview else ""}
 <div class="gallery-tools"><label class="topic-picker"><span class="sr">Тема галереи</span><select id="gallery-topic">{topics}</select></label><div class="view-mode" role="group" aria-label="Размер превью"><button type="button" data-device="desktop" aria-label="Превью компьютера" title="Компьютер" aria-pressed="true"><i class="screen" aria-hidden="true"></i></button><button type="button" data-device="mobile" aria-label="Превью телефона" title="Телефон" aria-pressed="false"><i class="phone" aria-hidden="true"></i></button></div></div>
-<p class="sr" role="status" id="gallery-status"></p><div class="wall-frame"><div class="gallery-wall" id="gallery">{"".join(tile(d, i) for i, d in enumerate(items))}</div></div>
-<section class="end-note"><div><h2>Сделайте свой сайт с агентом.</h2><p>Опишите проект, сравните три направления на мудборде и выберите, какое из них развить в лендинг.</p></div><a class="cta" href="get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>"""
+<p class="sr" role="status" id="gallery-status"></p><div class="wall-frame"><div class="gallery-wall" id="gallery" data-root="{prefix}">{"".join(tile(d, i, prefix) for i, d in enumerate(items))}</div></div>
+<section class="end-note"><div><h2>Сделайте свой сайт с агентом.</h2><p>Опишите проект, сравните три направления на мудборде и выберите, какое из них развить в лендинг.</p></div><a class="cta" href="{prefix}get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>"""
 
 
 def method():
@@ -166,8 +215,37 @@ def package():
     print(out)
 
 
+def sync_examples(items):
+    """Keep the real landing styles and their next-work links in step with the wall."""
+    for index, item in enumerate(items):
+        page = DOCS / "examples" / (item["variant"] + ".html")
+        source = page.read_text()
+        following = items[(index + 1) % len(items)]
+        label = "Первая работа" if index + 1 == len(items) else "Следующая работа"
+        href = f"{following['variant']}.html?{following['param']}={following['state']}"
+        nav = (
+            f"<span>{index + 1} / {len(items)}</span>"
+            f'<a class="next-work" href="{esc(href)}">{label} · {esc(following["name"])} →</a>'
+        )
+        updated, matches = re.subn(
+            r'<span>\d+ / \d+</span><a class="next-work"[^>]*>[^<]*</a>', nav, source
+        )
+        if matches != 1:
+            raise ValueError(f"Missing gallery navigation in {page.name}")
+        css = f"room/editions/{item['id']}.css"
+        if (DOCS / css).is_file():
+            updated = re.sub(r"<link data-wall-edition[^>]+>", "", updated)
+            link = (
+                f'<link data-wall-edition rel="stylesheet" href="../{css}?v={asset_version(css)}">'
+            )
+            updated = updated.replace("</head>", link + "</head>", 1)
+        if source != updated:
+            page.write_text(updated, encoding="utf-8")
+
+
 def main():
     data = json.loads((DOCS / "catalog.json").read_text())
+    sync_examples(data)
     for key, path, title, body in [
         ("gallery", "index.html", "Галерея сайтов", gallery(data)),
         ("method", "method/index.html", "Как работает", method()),
@@ -178,6 +256,18 @@ def main():
         target.write_text(
             shell(key, title, "" if key == "gallery" else "../", body), encoding="utf-8"
         )
+    preview = DOCS / "names/index.html"
+    preview.parent.mkdir(exist_ok=True)
+    preview.write_text(
+        shell(
+            "gallery",
+            "Выбор названия",
+            "../",
+            gallery(data, "../", name_preview=True),
+            name_preview=True,
+        ),
+        encoding="utf-8",
+    )
     package()
     (DOCS / ".nojekyll").touch()
 

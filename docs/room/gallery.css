@@ -123,7 +123,7 @@ select:focus-visible {
   container: wall / inline-size;
 }
 .gallery-wall {
-  --tracks: 4;
+  --tracks: 3;
   --seam: 2px;
   display: grid;
   grid-template-columns: repeat(var(--columns, var(--tracks)), minmax(0, 1fr));
@@ -133,38 +133,12 @@ select:focus-visible {
   gap: var(--seam);
   background: var(--canvas);
 }
-body[data-view='mobile'] .gallery-wall {
-  --tracks: 5;
-}
-@container wall (min-width: 1470px) {
-  .gallery-wall {
-    --tracks: 5;
-  }
-  body[data-view='mobile'] .gallery-wall {
-    --tracks: 6;
-  }
-}
-@container wall (max-width: 1030px) {
-  .gallery-wall {
-    --tracks: 3;
-  }
-  body[data-view='mobile'] .gallery-wall {
-    --tracks: 4;
-  }
-}
 @container wall (max-width: 740px) {
   .gallery-wall {
     --tracks: 2;
   }
-  body[data-view='mobile'] .gallery-wall {
-    --tracks: 3;
-  }
 }
 @container wall (max-width: 550px) {
-  .gallery-wall,
-  body[data-view='mobile'] .gallery-wall {
-    --tracks: 2;
-  }
   .gallery-wall {
     --seam: 1px;
   }

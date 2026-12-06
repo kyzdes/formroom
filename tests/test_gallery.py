@@ -1,11 +1,11 @@
 """Check the masonry wall after resizing, filtering and switching device previews."""
 
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
-from pathlib import Path
 import threading
 import unittest
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 try:
     from playwright.sync_api import sync_playwright
@@ -67,10 +67,11 @@ class Gallery(unittest.TestCase):
                           }
                           deviation = Math.max(deviation, Math.abs(box.bottom - end));
                         }
-                        return [deviation, seam, document.documentElement.scrollWidth - innerWidth];
+                        return [count, deviation, seam, document.documentElement.scrollWidth - innerWidth];
                     }""")
-                    deviation, seam, overflow = geometry
+                    count, deviation, seam, overflow = geometry
                     with self.subTest(width=width, device=device, topic=topic):
+                        self.assertEqual(count, 3 if width >= 768 else 2)
                         self.assertLess(deviation, 1)
                         self.assertLessEqual(seam, 2)
                         self.assertLessEqual(overflow, 0)
@@ -92,3 +93,31 @@ class Gallery(unittest.TestCase):
             page.locator(".project:visible").count(),
             len(json.loads((DOCS / "catalog.json").read_text())),
         )
+
+    def test_name_preview_keeps_selection_separate_from_home(self):
+        page = self.browser.new_page(viewport={"width": 1440, "height": 900})
+        self.addCleanup(page.close)
+        page.goto(self.base + "names/")
+        logo = page.locator(".rail .wordmark")
+        self.assertEqual(logo.inner_text(), "Ракурс")
+        for name in ("Почерк", "Проба", "Крой"):
+            page.locator(".name-choices label").filter(has_text=name).click()
+            self.assertEqual(logo.inner_text(), name)
+        page.goto(self.base + "names/")
+        self.assertEqual(logo.inner_text(), "Крой")
+        page.goto(self.base + "names/?name=pocherk")
+        self.assertEqual(logo.inner_text(), "Почерк")
+        page.set_viewport_size({"width": 390, "height": 844})
+        self.assertEqual(page.locator(".mobile-bar .wordmark").inner_text(), "Почерк")
+        page.locator("[data-drawer]").click()
+        self.assertTrue(logo.is_visible())
+        page.locator("[data-drawer-close]").click()
+        page.locator("[data-device=mobile]").click()
+        self.assertEqual(
+            page.locator("#site-spool .cover").evaluate("img => new URL(img.src).pathname"),
+            "/wall/spool-sleeve-on-mobile.webp",
+        )
+        page.locator("#site-spool .live").click()
+        self.assertIn("/examples/spool-sleeve.html?", page.url)
+        page.goto(self.base)
+        self.assertEqual(page.locator(".mobile-bar .wordmark").inner_text(), "Ракурс")

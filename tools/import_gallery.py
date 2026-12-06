@@ -2,13 +2,13 @@
 """Import the selected original pages and source renderings into a distributable site."""
 
 import argparse
-from html import unescape
-from collections import Counter
-from html.parser import HTMLParser
 import json
-from pathlib import Path
 import re
 import shutil
+from collections import Counter
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -128,7 +128,20 @@ def main():
             }
         )
     assert len(catalog) == len(set(v["id"] for v in catalog))
-    write_json(DOCS / "catalog.json", catalog)
+    catalog_path = DOCS / "catalog.json"
+    if catalog_path.exists():
+        # Returning selections keep the editor's wall order and crop. New work follows.
+        previous = json.loads(catalog_path.read_text())
+        pending = {item["id"]: item for item in catalog}
+        catalog = []
+        for old in previous:
+            item = pending.pop(old["id"], None)
+            if item is not None:
+                if "depth" in old:
+                    item["depth"] = old["depth"]
+                catalog.append(item)
+        catalog.extend(pending.values())
+    write_json(catalog_path, catalog)
     subjects = []
     for s in series:
         dirs = []
