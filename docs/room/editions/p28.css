@@ -1,0 +1,55 @@
+#story .light-diagram {
+  position: relative;
+  min-height: 260px;
+  aspect-ratio: 1.65;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, #a4b1c22e 23px 24px),
+    repeating-linear-gradient(90deg, #dbe0e6 0 23px, #c8d0da 23px 24px);
+  color: #212b41;
+  overflow: hidden;
+}
+.light-diagram i {
+  position: absolute;
+  left: 23%;
+  top: 39%;
+  width: 37%;
+  height: 26%;
+  background: #3b60a0;
+  transform: skewY(-10deg);
+}
+.light-diagram i::before {
+  content: '';
+  position: absolute;
+  inset: -50% 36% 62% 37%;
+  border-radius: 18% 18% 35% 35%;
+  border: 2px solid #93602d;
+  background: #d6974e99;
+}
+.light-diagram i::after {
+  content: '';
+  position: absolute;
+  left: 129%;
+  top: -25%;
+  height: 85%;
+  width: 12%;
+  background: #87a2b3;
+  transform: rotate(24deg);
+}
+.light-diagram span {
+  position: absolute;
+  font: 12px var(--mono);
+  background: #eaf0f5;
+  padding: 3px 6px;
+}
+.light-diagram span:nth-of-type(1) {
+  top: 70%;
+  left: 17%;
+}
+.light-diagram span:nth-of-type(2) {
+  top: 19%;
+  left: 35%;
+}
+.light-diagram span:nth-of-type(3) {
+  top: 58%;
+  right: 8%;
+}

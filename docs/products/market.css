@@ -1,0 +1,417 @@
+.shop-top {
+  padding: 13px var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block-end: 2px solid;
+}
+.shop-top b {
+  font: 400 clamp(35px, 4.8vw, 76px) / 0.92 var(--heavy);
+  letter-spacing: -0.095em;
+}
+.shop-top sup,
+.shop-top b span {
+  font: 15px var(--sans);
+  vertical-align: top;
+}
+.shop-focus {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  min-height: 305px;
+}
+.shop-shot {
+  padding: 0;
+  border: 0;
+  background: var(--sub);
+}
+.shop-shot img {
+  width: 100%;
+  height: 100%;
+  max-height: clamp(310px, 31vw, 525px);
+  object-fit: cover;
+}
+.shop-focus article {
+  display: grid;
+  gap: 17px;
+  align-content: center;
+  background: #f6bcac;
+  padding: clamp(20px, 4vw, 65px);
+}
+.shop-focus h1 {
+  font: 400 clamp(52px, 7.2vw, 118px) / 0.86 var(--heavy);
+  letter-spacing: -0.09em;
+  max-width: 8ch;
+}
+.shop-focus article > p {
+  max-width: 34ch;
+}
+.shop-collection {
+  padding: 18px var(--edge) 32px;
+}
+.shop-collection > div {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.shop-collection button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+}
+.shop-collection img {
+  width: 100%;
+  aspect-ratio: 2;
+}
+.shop-collection button span {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.shop-detail,
+.hire-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.shop-detail img,
+.hire-detail img {
+  width: 100%;
+  aspect-ratio: 1.1;
+}
+.bag-item {
+  display: grid;
+  grid-template-columns: 65px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.bag-item img {
+  width: 65px;
+  aspect-ratio: 1;
+}
+.bag-item .btn {
+  padding: 3px 9px;
+}
+.weft .app-brand,
+.weft h1 {
+  font-family: var(--editorial);
+}
+.weft-room {
+  padding: clamp(20px, 3.3vw, 55px) var(--edge);
+}
+.swatch-rack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 20px);
+}
+.swatch-rack button {
+  display: grid;
+  gap: 8px;
+  border: 0;
+  color: inherit;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.swatch-rack strong {
+  font: 500 clamp(21px, 2.3vw, 37px) / 1 var(--editorial);
+}
+.swatch-rack small {
+  font: 12px var(--mono);
+}
+.swatch {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.74;
+  border-top: 14px solid #dfcfaa;
+  background-color: var(--weft);
+  background-image:
+    repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #fff3 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, transparent 0 16px, var(--warp) 16px 36px),
+    repeating-linear-gradient(90deg, transparent 0 18px, var(--warp) 18px 40px);
+  background-blend-mode: multiply, soft-light, multiply, normal;
+}
+.weave-1 {
+  background-image: repeating-linear-gradient(
+    37deg,
+    var(--warp) 0 2px,
+    var(--weft) 2px 5px,
+    var(--warp) 6px 11px
+  );
+}
+.weave-2 {
+  background-image:
+    repeating-linear-gradient(0deg, #18292c55 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(
+      90deg,
+      var(--warp) 0 10px,
+      var(--weft) 10px 15px,
+      var(--warp) 15px 48px,
+      var(--weft) 48px 53px
+    );
+}
+.weave-3 {
+  background-image: repeating-conic-gradient(from 45deg, var(--warp) 0 25%, var(--weft) 0 50%);
+  background-size: 12px 16px;
+}
+.fabric-detail {
+  display: grid;
+  gap: 10px;
+}
+.fabric-detail .swatch {
+  max-height: 220px;
+}
+.dayhire .app-brand,
+.dayhire h1 {
+  font-family: var(--cond);
+  font-weight: 700;
+}
+.rental-wrap {
+  display: grid;
+  grid-template-columns: minmax(205px, 0.8fr) 2.1fr;
+  min-height: calc(100svh - 66px);
+}
+.rental-wrap > aside {
+  padding: var(--edge);
+  background: #254f68;
+  color: #f1eee2;
+}
+.rental-wrap h1 {
+  font-size: clamp(70px, 8vw, 136px);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.rental-wrap dl {
+  font: 12px var(--mono);
+  margin-top: 32px;
+}
+.rental-wrap dd {
+  margin: 3px 0 15px;
+}
+.rental-wrap > section {
+  padding: clamp(17px, 2.5vw, 42px);
+}
+.rental-row {
+  display: grid;
+  grid-template-columns: minmax(75px, 0.8fr) minmax(90px, 1fr) auto auto;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rental-row img {
+  width: 100%;
+  aspect-ratio: 1.9;
+}
+.rental-row h3 {
+  font-size: clamp(19px, 2vw, 32px);
+}
+.rental-row small {
+  font: 11px var(--mono);
+}
+.crumb .app-brand,
+.crumb h1,
+.crumb h2 {
+  font-family: var(--editorial);
+}
+.bake-spread {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: calc(100svh - 66px);
+}
+.bake-image {
+  position: relative;
+  isolation: isolate;
+  min-height: 400px;
+}
+.bake-image:after {
+  content: '';
+  inset: 0;
+  position: absolute;
+  background: linear-gradient(0deg, #331610b0, transparent 60%);
+  z-index: -1;
+}
+.bake-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.bake-image h1 {
+  position: absolute;
+  bottom: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  color: #ffe8d1;
+  font-size: clamp(66px, 8.4vw, 135px);
+}
+.bake-spread > section {
+  padding: var(--edge);
+  align-self: center;
+}
+.bake-spread h2 {
+  font-size: clamp(36px, 4.2vw, 69px);
+  margin: 12px 0;
+}
+.loaf-count {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.loaf-count strong {
+  font: 500 clamp(42px, 5vw, 83px) / 1 var(--sans);
+  letter-spacing: -0.06em;
+}
+.loaf-count span {
+  font: 12px var(--mono);
+}
+.weigh-list {
+  margin: 22px 0;
+}
+.weigh-list label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.weigh-list input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+}
+.weigh-list label:has(:checked) span {
+  text-decoration: line-through;
+}
+.weigh-list b {
+  margin-left: auto;
+}
+.parcelpress .app-brand,
+.parcelpress h1,
+.shipping-label h2 {
+  font-family: var(--cond);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.dispatch-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4vw;
+}
+.order-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  padding: 17px 7px;
+}
+.order-row[aria-pressed='true'] {
+  background: #c3d496;
+}
+.order-row b,
+.shipping-label > span,
+.shipping-label > b {
+  font: 500 14px var(--mono);
+}
+.shipping-label {
+  background: #fffcdd;
+  color: #16221a;
+  padding: clamp(22px, 3vw, 50px);
+  border: 2px dashed #666e4a;
+  display: grid;
+  gap: 15px;
+  box-shadow: 5px 6px #79925938;
+}
+.shipping-label h2 {
+  font-size: clamp(49px, 6vw, 105px);
+  line-height: 0.85;
+}
+.barcode {
+  height: 64px;
+  background: repeating-linear-gradient(
+    90deg,
+    #19211a 0 2px,
+    transparent 2px 5px,
+    #19211a 5px 12px,
+    transparent 12px 16px,
+    #19211a 16px 17px,
+    transparent 17px 20px
+  );
+  width: 90%;
+}
+@media (max-width: 760px) {
+  .shop-focus,
+  .rental-wrap,
+  .bake-spread,
+  .dispatch-layout {
+    grid-template-columns: 1fr;
+  }
+  .shop-shot img {
+    max-height: 265px;
+  }
+  .shop-focus article {
+    gap: 9px;
+    padding: 20px;
+  }
+  .shop-focus h1 {
+    max-width: 13ch;
+    font-size: clamp(43px, 10vw, 70px);
+  }
+  .shop-collection > div,
+  .swatch-rack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shop-detail,
+  .hire-detail {
+    grid-template-columns: 1fr;
+  }
+  .shop-detail img,
+  .hire-detail img {
+    max-height: 185px;
+  }
+  .rental-wrap aside {
+    padding: 18px;
+  }
+  .rental-wrap h1 {
+    margin-bottom: 8px;
+    font-size: 55px;
+  }
+  .rental-wrap dl {
+    display: none;
+  }
+  .rental-row {
+    grid-template-columns: 72px 1fr auto;
+    gap: 7px;
+  }
+  .rental-row .btn {
+    grid-column: 2/-1;
+    justify-self: start;
+  }
+  .bake-image {
+    min-height: 260px;
+  }
+  .bake-image h1 {
+    font-size: 58px;
+  }
+  .dispatch-layout {
+    gap: 20px;
+  }
+  .shipping-label {
+    gap: 10px;
+  }
+}

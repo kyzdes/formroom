@@ -21,7 +21,7 @@ class QuietStaticServer(SimpleHTTPRequestHandler):
 
 
 @unittest.skipUnless(sync_playwright, "Gallery interaction checks use Playwright and Chrome")
-class Gallery(unittest.TestCase):
+class GalleryBrowser(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(
@@ -36,7 +36,9 @@ class Gallery(unittest.TestCase):
         cls.browser = cls.playwright.chromium.launch(channel="chrome")
         cls.addClassCleanup(cls.browser.close)
 
-    def test_closed_seams_in_every_topic(self):
+
+class Gallery(GalleryBrowser):
+    def test_spacing_in_every_topic(self):
         page = self.browser.new_page(reduced_motion="reduce")
         self.addCleanup(page.close)
         page.goto(self.base)
@@ -54,7 +56,8 @@ class Gallery(unittest.TestCase):
                         const box = grid.getBoundingClientRect();
                         const style = getComputedStyle(grid);
                         const count = style.gridTemplateColumns.split(' ').length;
-                        const seam = parseFloat(style.gap);
+                        const seam = parseFloat(style.rowGap);
+                        const columnGap = parseFloat(style.columnGap);
                         const tiles = [...grid.querySelectorAll('.project:not([hidden])')].map(p => p.getBoundingClientRect());
                         let deviation = 0;
                         for (let i = 0; i < count; i++) {
@@ -67,13 +70,15 @@ class Gallery(unittest.TestCase):
                           }
                           deviation = Math.max(deviation, Math.abs(box.bottom - end));
                         }
-                        return [count, deviation, seam, document.documentElement.scrollWidth - innerWidth];
+                        return [count, deviation, seam, columnGap, document.documentElement.scrollWidth - innerWidth];
                     }""")
-                    count, deviation, seam, overflow = geometry
+                    count, deviation, seam, column_gap, overflow = geometry
                     with self.subTest(width=width, device=device, topic=topic):
                         self.assertEqual(count, 3 if width >= 768 else 2)
                         self.assertLess(deviation, 1)
-                        self.assertLessEqual(seam, 2)
+                        self.assertGreaterEqual(seam, 5)
+                        self.assertGreaterEqual(column_gap, 6)
+                        self.assertGreaterEqual(column_gap, seam)
                         self.assertLessEqual(overflow, 0)
 
     def test_open_work_in_preview_state(self):
@@ -82,7 +87,9 @@ class Gallery(unittest.TestCase):
         page.goto(self.base + "?group=apps&screen=mobile#site-spool")
         tile = page.locator("#site-spool")
         tile.locator("[data-flip]").click()
-        self.assertTrue(tile.locator("img").get_attribute("src").endswith("off-mobile.webp"))
+        self.assertTrue(tile.locator("img").evaluate(
+            "img => new URL(img.src).pathname.endsWith('off-mobile.webp')"
+        ))
         tile.locator(".live").click()
         self.assertEqual(
             page.locator("button[aria-label=Bass]").get_attribute("aria-pressed"), "false"

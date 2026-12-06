@@ -1,0 +1,4 @@
+/* The comparison studies colour on the paper itself, with an identical camera position. */
+#chapter .ed-wipe img:nth-child(2) {
+  filter: sepia(0.76) saturate(1.7) brightness(0.82);
+}

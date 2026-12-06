@@ -135,10 +135,15 @@ def main():
         pending = {item["id"]: item for item in catalog}
         catalog = []
         for old in previous:
+            if old.get("format") == "product":
+                catalog.append(old)
+                continue
             item = pending.pop(old["id"], None)
             if item is not None:
                 if "depth" in old:
                     item["depth"] = old["depth"]
+                if "previewVersion" in old:
+                    item["previewVersion"] = old["previewVersion"]
                 catalog.append(item)
         catalog.extend(pending.values())
     write_json(catalog_path, catalog)

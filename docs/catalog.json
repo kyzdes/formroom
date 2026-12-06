@@ -1,5 +1,36 @@
 [
   {
+    "id": "afterframe",
+    "variant": "afterframe",
+    "format": "product",
+    "workspace": "screen",
+    "state": "platform",
+    "states": [
+      [
+        "platform",
+        "Last Platform"
+      ],
+      [
+        "salt",
+        "Salt Meridian"
+      ]
+    ],
+    "param": "view",
+    "name": "Afterframe",
+    "type": "Онлайн-кинотеатр",
+    "group": "media",
+    "title": "Last Platform",
+    "color": "#17141b",
+    "palette": [
+      "#17141b",
+      "#fff2dd",
+      "#f9a66e",
+      "#fff4df"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай камерный онлайн-кинотеатр. В первом экране дай фильму всю ширину кадра. Набери название крупной молочной антиквой поверх тёмного участка фотографии. В нижнем ряду покажи три других фильма. Дай зрителю посмотреть короткий тизер и сохранить фильм в личный список."
+  },
+  {
     "id": "spool",
     "variant": "spool-sleeve",
     "state": "on",
@@ -21,7 +52,39 @@
     "color": "#e5e3dc",
     "story": "The space between the chimes.",
     "offer": "Cut your own copy.",
-    "depth": 14
+    "depth": 12,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "thread",
+    "variant": "thread",
+    "format": "product",
+    "workspace": "office",
+    "state": "pipeline",
+    "states": [
+      [
+        "pipeline",
+        "Pipeline"
+      ],
+      [
+        "contacts",
+        "Contacts"
+      ]
+    ],
+    "param": "view",
+    "name": "Common Thread",
+    "type": "CRM для творческих студий",
+    "group": "work",
+    "title": "Commissions in progress",
+    "color": "#f0ece2",
+    "palette": [
+      "#f0ece2",
+      "#30242f",
+      "#713750",
+      "#e5c2c8"
+    ],
+    "depth": 8,
+    "designPrompt": "Собери CRM небольшой творческой студии. Слева поставь узкий сливовый корешок с навигацией. На тёплой бумаге разложи заказы по трём тонированным колонкам. В карточке оставь заказчика, контакт и гонорар. Открытие карточки позволяет перевести сделку на следующий этап."
   },
   {
     "id": "p08",
@@ -45,7 +108,8 @@
     "color": "#f8e6e6",
     "story": "A frame for the walk back.",
     "offer": "Which pair is yours?",
-    "depth": 17
+    "depth": 8,
+    "previewVersion": "cut2"
   },
   {
     "id": "margem",
@@ -69,7 +133,39 @@
     "color": "#e5e3dc",
     "story": "Where a house meets the ground.",
     "offer": "Tell us about your ground.",
-    "depth": 11
+    "depth": 8,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "oddments",
+    "variant": "oddments",
+    "format": "product",
+    "workspace": "market",
+    "state": "collection",
+    "states": [
+      [
+        "collection",
+        "Collection"
+      ],
+      [
+        "glass",
+        "Glass study"
+      ]
+    ],
+    "param": "view",
+    "name": "Oddments",
+    "type": "Магазин коллекционного дизайна",
+    "group": "commerce",
+    "title": "Objects for daily use",
+    "color": "#f5ebd9",
+    "palette": [
+      "#f5ebd9",
+      "#24231f",
+      "#e54429",
+      "#f9c1ad"
+    ],
+    "depth": 9,
+    "designPrompt": "Спроектируй магазин коллекционных предметов. Начни с лакированной красной лампы на розовом фоне, рядом крупно поставь название и цену. Ниже собери компактную полку из трёх других предметов на контрастных цветных фонах. Покажи материал в карточке товара и проведи покупателя через корзину до демо-заказа."
   },
   {
     "id": "p04",
@@ -93,7 +189,39 @@
     "color": "#f2e9f0",
     "story": "A fold you can feel with a thumbnail.",
     "offer": "Start with a section.",
-    "depth": 12
+    "depth": 9,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "overprint",
+    "variant": "overprint",
+    "format": "product",
+    "workspace": "instrument",
+    "state": "tide",
+    "states": [
+      [
+        "tide",
+        "Tide edition"
+      ],
+      [
+        "fold",
+        "Fold edition"
+      ]
+    ],
+    "param": "view",
+    "name": "Overprint",
+    "type": "Редактор ризографических постеров",
+    "group": "tools",
+    "title": "Two-ink print studio",
+    "color": "#f2dfaa",
+    "palette": [
+      "#f2dfaa",
+      "#182c55",
+      "#ef4a32",
+      "#ffd65a"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай мастерскую ризографических постеров. Слева помести большой лист с солнцем и волнами из тонких линий, справа оставь узкую стойку печатника. Разреши редактировать надпись и выбирать пару красок. Пусть результат сразу меняется на листе и скачивается как PNG."
   },
   {
     "id": "p16",
@@ -117,7 +245,8 @@
     "color": "#eaf0e4",
     "story": "The path that turns into a creek.",
     "offer": "Take a notebook to the water.",
-    "depth": 16
+    "depth": 7,
+    "previewVersion": "cut2"
   },
   {
     "id": "p43",
@@ -144,6 +273,37 @@
     "depth": 11
   },
   {
+    "id": "house",
+    "variant": "house",
+    "format": "product",
+    "workspace": "place",
+    "state": "evening",
+    "states": [
+      [
+        "evening",
+        "Evening show"
+      ],
+      [
+        "matinee",
+        "Matinee"
+      ]
+    ],
+    "param": "view",
+    "name": "House Lights",
+    "type": "Бронирование мест в театре",
+    "group": "media",
+    "title": "Choose seats in the stalls",
+    "color": "#20141c",
+    "palette": [
+      "#20141c",
+      "#f7e5c6",
+      "#eeae68",
+      "#623743"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай кассу камерного театра. На левой афише покажи складки бордового занавеса, время спектакля и название светлой антиквой. Справа нарисуй мягкую дугу сцены и пять рядов кресел. При выборе мест сразу покажи их номера и общую цену, затем сохрани билеты."
+  },
+  {
     "id": "p50",
     "variant": "p50-wide",
     "state": "a",
@@ -165,7 +325,8 @@
     "color": "#f0efda",
     "story": "What happens after the first good ball?",
     "offer": "Pick your next 55 minutes.",
-    "depth": 11
+    "depth": 11,
+    "previewVersion": "cut2"
   },
   {
     "id": "p37",
@@ -189,7 +350,8 @@
     "color": "#e3f1ec",
     "story": "Written between two stops.",
     "offer": "Take a dispatch off the train.",
-    "depth": 15
+    "depth": 15,
+    "previewVersion": "cut2"
   },
   {
     "id": "p53",
@@ -216,6 +378,37 @@
     "depth": 12
   },
   {
+    "id": "trace",
+    "variant": "trace",
+    "format": "product",
+    "workspace": "office",
+    "state": "day",
+    "states": [
+      [
+        "day",
+        "24 hours"
+      ],
+      [
+        "week",
+        "7 days"
+      ]
+    ],
+    "param": "view",
+    "name": "Trace Garden",
+    "type": "SaaS мониторинга сервисов",
+    "group": "work",
+    "title": "Service response times",
+    "color": "#131e26",
+    "palette": [
+      "#131e26",
+      "#e8f5ee",
+      "#86e3b9",
+      "#27434c"
+    ],
+    "depth": 7,
+    "designPrompt": "Спроектируй тёмную консоль мониторинга для команды небольшого SaaS. Отдай большую часть экрана графику задержки, выбери мятную линию на угольном фоне. Слева расположи службы, снизу — журнал событий. Смена периода и службы должна перестраивать график, журнал можно выгрузить."
+  },
+  {
     "id": "p24",
     "variant": "p24-poster",
     "state": "a",
@@ -237,7 +430,8 @@
     "color": "#f7e8d8",
     "story": "The menu after Friday service.",
     "offer": "What is on your counter?",
-    "depth": 11
+    "depth": 11,
+    "previewVersion": "cut2"
   },
   {
     "id": "luma",
@@ -261,7 +455,39 @@
     "color": "#e5e3dc",
     "story": "One more chapter.",
     "offer": "A place beside your book.",
-    "depth": 12
+    "depth": 12,
+    "previewVersion": "plates2"
+  },
+  {
+    "id": "weft",
+    "variant": "weft",
+    "format": "product",
+    "workspace": "market",
+    "state": "loom",
+    "states": [
+      [
+        "loom",
+        "Woven cloth"
+      ],
+      [
+        "knit",
+        "Knit cloth"
+      ]
+    ],
+    "param": "view",
+    "name": "Weft Index",
+    "type": "Оптовый каталог тканей",
+    "group": "commerce",
+    "title": "The textile sample room",
+    "color": "#eee4d1",
+    "palette": [
+      "#eee4d1",
+      "#283b34",
+      "#ac402e",
+      "#efd599"
+    ],
+    "depth": 8,
+    "designPrompt": "Собери цифровую картотеку тканей для закупщика. Ровно освети четыре крупные фактурные выкраски на фоне цвета льна. Под каждой подпиши переплетение, состав и плотность. Из карточки ткани можно сложить образцы в один конверт и оформить запрос."
   },
   {
     "id": "p17",
@@ -309,7 +535,39 @@
     "color": "#f1dfcc",
     "story": "Two ways to read red ground.",
     "offer": "File a surface observation.",
-    "depth": 14
+    "depth": 14,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "stepwell",
+    "variant": "stepwell",
+    "format": "product",
+    "workspace": "instrument",
+    "state": "break",
+    "states": [
+      [
+        "break",
+        "Breakbeat"
+      ],
+      [
+        "pulse",
+        "Pulse"
+      ]
+    ],
+    "param": "view",
+    "name": "Stepwell",
+    "type": "Музыкальный секвенсор",
+    "group": "tools",
+    "title": "Eight-step rhythm machine",
+    "color": "#ecd349",
+    "palette": [
+      "#ecd349",
+      "#1e211a",
+      "#313b2b",
+      "#fff0a0"
+    ],
+    "depth": 7,
+    "designPrompt": "Собери работающую драм-машину на лимонно-жёлтом пульте. Размести четыре партии и восемь шагов в строгой матрице, залей включённые ячейки графитом. Покажи темп крупными цифрами. Разреши менять ритм во время воспроизведения и сохранять паттерн."
   },
   {
     "id": "p26",
@@ -333,7 +591,8 @@
     "color": "#f0efda",
     "story": "One pair ends at the kerb.",
     "offer": "Where will this pair go?",
-    "depth": 12
+    "depth": 12,
+    "previewVersion": "cut2"
   },
   {
     "id": "p05",
@@ -360,6 +619,37 @@
     "depth": 14
   },
   {
+    "id": "proofroom",
+    "variant": "proofroom",
+    "format": "product",
+    "workspace": "office",
+    "state": "harbour",
+    "states": [
+      [
+        "harbour",
+        "Harbour proof"
+      ],
+      [
+        "studio",
+        "Studio proof"
+      ]
+    ],
+    "param": "view",
+    "name": "Proofroom",
+    "type": "Ревью фотографий с комментариями",
+    "group": "work",
+    "title": "Contact proof and annotations",
+    "color": "#ebedf0",
+    "palette": [
+      "#ebedf0",
+      "#232537",
+      "#4c46aa",
+      "#dad4ff"
+    ],
+    "depth": 8,
+    "designPrompt": "Создай пространство для совместного просмотра фотографии. На клетчатом монтажном поле помести большой отпечаток, прикрепи к нему небольшие номерные метки. Справа оставь журнал комментариев. Новая заметка должна получать позицию на снимке, а решённую правку можно вернуть в работу."
+  },
+  {
     "id": "p33",
     "variant": "p33-pocket",
     "state": "a",
@@ -381,7 +671,8 @@
     "color": "#f8e6e6",
     "story": "What fits on one small shelf?",
     "offer": "Take your edit to the till.",
-    "depth": 12
+    "depth": 6,
+    "previewVersion": "cut2"
   },
   {
     "id": "p44",
@@ -408,6 +699,37 @@
     "depth": 13
   },
   {
+    "id": "carriage",
+    "variant": "carriage",
+    "format": "product",
+    "workspace": "place",
+    "state": "outbound",
+    "states": [
+      [
+        "outbound",
+        "Outbound"
+      ],
+      [
+        "inbound",
+        "Return"
+      ]
+    ],
+    "param": "view",
+    "name": "Carriage",
+    "type": "Бронирование поездов",
+    "group": "services",
+    "title": "Departures and tickets",
+    "color": "#193c41",
+    "palette": [
+      "#193c41",
+      "#fff2d5",
+      "#efac57",
+      "#2b5552"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай железнодорожную кассу с эстетикой печатного расписания. На тёмной бирюзе набери названия станций узким светлым шрифтом. Свяжи остановки тонкой линией. При выборе поезда обновляй кремовый билет с ценой, временем в пути и возможностью положить его в кошелёк."
+  },
+  {
     "id": "p51",
     "variant": "p51-pocket",
     "state": "a",
@@ -429,7 +751,8 @@
     "color": "#eaf0e4",
     "story": "The corner piece belongs to the cook.",
     "offer": "What is left to buy?",
-    "depth": 13
+    "depth": 13,
+    "previewVersion": "plates2"
   },
   {
     "id": "p07",
@@ -453,7 +776,39 @@
     "color": "#edf0f7",
     "story": "The parcel that became the proof.",
     "offer": "Bring the thing that gets printed.",
-    "depth": 11
+    "depth": 11,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "crumb",
+    "variant": "crumb",
+    "format": "product",
+    "workspace": "market",
+    "state": "country",
+    "states": [
+      [
+        "country",
+        "Country loaf"
+      ],
+      [
+        "rye",
+        "Rye tin"
+      ]
+    ],
+    "param": "view",
+    "name": "Batch & Crumb",
+    "type": "Планировщик пекарни",
+    "group": "commerce",
+    "title": "The morning bake",
+    "color": "#f5e7d0",
+    "palette": [
+      "#f5e7d0",
+      "#452718",
+      "#a43922",
+      "#ecc3a2"
+    ],
+    "depth": 9,
+    "designPrompt": "Собери пекарский калькулятор как рабочий лист утренней смены. Слева помести крупную фотографию хлеба с мучной коркой, справа на тёплой бумаге — тираж и вес каждого ингредиента. Меняй количество буханок, пересчитывай граммы и дай отмечать уже взвешенное."
   },
   {
     "id": "p27",
@@ -477,7 +832,8 @@
     "color": "#eaf0e4",
     "story": "The row with the crooked label.",
     "offer": "Take a turn at the plot.",
-    "depth": 12
+    "depth": 8,
+    "previewVersion": "cut2"
   },
   {
     "id": "p57",
@@ -501,7 +857,39 @@
     "color": "#ebeefa",
     "story": "The line the water leaves.",
     "offer": "Keep the words after the last note.",
-    "depth": 13
+    "depth": 8,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "parola",
+    "variant": "parola",
+    "format": "product",
+    "workspace": "instrument",
+    "state": "cafe",
+    "states": [
+      [
+        "cafe",
+        "At the café"
+      ],
+      [
+        "rail",
+        "On the train"
+      ]
+    ],
+    "param": "view",
+    "name": "Parola",
+    "type": "Приложение для изучения языков",
+    "group": "services",
+    "title": "Italian practice cards",
+    "color": "#f5b7ce",
+    "palette": [
+      "#f5b7ce",
+      "#542b43",
+      "#6f2b53",
+      "#fddc78"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай тренажёр разговорного итальянского. На розовом столе размести одну жёлтую карточку с большой фразой антиквой. Показ перевода должен открывать выбор между повторением и переходом дальше. Покажи, сколько карточек осталось, и добавь отдельную колоду для поездки."
   },
   {
     "id": "p40",
@@ -525,7 +913,8 @@
     "color": "#eeebf6",
     "story": "A face on the key hook.",
     "offer": "Give this Pip something to keep.",
-    "depth": 12
+    "depth": 12,
+    "previewVersion": "cut2"
   },
   {
     "id": "p23",
@@ -549,7 +938,39 @@
     "color": "#f5eedf",
     "story": "Look at the stone before the fitting.",
     "offer": "Tell us about one room at one hour.",
-    "depth": 10
+    "depth": 10,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "ridgebook",
+    "variant": "ridgebook",
+    "format": "product",
+    "workspace": "place",
+    "state": "ridge",
+    "states": [
+      [
+        "ridge",
+        "Ridge path"
+      ],
+      [
+        "lake",
+        "Lake loop"
+      ]
+    ],
+    "param": "view",
+    "name": "Ridgebook",
+    "type": "Планировщик пеших маршрутов",
+    "group": "services",
+    "title": "Trail map and route notes",
+    "color": "#e8e5cc",
+    "palette": [
+      "#e8e5cc",
+      "#283f37",
+      "#c55a32",
+      "#c8d5b2"
+    ],
+    "depth": 8,
+    "designPrompt": "Создай планировщик пешего маршрута в стиле топографического атласа. Проведи красную линию между четырьмя точками на оливковых горизонталях. В узком боковом поле набери название и набор высоты. Разреши выбирать остановки и скачать свой маршрут."
   },
   {
     "id": "p01",
@@ -597,7 +1018,39 @@
     "color": "#f7e8d8",
     "story": "The blue goes around the corner.",
     "offer": "Choose a piece for the table.",
-    "depth": 12
+    "depth": 6,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "smallhours",
+    "variant": "smallhours",
+    "format": "product",
+    "workspace": "office",
+    "state": "edition",
+    "states": [
+      [
+        "edition",
+        "Editorial invoice"
+      ],
+      [
+        "identity",
+        "Identity invoice"
+      ]
+    ],
+    "param": "view",
+    "name": "Small Hours",
+    "type": "Счета для независимых студий",
+    "group": "work",
+    "title": "Studio invoice ledger",
+    "color": "#e1dff3",
+    "palette": [
+      "#e1dff3",
+      "#2f2851",
+      "#53499a",
+      "#c4bdea"
+    ],
+    "depth": 8,
+    "designPrompt": "Спроектируй кабинет счетов для независимой студии. Положи белый счёт на сиреневое поле, а остаток к оплате вынеси крупно слева. На листе оставь строки работ, ставку и количество. Добавление позиции должно менять итог, оплату можно отметить, таблицу — скачать."
   },
   {
     "id": "p28",
@@ -621,7 +1074,8 @@
     "color": "#edf0f7",
     "story": "The reflection was the subject.",
     "offer": "What should the light describe?",
-    "depth": 14
+    "depth": 14,
+    "previewVersion": "plates2"
   },
   {
     "id": "p31",
@@ -645,7 +1099,39 @@
     "color": "#e3f1ec",
     "story": "The hut at the second saddle.",
     "offer": "Put a route on the calendar.",
-    "depth": 15
+    "depth": 15,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "soundings",
+    "variant": "soundings",
+    "format": "product",
+    "workspace": "screen",
+    "state": "reeds",
+    "states": [
+      [
+        "reeds",
+        "Reed beds"
+      ],
+      [
+        "ferry",
+        "Night ferry"
+      ]
+    ],
+    "param": "view",
+    "name": "Soundings",
+    "type": "Библиотека звуковых этюдов",
+    "group": "media",
+    "title": "Listening desk",
+    "color": "#c6deda",
+    "palette": [
+      "#c6deda",
+      "#183b3c",
+      "#28716a",
+      "#a7cbc5"
+    ],
+    "depth": 8,
+    "designPrompt": "Собери фонотеку полевых записей. Рядом с фотографией места покажи крупное название, осциллограмму и аудиоплеер. Используй выцветшую бирюзу и спокойную издательскую типографику. Позволь слушателю ставить отметку на записи и складывать звуки в коллекцию."
   },
   {
     "id": "p48",
@@ -669,7 +1155,8 @@
     "color": "#eae6dd",
     "story": "The tote that changed the trial.",
     "offer": "See your kind of load in the cell.",
-    "depth": 12
+    "depth": 8,
+    "previewVersion": "cut2"
   },
   {
     "id": "p10",
@@ -696,6 +1183,37 @@
     "depth": 13
   },
   {
+    "id": "dayhire",
+    "variant": "dayhire",
+    "format": "product",
+    "workspace": "market",
+    "state": "cameras",
+    "states": [
+      [
+        "cameras",
+        "Cameras"
+      ],
+      [
+        "accessories",
+        "Accessories"
+      ]
+    ],
+    "param": "view",
+    "name": "Dayhire",
+    "type": "Маркетплейс аренды фототехники",
+    "group": "commerce",
+    "title": "Camera hire counter",
+    "color": "#e9eff3",
+    "palette": [
+      "#e9eff3",
+      "#20323e",
+      "#1b5a88",
+      "#c9dcf0"
+    ],
+    "depth": 8,
+    "designPrompt": "Спроектируй пункт проката камер. Слева дай крупную вывеску и часы выдачи, справа — горизонтальные строки оборудования с предметными фотографиями, дневной ставкой и кнопкой брони. При смене числа дней сразу пересчитай стоимость и учти занятые даты."
+  },
+  {
     "id": "p22",
     "variant": "p22-stage",
     "state": "a",
@@ -717,7 +1235,8 @@
     "color": "#f2e9f0",
     "story": "Choose the pot while the flower is open.",
     "offer": "Bring a pairing home.",
-    "depth": 12
+    "depth": 12,
+    "previewVersion": "cut2"
   },
   {
     "id": "p06",
@@ -744,6 +1263,37 @@
     "depth": 12
   },
   {
+    "id": "banquette",
+    "variant": "banquette",
+    "format": "product",
+    "workspace": "place",
+    "state": "supper",
+    "states": [
+      [
+        "supper",
+        "Supper"
+      ],
+      [
+        "lunch",
+        "Lunch"
+      ]
+    ],
+    "param": "view",
+    "name": "Banquette",
+    "type": "Рассадка гостей ресторана",
+    "group": "work",
+    "title": "Dining room and waitlist",
+    "color": "#f0e2cf",
+    "palette": [
+      "#f0e2cf",
+      "#342622",
+      "#853e3b",
+      "#dcc4ae"
+    ],
+    "depth": 8,
+    "designPrompt": "Собери рабочий экран метрдотеля. Нарисуй план зала на бежевой бумаге, раздели круглые столики и большие столы, обозначь вход и кухню. Сбоку покажи лист ожидания с числом гостей. Рассадка должна учитывать вместимость, а после ухода стол можно освободить."
+  },
+  {
     "id": "p15",
     "variant": "p15-wide",
     "state": "a",
@@ -765,7 +1315,8 @@
     "color": "#f1e9d8",
     "story": "The house stays still.",
     "offer": "Name an elevation to watch.",
-    "depth": 10
+    "depth": 10,
+    "previewVersion": "cut2"
   },
   {
     "id": "p47",
@@ -789,7 +1340,39 @@
     "color": "#f7e8d8",
     "story": "Where the looms once stood.",
     "offer": "Walk the building in person.",
-    "depth": 11
+    "depth": 8,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "typecase",
+    "variant": "typecase",
+    "format": "product",
+    "workspace": "instrument",
+    "state": "roman",
+    "states": [
+      [
+        "roman",
+        "Roman study"
+      ],
+      [
+        "display",
+        "Display study"
+      ]
+    ],
+    "param": "view",
+    "name": "Typecase",
+    "type": "Типографическая лаборатория",
+    "group": "tools",
+    "title": "Interactive type specimen",
+    "color": "#f6f2e8",
+    "palette": [
+      "#f6f2e8",
+      "#1d2231",
+      "#163fa8",
+      "#d9e1f6"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай интерактивный шрифтовой пробник. Дай одной строке текста почти весь кремовый лист, снизу добавь набор знаков. В светло-голубом поле справа оставь редактирование фразы, кегля и межбуквенного расстояния. Реализуй живой набор и экспорт выбранных значений в CSS."
   },
   {
     "id": "p34",
@@ -837,7 +1420,39 @@
     "color": "#f5eedf",
     "story": "The extra seat that fits the wall.",
     "offer": "Take the sofa into your room plan.",
-    "depth": 12
+    "depth": 12,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "dogear",
+    "variant": "dogear",
+    "format": "product",
+    "workspace": "screen",
+    "state": "shelf",
+    "states": [
+      [
+        "shelf",
+        "Bookshelf"
+      ],
+      [
+        "reader",
+        "Reading room"
+      ]
+    ],
+    "param": "view",
+    "name": "Dogear",
+    "type": "Электронная библиотека и читалка",
+    "group": "media",
+    "title": "The reading shelf",
+    "color": "#e6ddc7",
+    "palette": [
+      "#e6ddc7",
+      "#342c28",
+      "#944327",
+      "#ccb48e"
+    ],
+    "depth": 8,
+    "designPrompt": "Спроектируй библиотеку небольшого издательства. Поставь на полку четыре книжных переплёта, для каждого придумай свою графику из простых печатных форм. При открытии книги дай тексту свободные поля и удобную строку. Добавь перелистывание и возврат к закладкам."
   },
   {
     "id": "p25",
@@ -861,7 +1476,39 @@
     "color": "#eaf0e4",
     "story": "A room measured from the maple.",
     "offer": "Which part of a site stays with you?",
-    "depth": 13
+    "depth": 10,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "parcelpress",
+    "variant": "parcelpress",
+    "format": "product",
+    "workspace": "market",
+    "state": "queue",
+    "states": [
+      [
+        "queue",
+        "Packing queue"
+      ],
+      [
+        "dispatch",
+        "Dispatch log"
+      ]
+    ],
+    "param": "view",
+    "name": "Parcel Press",
+    "type": "Кабинет продавца и отгрузки",
+    "group": "commerce",
+    "title": "The dispatch bench",
+    "color": "#e6edcd",
+    "palette": [
+      "#e6edcd",
+      "#18281d",
+      "#55742f",
+      "#c7d794"
+    ],
+    "depth": 7,
+    "designPrompt": "Сделай кабинет отгрузок для интернет-магазина. На светлом фисташковом фоне размести очередь заказов, справа собирай большую почтовую этикетку с городом и штрихкодом. Номер, адресат и содержимое должны меняться вместе. Дай упаковать заказ и скачать этикетку."
   },
   {
     "id": "p55",
@@ -885,7 +1532,8 @@
     "color": "#e3f1ec",
     "story": "The mug by the kiln door.",
     "offer": "Take a pot from the shelf.",
-    "depth": 11
+    "depth": 7,
+    "previewVersion": "cut2"
   },
   {
     "id": "p49",
@@ -910,6 +1558,37 @@
     "story": "The layer that gave the lip away.",
     "offer": "File a slice summary.",
     "depth": 13
+  },
+  {
+    "id": "commonsky",
+    "variant": "commonsky",
+    "format": "product",
+    "workspace": "place",
+    "state": "lyra",
+    "states": [
+      [
+        "lyra",
+        "Lyra"
+      ],
+      [
+        "cygnus",
+        "Cygnus"
+      ]
+    ],
+    "param": "view",
+    "name": "Common Sky",
+    "type": "Атлас созвездий и дневник наблюдений",
+    "group": "services",
+    "title": "The observation chart",
+    "color": "#141a39",
+    "palette": [
+      "#141a39",
+      "#e5e2fa",
+      "#b6a6ff",
+      "#303459"
+    ],
+    "depth": 8,
+    "designPrompt": "Собери звёздный атлас для наблюдений. На глубоком индиго нарисуй карту созвездия тонкими линиями и текстовыми подписями. Справа помести название крупной антиквой и список звёзд. Выбор должен выделять звезду на карте и открывать запись в личный журнал."
   },
   {
     "id": "p11",
@@ -957,7 +1636,39 @@
     "color": "#f3e8ed",
     "story": "The crescent on the back of a chair.",
     "offer": "Choose your Crescent.",
-    "depth": 13
+    "depth": 8,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "framecut",
+    "variant": "framecut",
+    "format": "product",
+    "workspace": "screen",
+    "state": "assembly",
+    "states": [
+      [
+        "assembly",
+        "Assembly"
+      ],
+      [
+        "rushes",
+        "Rushes"
+      ]
+    ],
+    "param": "view",
+    "name": "Framecut",
+    "type": "Редактор раскадровки",
+    "group": "tools",
+    "title": "Shot sequence",
+    "color": "#262a31",
+    "palette": [
+      "#262a31",
+      "#f5eadb",
+      "#ff9c58",
+      "#3a4148"
+    ],
+    "depth": 8,
+    "designPrompt": "Сделай монтажный стол для короткого фильма о ночной типографии. В тёмной монтажной выдели один большой монитор. Снизу собери ленту кадров, справа — длительность и порядок. Дай менять план местами, добавлять из исходников, подрезать время и скачивать монтажный лист."
   },
   {
     "id": "p54",
@@ -981,7 +1692,8 @@
     "color": "#eaf0e4",
     "story": "A chair you can walk around.",
     "offer": "Choose a piece to live with.",
-    "depth": 14
+    "depth": 10,
+    "previewVersion": "cut2"
   },
   {
     "id": "p52",
@@ -1005,7 +1717,39 @@
     "color": "#eaf0e4",
     "story": "Where the two paths part.",
     "offer": "Put one walk in your pocket.",
-    "depth": 11
+    "depth": 11,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "seedline",
+    "variant": "seedline",
+    "format": "product",
+    "workspace": "place",
+    "state": "north",
+    "states": [
+      [
+        "north",
+        "North beds"
+      ],
+      [
+        "south",
+        "South beds"
+      ]
+    ],
+    "param": "view",
+    "name": "Seedline",
+    "type": "Планировщик посадок",
+    "group": "services",
+    "title": "The kitchen garden",
+    "color": "#dce8c8",
+    "palette": [
+      "#dce8c8",
+      "#244135",
+      "#45834e",
+      "#aaca94"
+    ],
+    "depth": 7,
+    "designPrompt": "Собери планировщик огорода как страницу полевого дневника. На сетке из двенадцати грядок отображай культуры разными узорами, чтобы их можно было различать по рисунку. Рядом оставь набор семян. Разреши засаживать и очищать участки в двух отдельных садах."
   },
   {
     "id": "p14",
@@ -1029,7 +1773,8 @@
     "color": "#edf0f7",
     "story": "Leave the middle of the room empty.",
     "offer": "Build your screening corner.",
-    "depth": 11
+    "depth": 7,
+    "previewVersion": "cut2"
   },
   {
     "id": "p39",
@@ -1053,7 +1798,39 @@
     "color": "#f3e8da",
     "story": "The first bowl leans a little.",
     "offer": "Save a place at the bench.",
-    "depth": 13
+    "depth": 6,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "shiftfolk",
+    "variant": "shiftfolk",
+    "format": "product",
+    "workspace": "office",
+    "state": "week",
+    "states": [
+      [
+        "week",
+        "This week"
+      ],
+      [
+        "next",
+        "Next week"
+      ]
+    ],
+    "param": "view",
+    "name": "Shiftfolk",
+    "type": "Календарь волонтёрских смен",
+    "group": "work",
+    "title": "Community shifts",
+    "color": "#eaeafa",
+    "palette": [
+      "#eaeafa",
+      "#2a294a",
+      "#564a9a",
+      "#d1c8f1"
+    ],
+    "depth": 8,
+    "designPrompt": "Создай календарь волонтёрских смен. Разложи пять дней по горизонтали, используй крупные даты и окрась команды в разные пастельные тона. На каждой смене покажи время, занятие и свободные места. Запись должна уменьшать остаток мест и появляться в личном расписании."
   },
   {
     "id": "p02",
@@ -1101,7 +1878,39 @@
     "color": "#f3e8da",
     "story": "The ash drew the curve.",
     "offer": "Choose the finish for your shelf.",
-    "depth": 13
+    "depth": 13,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "matinee",
+    "variant": "matinee",
+    "format": "product",
+    "workspace": "screen",
+    "state": "late",
+    "states": [
+      [
+        "late",
+        "Late programme"
+      ],
+      [
+        "day",
+        "Day programme"
+      ]
+    ],
+    "param": "view",
+    "name": "Matinée Club",
+    "type": "Онлайн-фестиваль короткого кино",
+    "group": "media",
+    "title": "The short film ballot",
+    "color": "#e95b38",
+    "palette": [
+      "#e95b38",
+      "#291715",
+      "#732d3d",
+      "#f9ba78"
+    ],
+    "depth": 8,
+    "designPrompt": "Спроектируй онлайн-фестиваль короткого кино как сложенную афишу. Слева поставь киноварь, высокий рубленый заголовок и кадр программы, справа — расписание на абрикосовой бумаге. Покажи вечерний и дневной сеансы, дай смотреть этюды и голосовать за один фильм в каждой программе."
   },
   {
     "id": "p30",
@@ -1125,7 +1934,8 @@
     "color": "#e3f1ec",
     "story": "The sound after the cedar door closes.",
     "offer": "Choose a room and an hour.",
-    "depth": 10
+    "depth": 10,
+    "previewVersion": "cut2"
   },
   {
     "id": "p19",
@@ -1149,7 +1959,39 @@
     "color": "#f5eedf",
     "story": "The image with the green edge.",
     "offer": "Take your edit into the meeting.",
-    "depth": 12
+    "depth": 9,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "spoke",
+    "variant": "spoke",
+    "format": "product",
+    "workspace": "instrument",
+    "state": "city",
+    "states": [
+      [
+        "city",
+        "City bike"
+      ],
+      [
+        "tour",
+        "Tourer"
+      ]
+    ],
+    "param": "view",
+    "name": "Spoke Log",
+    "type": "Журнал обслуживания велосипеда",
+    "group": "services",
+    "title": "Workshop service record",
+    "color": "#dce5e8",
+    "palette": [
+      "#dce5e8",
+      "#233540",
+      "#a3422c",
+      "#b5cbd0"
+    ],
+    "depth": 7,
+    "designPrompt": "Сделай журнал обслуживания велосипеда. На голубой миллиметровке нарисуй раму и колёса, ниже поставь крупный пробег. На полях покажи ресурс цепи, колодок и покрышек. Запись поездки должна менять пробег, а обслуживание — обновлять оставшийся ресурс выбранной детали."
   },
   {
     "id": "p29",
@@ -1173,7 +2015,8 @@
     "color": "#eaf0e4",
     "story": "The window seat on the second morning.",
     "offer": "Choose your two mornings.",
-    "depth": 13
+    "depth": 13,
+    "previewVersion": "cut2"
   },
   {
     "id": "p46",
@@ -1221,7 +2064,39 @@
     "color": "#e8f2eb",
     "story": "The chair that moved after breakfast.",
     "offer": "Keep a record of this run.",
-    "depth": 12
+    "depth": 12,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "slackwater",
+    "variant": "slackwater",
+    "format": "product",
+    "workspace": "place",
+    "state": "cove",
+    "states": [
+      [
+        "cove",
+        "Cove station"
+      ],
+      [
+        "point",
+        "Point station"
+      ]
+    ],
+    "param": "view",
+    "name": "Slackwater",
+    "type": "Планировщик сессий у моря",
+    "group": "services",
+    "title": "The surf window",
+    "color": "#143f55",
+    "palette": [
+      "#143f55",
+      "#eef4e4",
+      "#7ad5c8",
+      "#245a6c"
+    ],
+    "depth": 8,
+    "designPrompt": "Создай прибрежный альманах приливов. На чернильно-синем фоне покажи плавную линию воды и деления времени. Крупно набери название бухты, рядом — уровень в метрах. Ползунок выбирает час на графике, а запись в журнал сохраняет выбранную станцию и время."
   },
   {
     "id": "p36",
@@ -1269,7 +2144,39 @@
     "color": "#ebeefa",
     "story": "The minute after you put it on.",
     "offer": "Put the visor on your calendar.",
-    "depth": 11
+    "depth": 8,
+    "previewVersion": "cut2"
+  },
+  {
+    "id": "pacecard",
+    "variant": "pacecard",
+    "format": "product",
+    "workspace": "instrument",
+    "state": "ten",
+    "states": [
+      [
+        "ten",
+        "10 km"
+      ],
+      [
+        "half",
+        "Half marathon"
+      ]
+    ],
+    "param": "view",
+    "name": "Pacecard",
+    "type": "Калькулятор беговых сплитов",
+    "group": "tools",
+    "title": "Race splits",
+    "color": "#ec6346",
+    "palette": [
+      "#ec6346",
+      "#241d22",
+      "#603048",
+      "#ffd7a1"
+    ],
+    "depth": 7,
+    "designPrompt": "Собери калькулятор темпа как стартовый лист бегового клуба. Коралловое поле, линии легкоатлетической дорожки и очень крупный темп на километр. В боковой колонке покажи цель и отсечки дистанции. Пересчитывай их для десяти километров и полумарафона, дай сохранить таблицу."
   },
   {
     "id": "p03",

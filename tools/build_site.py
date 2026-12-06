@@ -8,6 +8,8 @@ import re
 import zipfile
 from pathlib import Path
 
+from editorial_images import update_images
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 VERSION = json.loads((ROOT / "plugins/formroom/.codex-plugin/plugin.json").read_text())["version"]
@@ -22,6 +24,11 @@ CATEGORIES = {
     "culture": "Культура",
     "outdoors": "Места и занятия",
     "research": "Исследования",
+    "commerce": "Торговля",
+    "work": "Для команд",
+    "media": "Кино и медиа",
+    "tools": "Инструменты",
+    "services": "Сервисы",
 }
 NAV = [
     ("gallery", "", "Галерея", "tiles"),
@@ -81,7 +88,7 @@ def shell(key, title, prefix, body, *, name_preview=False):
         else ""
     )
     url = PUBLIC + next(path for k, path, label, icon in NAV if k == key)
-    extras = f'<script defer src="{prefix}room/analytics.js?v={VERSION}"></script>'
+    extras = f'<script defer src="{prefix}room/analytics.js?v={asset_version("room/analytics.js")}"></script>'
     if name_preview:
         url = PUBLIC + "names/"
         extras = (
@@ -120,6 +127,8 @@ def tile(project, index, prefix):
     preview = f"{prefix}wall/{variant}-{state}"
     css = f"room/editions/{series}.css"
     revision = asset_version(css) if (DOCS / css).is_file() else ""
+    if project.get("previewVersion"):
+        revision = f'{project["previewVersion"]}-{revision}'.strip("-")
     query = f"?v={revision}" if revision else ""
     href = f"{prefix}examples/{variant}.html?{project['param']}={state}"
     loading = 'fetchpriority="high"' if index == 0 else ('loading="lazy"' if index > 4 else "")
@@ -127,7 +136,7 @@ def tile(project, index, prefix):
     sizes = "(max-width: 740px) 50vw, (max-width: 800px) 34vw, (max-width: 925px) 41vw, 31vw"
     if index == 0:
         sizes = "(max-width: 550px) 100vw, " + sizes
-    return f'''<article id="site-{series}" class="project" data-group="{project["group"]}" data-series="{series}" data-variant="{variant}" data-param="{project["param"]}" data-state="{state}" data-states="{states}" data-depth="{depth}" data-revision="{revision}" style="--depth:{depth};--paper:{esc(project["color"])}">
+    return f'''<article id="site-{series}" class="project" data-format="{project.get("format", "landing")}" data-group="{project["group"]}" data-series="{series}" data-variant="{variant}" data-param="{project["param"]}" data-state="{state}" data-states="{states}" data-depth="{depth}" data-revision="{revision}" style="--depth:{depth};--paper:{esc(project["color"])}">
 <a class="live" href="{href}" data-event="open-work" aria-label="Открыть сайт {name}. {category}">
 <img class="cover" src="{preview}.webp{query}" srcset="{preview}-480.webp{query} 480w, {preview}.webp{query} 960w" sizes="{sizes}" width="960" height="2304" alt="{name} — {esc(project["title"])}" {loading} decoding="async">
 <div class="caption"><div><strong class="project-name">{name}</strong><span class="project-type">{category}</span></div><span class="visit" aria-hidden="true">↗</span></div></a>
@@ -149,9 +158,9 @@ def gallery(items, prefix="", *, name_preview=False):
         f'<option value="{key}">{("Все темы" if key == "all" else label)}</option>'
         for key, label in CATEGORIES.items()
     )
-    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>Опишите идею сайта. Вы получите три дизайна на выбор, а ваш ИИ-агент соберёт готовый лендинг.</p><a href="{prefix}get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
+    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>По вашему брифу ИИ-агент предложит три дизайна. Выберите один, и агент соберёт сайт.</p><a href="{prefix}get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
 {naming_controls() if name_preview else ""}
-<div class="gallery-tools"><label class="topic-picker"><span class="sr">Тема галереи</span><select id="gallery-topic">{topics}</select></label><div class="view-mode" role="group" aria-label="Размер превью"><button type="button" data-device="desktop" aria-label="Превью компьютера" title="Компьютер" aria-pressed="true"><i class="screen" aria-hidden="true"></i></button><button type="button" data-device="mobile" aria-label="Превью телефона" title="Телефон" aria-pressed="false"><i class="phone" aria-hidden="true"></i></button></div></div>
+<div class="gallery-tools"><div class="gallery-filters"><div class="format-choices" role="group" aria-label="Тип сайта"><button type="button" data-format-choice="all" aria-pressed="true">Все работы</button><button type="button" data-format-choice="product" aria-pressed="false">Продукты</button><button type="button" data-format-choice="landing" aria-pressed="false">Лендинги</button></div><label class="topic-picker"><span class="sr">Тема галереи</span><select id="gallery-topic">{topics}</select></label></div><div class="view-mode" role="group" aria-label="Размер превью"><button type="button" data-device="desktop" aria-label="Превью компьютера" title="Компьютер" aria-pressed="true"><i class="screen" aria-hidden="true"></i></button><button type="button" data-device="mobile" aria-label="Превью телефона" title="Телефон" aria-pressed="false"><i class="phone" aria-hidden="true"></i></button></div></div>
 <p class="sr" role="status" id="gallery-status"></p><div class="wall-frame"><div class="gallery-wall" id="gallery" data-root="{prefix}">{"".join(tile(d, i, prefix) for i, d in enumerate(items))}</div></div>
 <section class="end-note"><div><h2>Сделайте свой сайт с агентом.</h2><p>Опишите проект, сравните три направления на мудборде и выберите, какое из них развить в лендинг.</p></div><a class="cta" href="{prefix}get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>"""
 
@@ -215,11 +224,27 @@ def package():
     print(out)
 
 
+def product_page(item):
+    module = item["workspace"]
+    name = esc(item["name"])
+    def versioned(relative):
+        return f"../{relative}?v={asset_version(relative)}"
+    imports = {f"../products/{part}.js": versioned(f"products/{part}.js") for part in (module, "core")}
+    config = {"id": item["id"], "name": item["name"], "module": module, "views": item["states"]}
+    theme = ";".join(f"--{key}:{value}" for key, value in zip(("paper", "ink", "accent", "sub"), item["palette"]))
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} · {esc(item["title"])}</title><meta name="theme-color" content="{esc(item["color"])}"><link rel="icon" href="../room/mark.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/extra-fonts.css"><link rel="stylesheet" href="{versioned("products/base.css")}"><link rel="stylesheet" href="{versioned("products/"+module+".css")}"><link rel="stylesheet" href="../visitor.css"><script type="importmap">{json.dumps({"imports": imports})}</script><script type="module" src="{versioned("products/app.js")}"></script><script defer src="../room/analytics.js"></script></head>
+<body class="{item["id"]}" style="{theme}"><a class="skip-product" href="#workspace">Skip to workspace</a><main id="workspace" tabindex="-1" aria-label="{name}"><noscript><h1>{name}</h1><p>Enable JavaScript to use this interactive workspace.</p></noscript></main>
+<dialog id="work-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="btn" data-do="close" aria-label="Close dialog">Close</button></div><div class="dialog-body"></div></dialog><div id="feedback" role="status" hidden></div>
+<details class="design-prompt" lang="ru"><summary>Промпт дизайна</summary><p>{esc(item["designPrompt"])}</p></details>
+<nav class="gallery-return" lang="ru" aria-label="Навигация по ленте"><a href="../index.html#site-{item["id"]}">← Вся лента</a><span>0 / 0</span><a class="next-work" href="">Следующая работа</a></nav><script type="application/json" id="product-config">{json.dumps(config, ensure_ascii=False).replace("<", "&lt;")}</script></body></html>'''
+
+
 def sync_examples(items):
     """Keep the real landing styles and their next-work links in step with the wall."""
     for index, item in enumerate(items):
         page = DOCS / "examples" / (item["variant"] + ".html")
-        source = page.read_text()
+        previous = page.read_text() if page.exists() else ""
+        source = product_page(item) if item.get("format") == "product" else update_images(item["id"], previous)
         following = items[(index + 1) % len(items)]
         label = "Первая работа" if index + 1 == len(items) else "Следующая работа"
         href = f"{following['variant']}.html?{following['param']}={following['state']}"
@@ -239,7 +264,7 @@ def sync_examples(items):
                 f'<link data-wall-edition rel="stylesheet" href="../{css}?v={asset_version(css)}">'
             )
             updated = updated.replace("</head>", link + "</head>", 1)
-        if source != updated:
+        if previous != updated:
             page.write_text(updated, encoding="utf-8")
 
 

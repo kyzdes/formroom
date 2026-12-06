@@ -1,0 +1,418 @@
+.stepwell .app-brand,
+.stepwell h1 {
+  font-family: var(--heavy);
+  font-weight: 400;
+}
+.drum-machine {
+  margin: clamp(16px, 3.7vw, 65px) var(--edge);
+  padding: clamp(18px, 3vw, 50px);
+  border: 3px solid #222719;
+  box-shadow: 6px 6px 0 #222719;
+  background: #f2dd59;
+}
+.drum-machine header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 3px solid;
+  padding-bottom: 20px;
+}
+.drum-machine h1 {
+  font-size: clamp(40px, 5.5vw, 90px);
+  line-height: 0.93;
+}
+.tempo-read {
+  font: 600 clamp(28px, 3.5vw, 57px) var(--mono);
+  padding: 0 12px;
+  background: #293829;
+  color: #d8e9a3;
+}
+.tempo-read small {
+  font-size: 0.36em;
+}
+.drum-grid {
+  display: grid;
+  grid-template-columns: minmax(47px, 0.8fr) repeat(8, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(4px, 0.7vw, 12px);
+  margin: 25px 0;
+}
+.step-number {
+  text-align: center;
+  font: 13px var(--mono);
+}
+.step-number.current {
+  background: #232c21;
+  color: #fff4ad;
+}
+.pad {
+  height: clamp(30px, 5vw, 74px);
+  background: #e7d586;
+  border: 2px solid #41412a;
+  box-shadow: 0 3px 0 #6a623e;
+  border-radius: 3px;
+}
+.pad[aria-pressed='true'] {
+  background: #343f30;
+  color: #fff4a6;
+  box-shadow: inset 0 0 0 4px #566449 !important;
+}
+.drum-grid strong {
+  font: 550 clamp(12px, 1.3vw, 21px) var(--mono);
+}
+.transport {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+}
+.transport .field {
+  width: min(300px, 55%);
+}
+.type-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(215px, 0.6fr);
+  min-height: calc(100svh - 66px);
+}
+.type-desk > section {
+  padding: var(--edge);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  min-width: 0;
+}
+.specimen-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 12px var(--mono);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.type-preview {
+  font-size: min(var(--size), 15vw);
+  font-weight: 400;
+  letter-spacing: var(--tracking);
+  overflow-wrap: anywhere;
+  line-height: 0.95;
+  color: #1b3795;
+  max-width: 100%;
+}
+.type-alphabet {
+  font-size: clamp(24px, 3.5vw, 58px);
+  line-height: 1.15;
+  color: #606266;
+  letter-spacing: -0.045em;
+}
+.type-desk aside {
+  background: #d9e2ee;
+  padding: clamp(18px, 2.6vw, 42px);
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+.type-desk aside textarea {
+  min-height: 80px;
+}
+.print-workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(225px, 0.8fr);
+  min-height: calc(100svh - 66px);
+}
+.print-workshop > section {
+  background: #d1be95;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+}
+.print-canvas {
+  width: min(100%, 420px);
+  aspect-ratio: 4/5;
+  box-shadow: 5px 8px 0 #4d402c38;
+}
+.print-workshop aside {
+  padding: var(--edge);
+  display: grid;
+  gap: 21px;
+  align-content: center;
+}
+.overprint .app-brand,
+.overprint h1 {
+  font-family: var(--heavy);
+  font-weight: 400;
+}
+.print-workshop fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.print-workshop legend {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.ink-row {
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+  text-align: left;
+  padding: 10px 0;
+}
+.ink-row[aria-pressed='true'] {
+  font-weight: 750;
+}
+.ink-row i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.ink-row i + i {
+  margin-left: -13px;
+  opacity: 0.87;
+}
+.parola .app-brand {
+  font-family: var(--editorial);
+  font-size: 36px;
+}
+.phrase-room {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 66px) var(--edge);
+}
+.phrase-ledger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+.phrase-ledger span {
+  font: 12px var(--mono);
+}
+.phrase-card {
+  padding: clamp(21px, 4.5vw, 70px);
+  min-height: clamp(260px, 26vw, 420px);
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  background: #f9d578;
+  color: #4d2944;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #78465f;
+  transform: rotate(-0.8deg);
+}
+.phrase-card.reverse {
+  background: #fbe7ed;
+  transform: rotate(0.6deg);
+}
+.phrase-card h1 {
+  font: 400 clamp(48px, 7.2vw, 110px) / 0.93 var(--editorial);
+  letter-spacing: -0.055em;
+}
+.phrase-card small {
+  font: 13px var(--mono);
+}
+.phrase-card p {
+  font-size: 20px;
+}
+.phrase-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 26px;
+}
+.bike-bench {
+  display: grid;
+  grid-template-columns: 1.5fr minmax(230px, 0.75fr);
+  gap: 2vw;
+  padding: var(--edge);
+}
+.bike-bench > section {
+  background-image:
+    linear-gradient(#a1b6bc44 1px, transparent 1px),
+    linear-gradient(90deg, #a1b6bc44 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 15px;
+}
+.spoke h1,
+.spoke .app-brand {
+  font-family: var(--cond);
+  font-weight: 700;
+}
+.bike-bench .wheel {
+  height: clamp(205px, 24vw, 360px);
+}
+.bike-odo {
+  font: 500 clamp(43px, 5vw, 86px) / 1 var(--mono);
+  letter-spacing: -0.08em;
+}
+.bike-odo small {
+  font: 13px var(--mono);
+  letter-spacing: 0;
+}
+.bike-bench aside {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+.part-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.part-row[aria-pressed='true'] {
+  background: var(--sub);
+}
+.part-row meter {
+  grid-column: 1/-1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.race-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  min-height: calc(100svh - 66px);
+}
+.race-poster {
+  padding: var(--edge);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 450px;
+}
+.pacecard .app-brand,
+.race-poster h1,
+.race-layout h2 {
+  font-family: var(--cond);
+  font-weight: 700;
+}
+.race-poster h1 {
+  font-size: clamp(100px, 15vw, 250px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  margin-top: 28px;
+}
+.race-poster h1 small {
+  font: 550 0.17em var(--mono);
+  letter-spacing: -0.03em;
+}
+.track-rings {
+  position: absolute;
+  bottom: -7%;
+  left: 12%;
+  right: -18%;
+  height: 54%;
+  z-index: -1;
+  transform: rotate(-18deg);
+}
+.track-rings i {
+  position: absolute;
+  inset: 0;
+  border: 5px solid #ffd8ae;
+  border-radius: 180px;
+}
+.track-rings i:nth-child(2) {
+  inset: 14px;
+}
+.track-rings i:nth-child(3) {
+  inset: 28px;
+}
+.track-rings i:nth-child(4) {
+  inset: 42px;
+}
+.race-layout aside {
+  padding: var(--edge);
+  background: #ffe5b4;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+}
+.race-layout h2 {
+  font-size: clamp(38px, 4.7vw, 76px);
+}
+.race-form {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.split-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+.split-line b {
+  font: 500 26px var(--mono);
+}
+@media (max-width: 760px) {
+  .drum-machine {
+    margin: 15px 9px;
+    padding: 12px;
+    box-shadow: 3px 3px 0 #222719;
+  }
+  .drum-grid {
+    grid-template-columns: 37px repeat(8, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .drum-grid .pad {
+    padding: 0;
+  }
+  .drum-grid strong {
+    font-size: 10px;
+  }
+  .drum-machine h1 {
+    font-size: 36px;
+  }
+  .type-desk,
+  .print-workshop,
+  .bike-bench,
+  .race-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .type-desk > section {
+    min-height: 290px;
+  }
+  .print-canvas {
+    width: min(72vw, 330px);
+  }
+  .print-workshop > section {
+    padding: 15px;
+  }
+  .type-preview {
+    font-size: min(var(--size), 20vw);
+  }
+  .phrase-ledger {
+    font-size: 13px;
+  }
+  .bike-bench > section {
+    padding: 10px;
+  }
+  .race-poster {
+    min-height: 280px;
+  }
+  .race-poster h1 {
+    margin-top: 12px;
+    font-size: 105px;
+  }
+  .race-layout aside {
+    gap: 10px;
+  }
+  .race-form .field {
+    flex: 1;
+  }
+  .race-form .btn {
+    flex: none;
+  }
+}

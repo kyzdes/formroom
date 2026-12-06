@@ -29,9 +29,10 @@
     'board-revise',
     'board-approve',
   ]);
+  const galleryProjects = new Set(Array.from(document.querySelectorAll('#gallery [data-series]'), tile => tile.dataset.series));
   function track(event, project) {
     if (!allowed.has(event)) return;
-    const data = project && /^(p[0-9]{2}|luma|spool|margem)$/.test(project) ? { project } : {};
+    const data = galleryProjects.has(project) ? { project } : {};
     const key = event + '/' + (data.project || '');
     if (seen.has(key)) return;
     seen.add(key);
@@ -61,6 +62,7 @@
   const controlEvents = [
     ['[data-flip]', 'preview-state'],
     ['[data-device]', 'preview-device'],
+    ['[data-format-choice]', 'filter-gallery'],
     ['[data-copy]', 'copy-install'],
     ['.route .select', 'board-select'],
     ['.decision #revise', 'board-revise'],

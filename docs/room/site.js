@@ -58,13 +58,17 @@
     const projects = [...gallery.querySelectorAll('.project')];
     const topic = $('#gallery-topic');
     const deviceButtons = all('[data-device]');
+    const formatButtons = all('[data-format-choice]');
     const params = new URLSearchParams(location.search);
     let group = params.get('group') || 'all';
+    let format = params.get('format') || 'all';
+    if (!formatButtons.some(b => b.dataset.formatChoice === format)) format = 'all';
     let device = params.get('screen') === 'mobile' ? 'mobile' : 'desktop';
     let visible = [];
     if (![...topic.options].some((option) => option.value === group)) group = 'all';
     const fragment = document.getElementById(location.hash.slice(1));
     if (fragment?.matches('.project') && fragment.dataset.group !== group) group = 'all';
+    if (fragment?.matches('.project') && fragment.dataset.format !== format) format = 'all';
 
     function updatePreview(project) {
       const data = project.dataset;
@@ -110,7 +114,8 @@
       }
       let index = 0;
       if (device === 'desktop' && width <= 550 && columns === 2 && visible.length > 2) {
-        place(visible[index++], 0, 16, 2);
+        const lead = visible[index++];
+        place(lead, 0, Math.min(16, tileDepth(lead) * 2), 2);
       }
       const tailStart = visible.length - columns;
       for (; index < tailStart; index++) {
@@ -132,22 +137,27 @@
 
     function paint() {
       document.body.dataset.view = device;
+      for (const option of topic.options) {
+        option.disabled = option.value !== 'all' && !projects.some(p => p.dataset.group === option.value && (format === 'all' || p.dataset.format === format));
+      }
+      if (topic.querySelector('option[value="' + group + '"]').disabled) group = 'all';
       topic.value = group;
       visible = projects.filter((project) => {
-        project.hidden = group !== 'all' && project.dataset.group !== group;
+        project.hidden = (group !== 'all' && project.dataset.group !== group) || (format !== 'all' && project.dataset.format !== format);
         return !project.hidden;
       });
       deviceButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === device)));
+      formatButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.formatChoice === format)));
       layout();
       visible.forEach(updatePreview);
-      $('#gallery-status').textContent =
-        group === 'all'
-          ? 'Показаны все темы'
-          : 'Выбрана тема «' + topic.selectedOptions[0].textContent + '»';
+      const selectedFormat = formatButtons.find(button => button.dataset.formatChoice === format);
+      $('#gallery-status').textContent = [selectedFormat.textContent, topic.selectedOptions[0].textContent, 'Работ в ленте ' + visible.length].join('. ');
     }
     function applyFilters() {
       paint();
       const url = new URL(location.href);
+      if (format === 'all') url.searchParams.delete('format');
+      else url.searchParams.set('format', format);
       if (group === 'all') url.searchParams.delete('group');
       else url.searchParams.set('group', group);
       if (device === 'desktop') url.searchParams.delete('screen');
@@ -159,6 +169,10 @@
       group = topic.value;
       applyFilters();
     };
+    formatButtons.forEach(button => button.addEventListener('click', () => {
+      format = button.dataset.formatChoice;
+      applyFilters();
+    }));
     deviceButtons.forEach(
       (button) =>
         (button.onclick = () => {
