@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Formroom project, board and client-decision workflow. Python 3.9+, standard library."""
+"""Ракурс project, board and client-decision workflow. Python 3.9+, standard library."""
 
 import argparse
 import base64

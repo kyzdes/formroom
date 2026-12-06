@@ -84,12 +84,31 @@ footer,
   letter-spacing: -0.06em;
   color: var(--ink);
 }
-.fold {
+.angle-mark {
   display: inline-block;
-  width: 22px;
-  height: 25px;
-  background: #ed4d30;
-  clip-path: polygon(0 20%, 68% 0, 100% 7%, 32% 29%, 32% 45%, 83% 28%, 83% 47%, 32% 65%, 32% 91%, 0 100%);
+  position: relative;
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+  color: #e64b2e;
+}
+.angle-mark::before,
+.angle-mark::after {
+  content: '';
+  position: absolute;
+  width: 66%;
+  height: 58%;
+  box-sizing: border-box;
+}
+.angle-mark::before {
+  inset: 0 auto auto 0;
+  border-top: 0.17em solid;
+  border-left: 0.17em solid;
+}
+.angle-mark::after {
+  inset: auto 0 0 auto;
+  border-bottom: 0.17em solid;
+  border-right: 0.17em solid;
 }
 .brief-head {
   padding: clamp(36px, 5vw, 82px) 0 20px;

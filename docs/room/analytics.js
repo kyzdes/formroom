@@ -61,7 +61,6 @@
   const controlEvents = [
     ['[data-flip]', 'preview-state'],
     ['[data-device]', 'preview-device'],
-    ['[data-group-filter]', 'filter-gallery'],
     ['[data-copy]', 'copy-install'],
     ['.route .select', 'board-select'],
     ['.decision #revise', 'board-revise'],
@@ -75,6 +74,9 @@
     const name =
       control.dataset.event || controlEvents.find(([selector]) => control.matches(selector))?.[1];
     track(name, control.closest('[data-series]')?.dataset.series);
+  });
+  document.querySelector('#gallery-topic')?.addEventListener('change', (event) => {
+    if (event.isTrusted) track('filter-gallery');
   });
   const footer = document.querySelector('.site-foot,.gallery-return,.board-shell footer');
   if (footer && 'IntersectionObserver' in window)

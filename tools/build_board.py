@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json, sys, tempfile
 from pathlib import Path
-from build_site import sidebar
+from build_site import VERSION, sidebar
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugins/formroom/skills/formroom/scripts"))
@@ -24,7 +24,7 @@ def build():
     with tempfile.TemporaryDirectory() as temp:
         file = make_board(state, dirs, Path(temp))
         page = file.read_text()
-    head = '<link rel="icon" href="../room/mark.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../room/site.css"><script defer src="../room/site.js"></script><script defer src="../room/analytics.js"></script>'
+    head = f'<link rel="icon" href="../room/mark.png?v={VERSION}"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../room/site.css?v={VERSION}"><script defer src="../room/site.js?v={VERSION}"></script><script defer src="../room/analytics.js?v={VERSION}"></script>'
     page = page.replace("<style>", head + "<style>", 1)
     style = "<style>body[data-page=board]{background:#fff}body[data-page=board] .board-shell{padding:0}body[data-page=board] .board-top{height:47px;justify-content:flex-end}body[data-page=board] .board-top .brand{display:none}body[data-page=board] .brief-head{padding-top:30px}body[data-page=board] .board-shell footer{padding-bottom:24px}body[data-page=board] .board-shell .route .render{border-radius:4px}body[data-page=board] .tools{margin-top:25px}</style>"
     page = page.replace("</head>", style + "</head>", 1)
@@ -32,7 +32,7 @@ def build():
     page = page.replace(
         "<body>",
         '<body data-page="board">'
-        + sidebar("board", "../", 54)
+        + sidebar("board", "../")
         + '<main id="content" tabindex="-1">',
         1,
     )

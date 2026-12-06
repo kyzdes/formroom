@@ -1,9 +1,9 @@
 ---
 name: formroom
-description: Art-direct a website or landing page with a short client interview, three genuinely distinct working concepts, a visual feedback board, explicit sign-off and a responsive final build. Use for a new design or a substantial visual redesign.
+description: Ракурс (Rakurs). Art-direct a website or landing page with a short client interview, three genuinely distinct working concepts, a visual feedback board, explicit sign-off and a responsive final build. Use for a new design or a substantial visual redesign.
 ---
 
-# Formroom
+# Ракурс
 
 Work in the client's language. Use the current product, audience, assets and constraints. The included examples are material for decisions, never a theme to reskin. Run `scripts/studio.py` with Python 3.9+ from this skill's directory. Keep the project folder with the work so another session can resume it.
 

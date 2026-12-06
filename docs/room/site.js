@@ -52,87 +52,139 @@
       }
     });
   }
-  const projects = all('.project');
-  if (projects.length) {
-    const groups = all('[data-group-filter]'),
-      devices = all('[data-device]'),
-      url = new URL(location.href);
-    let group = url.searchParams.get('group') || 'all',
-      device = url.searchParams.get('screen') || 'desktop';
-    if (!groups.some((b) => b.dataset.groupFilter === group)) group = 'all';
-    if (!['desktop', 'mobile'].includes(device)) device = 'desktop';
-    const target = document.getElementById(url.hash.slice(1));
-    if (target?.matches('.project') && group !== 'all' && target.dataset.group !== group) group = 'all';
-    const spans = [7, 5, 5, 7, 4, 4, 4, 7, 5, 6, 6, 5, 7];
-    function src(project) {
-      const d = project.dataset;
-      const img = project.querySelector('.cover'),
-        path = 'previews/' + d.variant + '-' + d.state + '-' + device + '.webp';
-      if (img.getAttribute('src') !== path) img.src = path;
-      const href = 'examples/' + d.variant + '.html?' + new URLSearchParams({ [d.param]: d.state });
-      project.querySelectorAll('.live,.project-name').forEach((a) => a.setAttribute('href', href));
-      const label = JSON.parse(d.states).find((v) => v[0] === d.state)?.[1] || '';
+  const gallery = $('#gallery');
+  if (gallery) {
+    const projects = [...gallery.querySelectorAll('.project')];
+    const topic = $('#gallery-topic');
+    const deviceButtons = all('[data-device]');
+    const params = new URLSearchParams(location.search);
+    let group = params.get('group') || 'all';
+    let device = params.get('screen') === 'mobile' ? 'mobile' : 'desktop';
+    let visible = [];
+    if (![...topic.options].some((option) => option.value === group)) group = 'all';
+    const fragment = document.getElementById(location.hash.slice(1));
+    if (fragment?.matches('.project') && fragment.dataset.group !== group) group = 'all';
+
+    function updatePreview(project) {
+      const data = project.dataset;
+      const image = project.querySelector('.cover');
+      const base = 'wall/' + data.variant + '-' + data.state;
+      const source = base + (device === 'mobile' ? '-mobile.webp' : '.webp');
+      if (image.getAttribute('src') !== source) {
+        if (device === 'mobile') image.removeAttribute('srcset');
+        else image.srcset = base + '-480.webp 480w, ' + base + '.webp 960w';
+        image.src = source;
+      }
+      const state = JSON.parse(data.states).find(([value]) => value === data.state);
+      project.querySelector('.live').href =
+        'examples/' + data.variant + '.html?' + new URLSearchParams({ [data.param]: data.state });
       const flip = project.querySelector('[data-flip]');
-      flip.title = 'Сейчас ' + label + '. Сменить состояние';
+      flip.title = 'Сейчас ' + state[1] + '. Сменить состояние';
       flip.setAttribute(
         'aria-label',
         project.querySelector('.project-name').textContent + '. ' + flip.title,
       );
     }
+
+    function tileDepth(project) {
+      const depth = Number(project.dataset.depth);
+      return device === 'mobile' ? 16 + (depth % 7) : depth;
+    }
+
+    function layout() {
+      if (!visible.length) return;
+      const style = getComputedStyle(gallery);
+      const columns = Math.min(Number(style.getPropertyValue('--tracks')) || 3, visible.length);
+      const gap = parseFloat(style.columnGap) || 0;
+      const width = gallery.clientWidth;
+      gallery.style.setProperty('--columns', columns);
+      const levels = Array(columns).fill(0);
+      function place(project, column, depth, span = 1) {
+        project.style.setProperty('--column', column + 1 + ' / span ' + span);
+        project.style.setProperty('--row', levels[column] + 1);
+        project.style.setProperty('--height', depth);
+        project.querySelector('.cover').sizes = Math.ceil(((width + gap) * span) / columns - gap) + 'px';
+        levels.fill(levels[column] + depth, column, column + span);
+      }
+      let index = 0;
+      if (device === 'desktop' && width <= 550 && columns === 2 && visible.length > 2) {
+        place(visible[index++], 0, 16, 2);
+      }
+      const tailStart = visible.length - columns;
+      for (; index < tailStart; index++) {
+        const shortest = levels.indexOf(Math.min(...levels));
+        place(visible[index], shortest, tileDepth(visible[index]));
+      }
+      // Give each column a final tile with a common lower edge, including filtered views.
+      const last = visible.slice(index);
+      const order = levels.map((_, i) => i).sort((a, b) => levels[a] - levels[b] || a - b);
+      const idealBottom = Math.round(
+        (levels.reduce((sum, h) => sum + h, 0) + last.reduce((sum, p) => sum + tileDepth(p), 0)) / columns,
+      );
+      const bottom = Math.max(Math.max(...levels) + (device === 'mobile' ? 13 : 8), idealBottom);
+      last.forEach((project, i) => {
+        const column = order[i];
+        place(project, column, bottom - levels[column]);
+      });
+    }
+
     function paint() {
       document.body.dataset.view = device;
-      let n = 0;
-      projects.forEach((project) => {
-        const shown = group === 'all' || project.dataset.group === group;
-        project.hidden = !shown;
-        if (shown) {
-          project.dataset.span = spans[n++ % spans.length];
-          src(project);
-        }
+      topic.value = group;
+      visible = projects.filter((project) => {
+        project.hidden = group !== 'all' && project.dataset.group !== group;
+        return !project.hidden;
       });
-      groups.forEach((b) => b.setAttribute('aria-pressed', String(group === b.dataset.groupFilter)));
-      devices.forEach((b) => b.setAttribute('aria-pressed', String(device === b.dataset.device)));
-      $('#gallery-status').textContent = 'Показано проектов — ' + n;
+      deviceButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === device)));
+      layout();
+      visible.forEach(updatePreview);
+      $('#gallery-status').textContent =
+        group === 'all'
+          ? 'Показаны все темы'
+          : 'Выбрана тема «' + topic.selectedOptions[0].textContent + '»';
     }
-    function write() {
+    function applyFilters() {
       paint();
-      const u = new URL(location.href);
-      if (group === 'all') u.searchParams.delete('group');
-      else u.searchParams.set('group', group);
-      if (device === 'desktop') u.searchParams.delete('screen');
-      else u.searchParams.set('screen', device);
-      if (u.hash && document.getElementById(u.hash.slice(1))?.hidden) u.hash = '';
-      history.replaceState(null, '', u);
+      const url = new URL(location.href);
+      if (group === 'all') url.searchParams.delete('group');
+      else url.searchParams.set('group', group);
+      if (device === 'desktop') url.searchParams.delete('screen');
+      else url.searchParams.set('screen', device);
+      if (document.getElementById(url.hash.slice(1))?.hidden) url.hash = '';
+      history.replaceState(null, '', url);
     }
-    groups.forEach(
-      (b) =>
-        (b.onclick = () => {
-          group = b.dataset.groupFilter;
-          write();
-        }),
-    );
-    devices.forEach(
-      (b) =>
-        (b.onclick = () => {
-          device = b.dataset.device;
-          write();
+    topic.onchange = () => {
+      group = topic.value;
+      applyFilters();
+    };
+    deviceButtons.forEach(
+      (button) =>
+        (button.onclick = () => {
+          device = button.dataset.device;
+          applyFilters();
         }),
     );
     projects.forEach(
       (project) =>
         (project.querySelector('[data-flip]').onclick = () => {
-          const choices = JSON.parse(project.dataset.states),
-            i = choices.findIndex((v) => v[0] === project.dataset.state);
-          project.dataset.state = choices[(i + 1) % choices.length][0];
-          src(project);
+          const states = JSON.parse(project.dataset.states);
+          const current = states.findIndex(([value]) => value === project.dataset.state);
+          const [value, label] = states[(current + 1) % states.length];
+          project.dataset.state = value;
+          updatePreview(project);
           $('#gallery-status').textContent =
-            project.querySelector('.project-name').textContent +
-            ' · ' +
-            choices[(i + 1) % choices.length][1];
+            project.querySelector('.project-name').textContent + ' · ' + label;
         }),
     );
     paint();
+    let measuredWidth = gallery.clientWidth;
+    new ResizeObserver(() => {
+      if (gallery.clientWidth === measuredWidth) return;
+      measuredWidth = gallery.clientWidth;
+      layout();
+    }).observe(gallery.parentElement);
   }
+
   const copy = $('[data-copy]');
   if (copy) {
     all('[data-install]').forEach(

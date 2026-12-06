@@ -1,7 +1,7 @@
 {
   "name": "formroom",
   "interface": {
-    "displayName": "Formroom"
+    "displayName": "Ракурс"
   },
   "plugins": [
     {

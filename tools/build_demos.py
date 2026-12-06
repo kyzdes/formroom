@@ -19,7 +19,7 @@ def build():
             + name
             + '">'
             + layout
-            + '<a class="back" href="../">← Formroom</a></body></html>'
+            + '<a class="back" href="../">← Ракурс</a></body></html>'
         )
         (OUT / (name + ".html")).write_text(page, encoding="utf-8")
 
