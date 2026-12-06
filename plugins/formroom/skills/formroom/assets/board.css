@@ -203,9 +203,12 @@ h2 {
 }
 .routes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--route-count, 3), minmax(0, 1fr));
   gap: clamp(12px, 2vw, 32px);
   align-items: start;
+}
+.routes[data-count='1'] {
+  max-width: 760px;
 }
 .route {
   border-top: 2px solid var(--edge);

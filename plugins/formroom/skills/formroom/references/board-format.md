@@ -6,9 +6,22 @@ Run the Python helper from the installed skill folder. Its project argument is a
 
 Use a JSON object with four strings, `summary`, `audience`, `action`, `style`, and three lists of strings, `facts`, `references`, `assumptions`. The summary becomes the board heading. Separate established facts from guesses. References can be URLs with one observation or visual descriptions in the client's own words. Unanswered questions remain assumptions or open questions. Keep the original request in the project.
 
-## Three directions
+For a working service, add the following fields to the same brief. The optional `return` field records a real continuity requirement. A landing brief may specify `"surface": "landing"`. Briefs from earlier versions remain valid.
 
-Pass a JSON object with a `directions` array. Each of its three records has the following shape. All descriptions are the agent's project-specific work. Use actual screenshot files relative to the directions JSON. The shared state labels allow a fair desktop and phone comparison.
+```json
+{
+  "surface": "product",
+  "flow": {
+    "entry": "A guest opens Saturday evening and sees the available seats.",
+    "result": "The guest reserves B1 and B2. Both seat numbers appear on the ticket.",
+    "return": "The ticket wallet still contains the reservation after a reload."
+  }
+}
+```
+
+## Directions
+
+Pass a JSON object with a `directions` array. Use the number requested for the project, with three as the default. To start a single-direction commission, use `start work --request "…" --directions 1`. A one- or two-direction board supports feedback, revisions and explicit approval in the same way. To change the count for a requested revision, run `board work revised.json --directions 1` or `--directions 2`. Each record has the following shape. Use actual screenshot files relative to the directions JSON. Shared state labels allow a fair desktop and phone comparison.
 
 ```json
 {
@@ -41,6 +54,8 @@ Pass a JSON object with a `directions` array. Each of its three records has the 
 ```
 
 Provide at least one working demo per direction. `demoHtml` is the path to a self-contained interactive HTML prototype. Embed its assets when making it. The board runs it inside a sandboxed frame. Alternatively, `demoUrl` is the HTTPS address of a client-approved public prototype. The rendered previews work offline in both cases.
+
+Keep in-frame actions usable with in-memory state. For a workflow whose outcome is a downloaded file, persistent storage or a device permission, also test it at its standalone entry point. Share the local prototype alongside the board or attach its approved `demoUrl` so the client can try that part.
 
 ## Decisions
 

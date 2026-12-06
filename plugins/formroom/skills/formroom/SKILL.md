@@ -1,34 +1,34 @@
 ---
 name: formroom
-description: Ракурс (Rakurs). Art-direct a website or landing page with a short client interview, three genuinely distinct working concepts, a visual feedback board, explicit sign-off and a responsive final build. Use for a new design or a substantial visual redesign.
+description: Ракурс (Rakurs). Art-direct landing pages and working web products, from a short interview and interactive moodboard to an approved responsive build. Use also to curate or review a gallery of these designs.
 ---
 
 # Ракурс
 
-Work in the client's language. Use the current product, audience, assets and constraints. The included examples are material for decisions, never a theme to reskin. Run `scripts/studio.py` with Python 3.9+ from this skill's directory. Keep the project folder with the work so another session can resume it.
+Work in the client's language and existing stack. For a new design, identify whether the visitor is discovering an offer or using a product. A cinema catalogue, CRM and checkout each have their own working surface. For an editorial review of an existing collection, go directly to [gallery-review.md](references/gallery-review.md).
 
-## Interview and brief
+## Establish the brief
 
-1. Run `python3 scripts/studio.py start work --request "the client's actual request" --lang ru` (or `en`). Ask the client a single short interview using the six questions it returns. Ask about the visual style and invite links or images. Offer a description in ordinary words if they have no references. Reflect answers already given and invite corrections instead of making the client repeat them.
-2. Give the person a real opportunity to answer. If they want to proceed without answers, or the host must continue asynchronously and there is no response, keep the questions visible, label your working assumptions and build exploratory concepts from the request and relevant product evidence. Silence can advance exploration. Only an explicit decision can advance the final build.
-3. Write a brief in the client's language. State who visits, the single action, what actually changes after that action, known product facts, supplied references and what each contributes, visual preferences, and unresolved assumptions. Record any “avoid” and required copy. Show the concise brief to the client. Save with `python3 scripts/studio.py brief work brief.json`. The brief file keys and board format are in [board-format.md](references/board-format.md).
+Run `python3 scripts/studio.py start work --request "the client's actual request" --lang ru` (or `en`) from this skill's directory using Python 3.9+. Keep the project folder for future sessions. There are three directions by default. If the client explicitly asks for one design per product or a pair of alternatives, use `--directions 1` or `--directions 2`. For a series, use each product's own brief and folder and carry over the approved style preferences.
 
-## Direct three concepts
+Ask one short interview using the six returned questions, including style and references. Accept images, links or a description. Reflect the answers already in the conversation. Give the client an opportunity to respond. If they ask to proceed on assumptions, or the asynchronous host has to continue without a reply, record the open questions and label the working assumptions. Silence allows exploration. Final delivery requires their explicit decision.
 
-Read [direction-method.md](references/direction-method.md). Look up two relevant precedents in [pattern-library.json](references/pattern-library.json) using the product or interaction, then a third from a different field. A glasses shop can borrow the comparison behaviour of a light instrument without borrowing its appearance.
+State the audience, the main action, what changes after it, product facts, reference traits, preferences, required copy and assumptions. Show the short brief and record it with `python3 scripts/studio.py brief work brief.json`. For a product, record its starting state, observable result and, where relevant, what remains on return. See [board-format.md](references/board-format.md).
 
-Keep the product, facts, primary task and preview states constant. Develop three visually testable proposals. Change the opening composition, the way the user acts, the image treatment, type system, reading rhythm or navigation. Each pair must differ on at least four axes, including opening and interaction. Describe differences with observable decisions. Test by swapping colours to see whether the concepts remain recognisable.
+## Build the working directions
 
-For each route write a complete build prompt and an art prompt grounded in material, light, camera, framing and crop. Build a small working slice, including the actual product action and two states. Capture genuine desktop and mobile screenshots in both states. Use original or client-cleared imagery and relevant real assets. Keep a product's shape and camera stable where two states are compared. Board renders and prompts must describe the same work.
+Use [direction-method.md](references/direction-method.md) for comparable concepts, prompts and original art. The [landing library](references/pattern-library.json) documents the original 60 briefs and their 180 directions. The [product library](references/product-library.json) contains the actual prompts and two live views of each published workspace. Look up precedents by the visitor's task. Borrow a specific decision, such as retaining the chosen seat all the way to the ticket. If accessible and useful, Mobbin can supply references for a particular flow.
 
-## Show the board and iterate
+For an application open [product-work.md](references/product-work.md). In each concept keep the brief, facts, primary outcome and comparable states fixed. Vary the opening composition, interaction model, imagery, typography, navigation and rhythm. In a comparison, every pair differs on at least four axes, including opening and interaction. In a single-direction commission, spend that effort on the depth of the chosen workflow.
 
-Run `python3 scripts/studio.py board work directions.json`. Open the resulting versioned HTML and give the client a clickable link or the file. It contains their request, brief, three visual directions, switchable previews, palette and type. A person can pick a direction, comment separately on its images, type, layout or behaviour, and export a response file. Present this as an actual review surface, even when the client originally asked only for a final page.
+Write a build prompt and a visual prompt for every direction. For photographs specify subject, light, crop and the purpose of each frame. For an interface built from data, specify the native chart, labels, controls and the response to an action. Build the primary interaction, capture the actual desktop and phone screens in two states, and use original or client-cleared material.
 
-Ask whether to revise or approve. Import their exported response using `python3 scripts/studio.py feedback work response.json`. If they respond in chat, preserve their exact decision with `reply` (see the format guide). A preference, a compliment and a request for changes each keep the project in review. For revisions, implement the feedback in the actual concepts, recapture changed renders and generate the next version. Show what changed. Ask for final approval of that version. A previous version's decision cannot approve a replacement.
+## Review and approval
 
-## Deliver the selected design
+Generate `python3 scripts/studio.py board work directions.json`. Share the versioned HTML or a clickable link. The client can switch devices and states, run the prototype, select a direction, comment and export a decision. Even a single requested direction gets a reviewable board. To change the count when the client requests a revision, use `board --directions` with the new count.
 
-After explicit sign-off run `python3 scripts/studio.py handoff work`. Read the approved direction, brief, prompt, visual rules and feedback in its handoff. Build the complete site in the user's existing stack or an appropriate local stack. Use the hero to introduce a specific product, a story to explain a real design or business decision, and proof that a visitor can inspect. Extend the interaction all the way to its result. A purchase gets an order review and confirmation, a configuration exports the actual choices, a booking gets a date and duration. Mark fictional offers as demos where a visitor would otherwise expect a real transaction.
+Import a response with `python3 scripts/studio.py feedback work response.json`. For approval or changes given in chat, record the client's exact words with `reply` as described in the format guide. A favourite or compliment is still a preference. Incorporate comments into the actual prototype, recapture the changed screens and show the new board. Ask for explicit approval of the current version.
 
-Use [delivery-review.md](references/delivery-review.md). Open the project through its normal entry point, inspect desktop, tablet and phone renders, and perform the primary task with keyboard and touch. Fix any failure and retest. Deliver the runnable site, design handoff and concise UX findings with observed results.
+## Deliver
+
+After sign-off run `python3 scripts/studio.py handoff work`. Build from the approved brief, visual rules, prompt and feedback. A landing page needs a specific offer, evidence and a complete visitor action. A working product needs the entry state, selection or editor, and an inspectable result using the same data. Mark demo orders and reservations where a visitor would otherwise expect a real transaction. Check the shipped work with [delivery-review.md](references/delivery-review.md). For gallery placement, also inspect its real tile alongside neighbouring work on both devices.

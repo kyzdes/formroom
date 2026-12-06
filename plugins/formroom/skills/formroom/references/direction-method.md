@@ -1,6 +1,6 @@
 # From one brief to three different sites
 
-The source library contains 60 original design studies and 180 directions. The 54 selected sites added full narratives and working outcomes to those studies. Search pattern-library.json by name, category, composition or action. Use the language of the brief when writing prompts.
+The landing library contains 60 original design studies and 180 directions. Its 54 selected sites add narratives and working outcomes. Search pattern-library.json by name, category, composition or action. For a working application, use product-library.json and product-work.md. Use the language of the brief when writing prompts.
 
 ## The invariant
 

@@ -38,6 +38,24 @@ class GalleryBrowser(unittest.TestCase):
 
 
 class Gallery(GalleryBrowser):
+    def test_iris_lighting_plan_stays_inside_the_phone(self):
+        page = self.browser.new_page(is_mobile=True, has_touch=True, reduced_motion="reduce")
+        self.addCleanup(page.close)
+        for width in (320, 375, 390):
+            page.set_viewport_size({"width": width, "height": 844})
+            for state in ("a", "b"):
+                with self.subTest(width=width, state=state):
+                    page.goto(self.base + "examples/p28-contact.html?view=" + state)
+                    diagram = page.locator(".light-diagram")
+                    diagram.scroll_into_view_if_needed()
+                    right, scroll_width, viewport = diagram.evaluate("""node => [
+                        node.getBoundingClientRect().right, document.documentElement.scrollWidth,
+                        document.documentElement.clientWidth
+                    ]""")
+                    self.assertEqual(viewport, width)
+                    self.assertLessEqual(right, viewport + 1)
+                    self.assertEqual(scroll_width, viewport)
+
     def test_spacing_in_every_topic(self):
         page = self.browser.new_page(reduced_motion="reduce")
         self.addCleanup(page.close)

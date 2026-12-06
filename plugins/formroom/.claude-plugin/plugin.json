@@ -1,7 +1,7 @@
 {
   "name": "formroom",
-  "description": "Ракурс (Rakurs). Turn a short design interview into three working directions, a client-reviewed moodboard and an approved landing page.",
-  "version": "1.1.0",
+  "description": "Ракурс (Rakurs). Art-direct a landing page or working web product, review interactive directions on a moodboard, and build the approved design.",
+  "version": "1.2.0",
   "author": {
     "name": "kyzdes"
   },
@@ -12,6 +12,7 @@
     "design",
     "landing-page",
     "moodboard",
-    "art-direction"
+    "art-direction",
+    "product-design"
   ]
 }

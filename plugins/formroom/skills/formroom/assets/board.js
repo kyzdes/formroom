@@ -52,11 +52,17 @@
       'brief-toggle': t('Прочитать бриф', 'Read the brief'),
       'request-label': t('Запрос клиента', 'Client request'),
       request: board.request,
-      'compare-label': t('Три направления', 'Three directions'),
+      'compare-label': [
+        t('Одно направление', 'One direction'),
+        t('Два направления', 'Two directions'),
+        t('Три направления', 'Three directions'),
+      ][directions.length - 1],
       'inspect-label': t('Разбор направления', 'Direction details'),
       'close-inspect': t('Свернуть', 'Collapse'),
       'decision-label': t('Решение по версии ', 'Decision for version ') + board.version,
-      'decision-title': t('В какую сторону идём?', 'Which direction shall we take?'),
+      'decision-title': directions.length === 1
+        ? t('Готово к сборке?', 'Ready to build?')
+        : t('В какую сторону идём?', 'Which direction shall we take?'),
       revise: t('Передать правки', 'Request changes'),
       approve: t('Утвердить дизайн', 'Approve design'),
       'decision-hint': t(
@@ -70,6 +76,10 @@
     };
     Object.entries(texts).forEach(([k, v]) => ($(k).textContent = v));
     const dl = element('dl');
+    if (board.brief.surface) {
+      const surface = board.brief.surface === 'product' ? t('Рабочий сервис', 'Product workspace') : t('Лендинг', 'Landing page');
+      dl.append(element('dt', '', t('Формат', 'Format')), element('dd', '', surface));
+    }
     for (const [field, label] of [
       ['audience', t('Посетитель', 'Audience')],
       ['action', t('Главное действие', 'Primary action')],
@@ -81,6 +91,14 @@
       const v = board.brief[field];
       if (!v || !v.length) continue;
       dl.append(element('dt', '', label), element('dd', '', Array.isArray(v) ? v.join(' · ') : v));
+    }
+    for (const [key, label] of [
+      ['entry', t('С чего начинается работа', 'Starting state')],
+      ['result', t('Результат действия', 'Result')],
+      ['return', t('При возвращении', 'On return')],
+    ]) {
+      const value = board.brief.flow?.[key];
+      if (value) dl.append(element('dt', '', label), element('dd', '', value));
     }
     $('brief-content').append(dl);
     document.querySelectorAll('[data-device]').forEach((b) => {
@@ -375,6 +393,8 @@
     nodes.get(last)?.choose.focus();
   };
   initCopy();
+  $('routes').setAttribute('data-count', directions.length);
+  $('routes').style.setProperty('--route-count', directions.length);
   directions.forEach((d) => $('routes').append(card(d)));
   repaint();
   message();

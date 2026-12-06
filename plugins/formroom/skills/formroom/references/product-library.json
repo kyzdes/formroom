@@ -1,0 +1,478 @@
+[
+  {
+    "id": "afterframe",
+    "name": "Afterframe",
+    "category": "Онлайн-кинотеатр",
+    "topic": "Кино и медиа",
+    "states": [
+      {
+        "name": "Last Platform",
+        "url": "https://kyzdes.github.io/formroom/examples/afterframe.html?view=platform"
+      },
+      {
+        "name": "Salt Meridian",
+        "url": "https://kyzdes.github.io/formroom/examples/afterframe.html?view=salt"
+      }
+    ],
+    "designPrompt": "Сделай камерный онлайн-кинотеатр. В первом экране дай фильму всю ширину кадра. Набери название крупной молочной антиквой поверх тёмного участка фотографии. В нижнем ряду покажи три других фильма. Дай зрителю посмотреть короткий тизер и сохранить фильм в личный список."
+  },
+  {
+    "id": "thread",
+    "name": "Common Thread",
+    "category": "CRM для творческих студий",
+    "topic": "Для команд",
+    "states": [
+      {
+        "name": "Pipeline",
+        "url": "https://kyzdes.github.io/formroom/examples/thread.html?view=pipeline"
+      },
+      {
+        "name": "Contacts",
+        "url": "https://kyzdes.github.io/formroom/examples/thread.html?view=contacts"
+      }
+    ],
+    "designPrompt": "Собери CRM небольшой творческой студии. Слева поставь узкий сливовый корешок с навигацией. На тёплой бумаге разложи заказы по трём тонированным колонкам. В карточке оставь заказчика, контакт и гонорар. Открытие карточки позволяет перевести сделку на следующий этап."
+  },
+  {
+    "id": "oddments",
+    "name": "Oddments",
+    "category": "Магазин коллекционного дизайна",
+    "topic": "Торговля",
+    "states": [
+      {
+        "name": "Collection",
+        "url": "https://kyzdes.github.io/formroom/examples/oddments.html?view=collection"
+      },
+      {
+        "name": "Glass study",
+        "url": "https://kyzdes.github.io/formroom/examples/oddments.html?view=glass"
+      }
+    ],
+    "designPrompt": "Спроектируй магазин коллекционных предметов. Начни с лакированной красной лампы на розовом фоне, рядом крупно поставь название и цену. Ниже собери компактную полку из трёх других предметов на контрастных цветных фонах. Покажи материал в карточке товара и проведи покупателя через корзину до демо-заказа."
+  },
+  {
+    "id": "overprint",
+    "name": "Overprint",
+    "category": "Редактор ризографических постеров",
+    "topic": "Инструменты",
+    "states": [
+      {
+        "name": "Tide edition",
+        "url": "https://kyzdes.github.io/formroom/examples/overprint.html?view=tide"
+      },
+      {
+        "name": "Fold edition",
+        "url": "https://kyzdes.github.io/formroom/examples/overprint.html?view=fold"
+      }
+    ],
+    "designPrompt": "Сделай мастерскую ризографических постеров. Слева помести большой лист с солнцем и волнами из тонких линий, справа оставь узкую стойку печатника. Разреши редактировать надпись и выбирать пару красок. Пусть результат сразу меняется на листе и скачивается как PNG."
+  },
+  {
+    "id": "house",
+    "name": "House Lights",
+    "category": "Бронирование мест в театре",
+    "topic": "Кино и медиа",
+    "states": [
+      {
+        "name": "Evening show",
+        "url": "https://kyzdes.github.io/formroom/examples/house.html?view=evening"
+      },
+      {
+        "name": "Matinee",
+        "url": "https://kyzdes.github.io/formroom/examples/house.html?view=matinee"
+      }
+    ],
+    "designPrompt": "Сделай кассу камерного театра. На левой афише покажи складки бордового занавеса, время спектакля и название светлой антиквой. Справа нарисуй мягкую дугу сцены и пять рядов кресел. При выборе мест сразу покажи их номера и общую цену, затем сохрани билеты."
+  },
+  {
+    "id": "trace",
+    "name": "Trace Garden",
+    "category": "SaaS мониторинга сервисов",
+    "topic": "Для команд",
+    "states": [
+      {
+        "name": "24 hours",
+        "url": "https://kyzdes.github.io/formroom/examples/trace.html?view=day"
+      },
+      {
+        "name": "7 days",
+        "url": "https://kyzdes.github.io/formroom/examples/trace.html?view=week"
+      }
+    ],
+    "designPrompt": "Спроектируй тёмную консоль мониторинга для команды небольшого SaaS. Отдай большую часть экрана графику задержки, выбери мятную линию на угольном фоне. Слева расположи службы, снизу — журнал событий. Смена периода и службы должна перестраивать график, журнал можно выгрузить."
+  },
+  {
+    "id": "weft",
+    "name": "Weft Index",
+    "category": "Оптовый каталог тканей",
+    "topic": "Торговля",
+    "states": [
+      {
+        "name": "Woven cloth",
+        "url": "https://kyzdes.github.io/formroom/examples/weft.html?view=loom"
+      },
+      {
+        "name": "Knit cloth",
+        "url": "https://kyzdes.github.io/formroom/examples/weft.html?view=knit"
+      }
+    ],
+    "designPrompt": "Собери цифровую картотеку тканей для закупщика. Ровно освети четыре крупные фактурные выкраски на фоне цвета льна. Под каждой подпиши переплетение, состав и плотность. Из карточки ткани можно сложить образцы в один конверт и оформить запрос."
+  },
+  {
+    "id": "stepwell",
+    "name": "Stepwell",
+    "category": "Музыкальный секвенсор",
+    "topic": "Инструменты",
+    "states": [
+      {
+        "name": "Breakbeat",
+        "url": "https://kyzdes.github.io/formroom/examples/stepwell.html?view=break"
+      },
+      {
+        "name": "Pulse",
+        "url": "https://kyzdes.github.io/formroom/examples/stepwell.html?view=pulse"
+      }
+    ],
+    "designPrompt": "Собери работающую драм-машину на лимонно-жёлтом пульте. Размести четыре партии и восемь шагов в строгой матрице, залей включённые ячейки графитом. Покажи темп крупными цифрами. Разреши менять ритм во время воспроизведения и сохранять паттерн."
+  },
+  {
+    "id": "proofroom",
+    "name": "Proofroom",
+    "category": "Ревью фотографий с комментариями",
+    "topic": "Для команд",
+    "states": [
+      {
+        "name": "Harbour proof",
+        "url": "https://kyzdes.github.io/formroom/examples/proofroom.html?view=harbour"
+      },
+      {
+        "name": "Studio proof",
+        "url": "https://kyzdes.github.io/formroom/examples/proofroom.html?view=studio"
+      }
+    ],
+    "designPrompt": "Создай пространство для совместного просмотра фотографии. На клетчатом монтажном поле помести большой отпечаток, прикрепи к нему небольшие номерные метки. Справа оставь журнал комментариев. Новая заметка должна получать позицию на снимке, а решённую правку можно вернуть в работу."
+  },
+  {
+    "id": "carriage",
+    "name": "Carriage",
+    "category": "Бронирование поездов",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "Outbound",
+        "url": "https://kyzdes.github.io/formroom/examples/carriage.html?view=outbound"
+      },
+      {
+        "name": "Return",
+        "url": "https://kyzdes.github.io/formroom/examples/carriage.html?view=inbound"
+      }
+    ],
+    "designPrompt": "Сделай железнодорожную кассу с эстетикой печатного расписания. На тёмной бирюзе набери названия станций узким светлым шрифтом. Свяжи остановки тонкой линией. При выборе поезда обновляй кремовый билет с ценой, временем в пути и возможностью положить его в кошелёк."
+  },
+  {
+    "id": "crumb",
+    "name": "Batch & Crumb",
+    "category": "Планировщик пекарни",
+    "topic": "Торговля",
+    "states": [
+      {
+        "name": "Country loaf",
+        "url": "https://kyzdes.github.io/formroom/examples/crumb.html?view=country"
+      },
+      {
+        "name": "Rye tin",
+        "url": "https://kyzdes.github.io/formroom/examples/crumb.html?view=rye"
+      }
+    ],
+    "designPrompt": "Собери пекарский калькулятор как рабочий лист утренней смены. Слева помести крупную фотографию хлеба с мучной коркой, справа на тёплой бумаге — тираж и вес каждого ингредиента. Меняй количество буханок, пересчитывай граммы и дай отмечать уже взвешенное."
+  },
+  {
+    "id": "parola",
+    "name": "Parola",
+    "category": "Приложение для изучения языков",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "At the café",
+        "url": "https://kyzdes.github.io/formroom/examples/parola.html?view=cafe"
+      },
+      {
+        "name": "On the train",
+        "url": "https://kyzdes.github.io/formroom/examples/parola.html?view=rail"
+      }
+    ],
+    "designPrompt": "Сделай тренажёр разговорного итальянского. На розовом столе размести одну жёлтую карточку с большой фразой антиквой. Показ перевода должен открывать выбор между повторением и переходом дальше. Покажи, сколько карточек осталось, и добавь отдельную колоду для поездки."
+  },
+  {
+    "id": "ridgebook",
+    "name": "Ridgebook",
+    "category": "Планировщик пеших маршрутов",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "Ridge path",
+        "url": "https://kyzdes.github.io/formroom/examples/ridgebook.html?view=ridge"
+      },
+      {
+        "name": "Lake loop",
+        "url": "https://kyzdes.github.io/formroom/examples/ridgebook.html?view=lake"
+      }
+    ],
+    "designPrompt": "Создай планировщик пешего маршрута в стиле топографического атласа. Проведи красную линию между четырьмя точками на оливковых горизонталях. В узком боковом поле набери название и набор высоты. Разреши выбирать остановки и скачать свой маршрут."
+  },
+  {
+    "id": "smallhours",
+    "name": "Small Hours",
+    "category": "Счета для независимых студий",
+    "topic": "Для команд",
+    "states": [
+      {
+        "name": "Editorial invoice",
+        "url": "https://kyzdes.github.io/formroom/examples/smallhours.html?view=edition"
+      },
+      {
+        "name": "Identity invoice",
+        "url": "https://kyzdes.github.io/formroom/examples/smallhours.html?view=identity"
+      }
+    ],
+    "designPrompt": "Спроектируй кабинет счетов для независимой студии. Положи белый счёт на сиреневое поле, а остаток к оплате вынеси крупно слева. На листе оставь строки работ, ставку и количество. Добавление позиции должно менять итог, оплату можно отметить, таблицу — скачать."
+  },
+  {
+    "id": "soundings",
+    "name": "Soundings",
+    "category": "Библиотека звуковых этюдов",
+    "topic": "Кино и медиа",
+    "states": [
+      {
+        "name": "Reed beds",
+        "url": "https://kyzdes.github.io/formroom/examples/soundings.html?view=reeds"
+      },
+      {
+        "name": "Night ferry",
+        "url": "https://kyzdes.github.io/formroom/examples/soundings.html?view=ferry"
+      }
+    ],
+    "designPrompt": "Собери фонотеку полевых записей. Рядом с фотографией места покажи крупное название, осциллограмму и аудиоплеер. Используй выцветшую бирюзу и спокойную издательскую типографику. Позволь слушателю ставить отметку на записи и складывать звуки в коллекцию."
+  },
+  {
+    "id": "dayhire",
+    "name": "Dayhire",
+    "category": "Маркетплейс аренды фототехники",
+    "topic": "Торговля",
+    "states": [
+      {
+        "name": "Cameras",
+        "url": "https://kyzdes.github.io/formroom/examples/dayhire.html?view=cameras"
+      },
+      {
+        "name": "Accessories",
+        "url": "https://kyzdes.github.io/formroom/examples/dayhire.html?view=accessories"
+      }
+    ],
+    "designPrompt": "Спроектируй пункт проката камер. Слева дай крупную вывеску и часы выдачи, справа — горизонтальные строки оборудования с предметными фотографиями, дневной ставкой и кнопкой брони. При смене числа дней сразу пересчитай стоимость и учти занятые даты."
+  },
+  {
+    "id": "banquette",
+    "name": "Banquette",
+    "category": "Рассадка гостей ресторана",
+    "topic": "Для команд",
+    "states": [
+      {
+        "name": "Supper",
+        "url": "https://kyzdes.github.io/formroom/examples/banquette.html?view=supper"
+      },
+      {
+        "name": "Lunch",
+        "url": "https://kyzdes.github.io/formroom/examples/banquette.html?view=lunch"
+      }
+    ],
+    "designPrompt": "Собери рабочий экран метрдотеля. Нарисуй план зала на бежевой бумаге, раздели круглые столики и большие столы, обозначь вход и кухню. Сбоку покажи лист ожидания с числом гостей. Рассадка должна учитывать вместимость, а после ухода стол можно освободить."
+  },
+  {
+    "id": "typecase",
+    "name": "Typecase",
+    "category": "Типографическая лаборатория",
+    "topic": "Инструменты",
+    "states": [
+      {
+        "name": "Roman study",
+        "url": "https://kyzdes.github.io/formroom/examples/typecase.html?view=roman"
+      },
+      {
+        "name": "Display study",
+        "url": "https://kyzdes.github.io/formroom/examples/typecase.html?view=display"
+      }
+    ],
+    "designPrompt": "Сделай интерактивный шрифтовой пробник. Дай одной строке текста почти весь кремовый лист, снизу добавь набор знаков. В светло-голубом поле справа оставь редактирование фразы, кегля и межбуквенного расстояния. Реализуй живой набор и экспорт выбранных значений в CSS."
+  },
+  {
+    "id": "dogear",
+    "name": "Dogear",
+    "category": "Электронная библиотека и читалка",
+    "topic": "Кино и медиа",
+    "states": [
+      {
+        "name": "Bookshelf",
+        "url": "https://kyzdes.github.io/formroom/examples/dogear.html?view=shelf"
+      },
+      {
+        "name": "Reading room",
+        "url": "https://kyzdes.github.io/formroom/examples/dogear.html?view=reader"
+      }
+    ],
+    "designPrompt": "Спроектируй библиотеку небольшого издательства. Поставь на полку четыре книжных переплёта, для каждого придумай свою графику из простых печатных форм. При открытии книги дай тексту свободные поля и удобную строку. Добавь перелистывание и возврат к закладкам."
+  },
+  {
+    "id": "parcelpress",
+    "name": "Parcel Press",
+    "category": "Кабинет продавца и отгрузки",
+    "topic": "Торговля",
+    "states": [
+      {
+        "name": "Packing queue",
+        "url": "https://kyzdes.github.io/formroom/examples/parcelpress.html?view=queue"
+      },
+      {
+        "name": "Dispatch log",
+        "url": "https://kyzdes.github.io/formroom/examples/parcelpress.html?view=dispatch"
+      }
+    ],
+    "designPrompt": "Сделай кабинет отгрузок для интернет-магазина. На светлом фисташковом фоне размести очередь заказов, справа собирай большую почтовую этикетку с городом и штрихкодом. Номер, адресат и содержимое должны меняться вместе. Дай упаковать заказ и скачать этикетку."
+  },
+  {
+    "id": "commonsky",
+    "name": "Common Sky",
+    "category": "Атлас созвездий и дневник наблюдений",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "Lyra",
+        "url": "https://kyzdes.github.io/formroom/examples/commonsky.html?view=lyra"
+      },
+      {
+        "name": "Cygnus",
+        "url": "https://kyzdes.github.io/formroom/examples/commonsky.html?view=cygnus"
+      }
+    ],
+    "designPrompt": "Собери звёздный атлас для наблюдений. На глубоком индиго нарисуй карту созвездия тонкими линиями и текстовыми подписями. Справа помести название крупной антиквой и список звёзд. Выбор должен выделять звезду на карте и открывать запись в личный журнал."
+  },
+  {
+    "id": "framecut",
+    "name": "Framecut",
+    "category": "Редактор раскадровки",
+    "topic": "Инструменты",
+    "states": [
+      {
+        "name": "Assembly",
+        "url": "https://kyzdes.github.io/formroom/examples/framecut.html?view=assembly"
+      },
+      {
+        "name": "Rushes",
+        "url": "https://kyzdes.github.io/formroom/examples/framecut.html?view=rushes"
+      }
+    ],
+    "designPrompt": "Сделай монтажный стол для короткого фильма о ночной типографии. В тёмной монтажной выдели один большой монитор. Снизу собери ленту кадров, справа — длительность и порядок. Дай менять план местами, добавлять из исходников, подрезать время и скачивать монтажный лист."
+  },
+  {
+    "id": "seedline",
+    "name": "Seedline",
+    "category": "Планировщик посадок",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "North beds",
+        "url": "https://kyzdes.github.io/formroom/examples/seedline.html?view=north"
+      },
+      {
+        "name": "South beds",
+        "url": "https://kyzdes.github.io/formroom/examples/seedline.html?view=south"
+      }
+    ],
+    "designPrompt": "Собери планировщик огорода как страницу полевого дневника. На сетке из двенадцати грядок отображай культуры разными узорами, чтобы их можно было различать по рисунку. Рядом оставь набор семян. Разреши засаживать и очищать участки в двух отдельных садах."
+  },
+  {
+    "id": "shiftfolk",
+    "name": "Shiftfolk",
+    "category": "Календарь волонтёрских смен",
+    "topic": "Для команд",
+    "states": [
+      {
+        "name": "This week",
+        "url": "https://kyzdes.github.io/formroom/examples/shiftfolk.html?view=week"
+      },
+      {
+        "name": "Next week",
+        "url": "https://kyzdes.github.io/formroom/examples/shiftfolk.html?view=next"
+      }
+    ],
+    "designPrompt": "Создай календарь волонтёрских смен. Разложи пять дней по горизонтали, используй крупные даты и окрась команды в разные пастельные тона. На каждой смене покажи время, занятие и свободные места. Запись должна уменьшать остаток мест и появляться в личном расписании."
+  },
+  {
+    "id": "matinee",
+    "name": "Matinée Club",
+    "category": "Онлайн-фестиваль короткого кино",
+    "topic": "Кино и медиа",
+    "states": [
+      {
+        "name": "Late programme",
+        "url": "https://kyzdes.github.io/formroom/examples/matinee.html?view=late"
+      },
+      {
+        "name": "Day programme",
+        "url": "https://kyzdes.github.io/formroom/examples/matinee.html?view=day"
+      }
+    ],
+    "designPrompt": "Спроектируй онлайн-фестиваль короткого кино как сложенную афишу. Слева поставь киноварь, высокий рубленый заголовок и кадр программы, справа — расписание на абрикосовой бумаге. Покажи вечерний и дневной сеансы, дай смотреть этюды и голосовать за один фильм в каждой программе."
+  },
+  {
+    "id": "spoke",
+    "name": "Spoke Log",
+    "category": "Журнал обслуживания велосипеда",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "City bike",
+        "url": "https://kyzdes.github.io/formroom/examples/spoke.html?view=city"
+      },
+      {
+        "name": "Tourer",
+        "url": "https://kyzdes.github.io/formroom/examples/spoke.html?view=tour"
+      }
+    ],
+    "designPrompt": "Сделай журнал обслуживания велосипеда. На голубой миллиметровке нарисуй раму и колёса, ниже поставь крупный пробег. На полях покажи ресурс цепи, колодок и покрышек. Запись поездки должна менять пробег, а обслуживание — обновлять оставшийся ресурс выбранной детали."
+  },
+  {
+    "id": "slackwater",
+    "name": "Slackwater",
+    "category": "Планировщик сессий у моря",
+    "topic": "Сервисы",
+    "states": [
+      {
+        "name": "Cove station",
+        "url": "https://kyzdes.github.io/formroom/examples/slackwater.html?view=cove"
+      },
+      {
+        "name": "Point station",
+        "url": "https://kyzdes.github.io/formroom/examples/slackwater.html?view=point"
+      }
+    ],
+    "designPrompt": "Создай прибрежный альманах приливов. На чернильно-синем фоне покажи плавную линию воды и деления времени. Крупно набери название бухты, рядом — уровень в метрах. Ползунок выбирает час на графике, а запись в журнал сохраняет выбранную станцию и время."
+  },
+  {
+    "id": "pacecard",
+    "name": "Pacecard",
+    "category": "Калькулятор беговых сплитов",
+    "topic": "Инструменты",
+    "states": [
+      {
+        "name": "10 km",
+        "url": "https://kyzdes.github.io/formroom/examples/pacecard.html?view=ten"
+      },
+      {
+        "name": "Half marathon",
+        "url": "https://kyzdes.github.io/formroom/examples/pacecard.html?view=half"
+      }
+    ],
+    "designPrompt": "Собери калькулятор темпа как стартовый лист бегового клуба. Коралловое поле, линии легкоатлетической дорожки и очень крупный темп на километр. В боковой колонке покажи цель и отсечки дистанции. Пересчитывай их для десяти километров и полумарафона, дай сохранить таблицу."
+  }
+]

@@ -35,14 +35,54 @@ class DesignReview(unittest.TestCase):
         self.cli("brief", SAMPLE / "brief.json")
         self.cli("board", self.work / "directions.json")
 
-    def cli(self, action, *args, succeeds=True):
+    def cli(self, action, *args, succeeds=True, target=None):
         result = subprocess.run(
-            [sys.executable, str(SCRIPT), action, str(self.work / "project"), *map(str, args)],
+            [sys.executable, str(SCRIPT), action, str(target or self.work / "project"), *map(str, args)],
             capture_output=True,
             text=True,
         )
         self.assertEqual(result.returncode == 0, succeeds, result.stderr)
         return result.stdout
+
+    def test_product_commission_keeps_its_flow_and_review_decision(self):
+        target = self.work / "booking"
+        questions = self.cli("start", "--request", "Design one seat booking workspace", "--directions", 1, target=target)
+        self.assertEqual(len(questions.strip().splitlines()), 6)
+        brief = json.loads((SAMPLE / "brief.json").read_text())
+        brief.update(surface="product", flow={"entry": "Two adjacent seats are available."})
+        file = self.work / "booking-brief.json"
+        file.write_text(json.dumps(brief))
+        self.cli("brief", file, target=target, succeeds=False)
+        brief["flow"]["result"] = "The ticket records seats B1 and B2."
+        file.write_text(json.dumps(brief))
+        self.cli("brief", file, target=target)
+        source = self.work / "directions.json"
+        self.cli("board", source, target=target, succeeds=False)
+        records = json.loads(source.read_text())["directions"]
+        single = self.work / "single.json"
+        single.write_text(json.dumps({"directions": records[:1]}))
+        self.cli("board", single, target=target)
+        self.cli("handoff", target=target, succeeds=False)
+        state = json.loads((target / "project.json").read_text())
+        self.assertEqual(state["brief"]["flow"], brief["flow"])
+        self.assertEqual(len(json.loads((target / "v1/directions.json").read_text())), 1)
+        self.cli("reply", "--decision", "approved", "--version", 1, "--direction", records[0]["id"],
+                 "--quote", "I approve this test version.", target=target)
+        self.cli("handoff", target=target)
+        self.assertIn(brief["flow"]["result"], (target / "handoff.md").read_text())
+        single.write_text(json.dumps({"directions": records[:2]}))
+        self.cli("board", single, "--reopen", "--directions", 2, target=target)
+        self.cli("handoff", target=target, succeeds=False)
+        self.assertEqual(len(json.loads((target / "v2/directions.json").read_text())), 2)
+
+    def test_earlier_project_still_builds_three_directions(self):
+        project = self.work / "project/project.json"
+        state = json.loads(project.read_text())
+        state.pop("directionCount", None)
+        project.write_text(json.dumps(state))
+        self.cli("board", self.work / "directions.json")
+        directions = json.loads((self.work / "project/v2/directions.json").read_text())
+        self.assertEqual(len(directions), 3)
 
     def test_approval_and_reopened_handoff(self):
         self.cli("handoff", succeeds=False)

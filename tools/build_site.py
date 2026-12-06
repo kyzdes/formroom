@@ -97,7 +97,7 @@ def shell(key, title, prefix, body, *, name_preview=False):
             f'<script defer src="{prefix}room/names.js?v={asset_version("room/names.js")}"></script>'
         )
     return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f4">
-<title>{esc(title)} — Ракурс</title><meta name="description" content="Галерея сайтов и бесплатный плагин для Codex и Claude Code. Агент предлагает три дизайна по вашему брифу и собирает выбранный сайт.">
+<title>{esc(title)} — Ракурс</title><meta name="description" content="Галерея сайтов и приложений. С бесплатным плагином для Codex и Claude Code можно попробовать до трёх дизайнов по своему брифу и собрать выбранный.">
 <meta property="og:title" content="{esc(title)} — Ракурс"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{PUBLIC}room/share.jpg?v={asset_version("room/share.jpg")}"><link rel="canonical" href="{url}"><link rel="icon" href="{prefix}room/mark.png?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}room/site.css?v={VERSION}">{gallery_css}<script defer src="{prefix}room/site.js?v={asset_version("room/site.js")}"></script>{extras}</head>
 <body data-page="{key}">{sidebar(key, prefix)}<main id="content" tabindex="-1">{body}<footer class="site-foot"><span>Ракурс</span><a href="{GIT}" data-event="github" target="_blank" rel="noopener">Исходный код ↗</a><a href="#content">Наверх ↑</a></footer></main></body></html>'''
 
@@ -158,11 +158,11 @@ def gallery(items, prefix="", *, name_preview=False):
         f'<option value="{key}">{("Все темы" if key == "all" else label)}</option>'
         for key, label in CATEGORIES.items()
     )
-    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>По вашему брифу ИИ-агент предложит три дизайна. Выберите один, и агент соберёт сайт.</p><a href="{prefix}get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
+    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>Попробуйте до трёх дизайнов по своему брифу. Выберите один, и ИИ-агент соберёт ваш сайт или приложение.</p><a href="{prefix}get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
 {naming_controls() if name_preview else ""}
 <div class="gallery-tools"><div class="gallery-filters"><div class="format-choices" role="group" aria-label="Тип сайта"><button type="button" data-format-choice="all" aria-pressed="true">Все работы</button><button type="button" data-format-choice="product" aria-pressed="false">Продукты</button><button type="button" data-format-choice="landing" aria-pressed="false">Лендинги</button></div><label class="topic-picker"><span class="sr">Тема галереи</span><select id="gallery-topic">{topics}</select></label></div><div class="view-mode" role="group" aria-label="Размер превью"><button type="button" data-device="desktop" aria-label="Превью компьютера" title="Компьютер" aria-pressed="true"><i class="screen" aria-hidden="true"></i></button><button type="button" data-device="mobile" aria-label="Превью телефона" title="Телефон" aria-pressed="false"><i class="phone" aria-hidden="true"></i></button></div></div>
 <p class="sr" role="status" id="gallery-status"></p><div class="wall-frame"><div class="gallery-wall" id="gallery" data-root="{prefix}">{"".join(tile(d, i, prefix) for i, d in enumerate(items))}</div></div>
-<section class="end-note"><div><h2>Сделайте свой сайт с агентом.</h2><p>Опишите проект, сравните три направления на мудборде и выберите, какое из них развить в лендинг.</p></div><a class="cta" href="{prefix}get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>"""
+<section class="end-note"><div><h2>Сделайте свой сайт с агентом.</h2><p>Опишите задачу и попробуйте дизайн на мудборде. После вашего утверждения агент соберёт лендинг или веб-приложение.</p></div><a class="cta" href="{prefix}get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>"""
 
 
 def method():
@@ -176,8 +176,8 @@ def method():
             "Агент возвращает ваш запрос в одном абзаце. Рядом остаются факты, нужное действие и открытые вопросы. Если ответов пока нет, он может показать варианты на явно обозначенных предположениях.",
         ),
         (
-            "Три направления",
-            "У вариантов общая задача и одинаковые данные. Меняются устройство первого экрана, подача изображений, навигация, типографика и само действие посетителя. У каждого направления есть рабочее демо.",
+            "Рабочие направления",
+            "Обычно агент предлагает три дизайна. Можно попросить один или два. У вариантов общая задача и одинаковые данные. Меняются композиция и способ действия, например выбор места на схеме зала. У каждого направления есть рабочее демо.",
         ),
         (
             "Мудборд и правки",
@@ -189,7 +189,7 @@ def method():
         ),
         (
             "Сборка и UX-проверка",
-            "Агент связывает историю с действием, проверяет страницу на нескольких экранах и проходит путь посетителя до результата. У Spool это WAV вашего микса, у Pinfield — контактный лист выбранных кадров.",
+            "Агент проверяет работу на нескольких экранах и проходит путь до результата. В Overprint он меняет краску и открывает готовый PNG. В House Lights сверяет выбранное кресло с местом в билете.",
         ),
     ]
     lines = "".join(f"<li><h2>{h}</h2><p>{p}</p></li>" for h, p in steps)
@@ -202,14 +202,31 @@ def get():
     claude = (
         "claude plugin marketplace add kyzdes/formroom\nclaude plugin install formroom@formroom"
     )
-    return f'''<header class="page-head"><h1>Плагин <br>«Ракурс»</h1><p>Бесплатная мастерская арт-дирекции для вашего ИИ-агента. Интервью, три разных демо и мудборд с вашими правками входят в один процесс.</p></header>
+    return f'''<header class="page-head"><h1>Плагин <br>«Ракурс»</h1><p>Спроектируйте с ИИ-агентом лендинг, магазин или рабочий сервис. Попробуйте варианты на мудборде и утвердите дизайн для сборки.</p></header>
 <section class="install-grid"><div class="download-unit"><h2>Забрать плагин</h2><p>Версия {VERSION} · MIT<br>Python 3.9+ для сборки мудбордов</p><a href="../downloads/formroom.zip?v={VERSION}" download="rakurs.zip" class="cta" data-event="download-plugin">Скачать ZIP ↓</a><a href="{RELEASE}" class="under" data-event="release-download">Скачать с GitHub ↗</a></div>
 <div class="terminal-unit"><h2>Установить через терминал</h2><div class="install-tabs" role="group" aria-label="Выбор агента"><button data-install="codex" aria-pressed="true">Codex</button><button data-install="claude" aria-pressed="false">Claude Code</button></div><pre id="command"><code>{esc(codex)}</code></pre><button class="copy" type="button" data-copy>Скопировать команды</button><span role="status" id="copy-result"></span><template id="cmd-codex">{esc(codex)}</template><template id="cmd-claude">{esc(claude)}</template></div></section>
 <section class="first-brief"><h2>Первый запрос</h2><p>«Сделай с плагином „Ракурс“ сайт для моей мастерской керамики. Хочу продавать нашу весеннюю серию. Начни с короткого интервью».</p><div><a href="../moodboard/" data-event="open-board">Попробовать мудборд ↗</a><a href="{GIT}#установка-из-zip" data-event="github">Установка из ZIP ↗</a></div></section>'''
 
 
-def package():
+def package(items):
     plugin = ROOT / "plugins/formroom"
+    library = [
+        {
+            "id": item["id"],
+            "name": item["name"],
+            "category": item["type"],
+            "topic": CATEGORIES[item["group"]],
+            "states": [
+                {"name": label, "url": f'{PUBLIC}examples/{item["variant"]}.html?{item["param"]}={state}'}
+                for state, label in item["states"]
+            ],
+            "designPrompt": item["designPrompt"],
+        }
+        for item in items if item.get("format") == "product"
+    ]
+    (plugin / "skills/formroom/references/product-library.json").write_text(
+        json.dumps(library, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     out = DOCS / "downloads/formroom.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -293,7 +310,7 @@ def main():
         ),
         encoding="utf-8",
     )
-    package()
+    package(data)
     (DOCS / ".nojekyll").touch()
 
 

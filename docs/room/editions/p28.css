@@ -1,6 +1,6 @@
 #story .light-diagram {
   position: relative;
-  min-height: 260px;
+  width: 100%;
   aspect-ratio: 1.65;
   background:
     repeating-linear-gradient(0deg, transparent 0 23px, #a4b1c22e 23px 24px),

@@ -19,16 +19,16 @@ TARGETS = ("general", "layout", "type", "imagery", "interaction")
 BRIEF = ("summary", "audience", "action", "style", "facts", "references", "assumptions")
 QUESTIONS = {
     "ru": [
-        "Что делаем, для кого и в какой ситуации человек откроет сайт?",
-        "Какое одно действие человек должен совершить и что получит в конце?",
+        "Кто откроет сайт и что ему нужно — познакомиться с продуктом или начать в нём работу?",
+        "С чем человек приходит, какое действие совершает и какой результат увидит?",
         "Какого визуального характера вы хотите? Что точно стоит исключить?",
         "Пришлите 1–3 ссылки или картинки и скажите, что цепляет. Без референсов опишите любимую вещь, место или ощущение.",
         "Какие факты, тексты, фотографии, элементы бренда или ограничения уже есть?",
         "Что важнее всего показать на телефоне и по чему вы узнаете, что дизайн удался?",
     ],
     "en": [
-        "What are we making, who visits, and in what situation?",
-        "What is the one action a visitor should take and what should they receive?",
+        "Who is this for, and are we introducing a product or designing the service people use?",
+        "What does someone start with, what do they do, and what result should they see?",
         "What visual character appeals to you, and what should we avoid?",
         "Share one to three links or images and what you like in each. Without references, describe an object, place or feeling.",
         "Which facts, copy, assets, brand elements or constraints are already fixed?",
@@ -117,12 +117,13 @@ def asset(filename, parent):
     return "data:" + MIME[path.suffix.lower()] + ";base64," + base64.b64encode(raw).decode("ascii")
 
 
-def board_data(path):
+def board_data(path, expected_count=3):
     source = read(path)
     require(isinstance(source, dict), "Directions must be a JSON object")
     directions = source.get("directions")
     require(
-        isinstance(directions, list) and len(directions) == 3, "Provide exactly three directions"
+        isinstance(directions, list) and len(directions) == expected_count,
+        f"This project expects {expected_count} design direction(s)",
     )
     captured = set()
     ids = set()
@@ -240,7 +241,18 @@ def validate_brief(brief):
         brief["facts"] or brief["assumptions"],
         "Supply facts or explicitly labelled working assumptions",
     )
-    return {k: brief[k] for k in BRIEF}
+    result = {k: brief[k] for k in BRIEF}
+    if "surface" in brief:
+        require(brief["surface"] in ("landing", "product"), "Use landing or product for surface")
+        result["surface"] = brief["surface"]
+    if result.get("surface") == "product" or "flow" in brief:
+        flow = brief.get("flow")
+        require(isinstance(flow, dict) and all(nonempty(flow.get(k)) for k in ("entry", "result")),
+                "Describe the workflow entry and observable result")
+        if "return" in flow:
+            require(nonempty(flow["return"]), "Describe what happens on return")
+        result["flow"] = {k: flow[k] for k in ("entry", "result", "return") if k in flow}
+    return result
 
 
 def handle(args):
@@ -256,6 +268,7 @@ def handle(args):
                 "lang": args.lang,
                 "request": args.request,
                 "questions": QUESTIONS[args.lang],
+                "directionCount": args.directions,
                 "version": 0,
                 "status": "interview",
                 "decisions": [],
@@ -275,14 +288,17 @@ def handle(args):
             if state.get("brief") == brief:
                 return "Brief already recorded."
             state.update(brief=brief, status="brief", decision=None, fingerprint=None)
-            result = "Brief recorded. Prepare three directions."
+            result = f"Brief recorded. Design directions to prepare: {state.get('directionCount', 3)}."
         elif action == "board":
             require("brief" in state, "Record the interview brief first")
             require(
                 state["status"] != "approved" or args.reopen,
                 "Reopen the approved design before revising",
             )
-            result = str(make_board(state, board_data(args.file.resolve()), folder))
+            count = args.directions or state.get("directionCount", 3)
+            directions = board_data(args.file.resolve(), count)
+            result = str(make_board(state, directions, folder))
+            state["directionCount"] = count
         elif action in ("feedback", "reply"):
             require(
                 state.get("fingerprint") and state["status"] in ("review", "changes", "approved"),
@@ -386,7 +402,7 @@ def handle(args):
                 "",
                 d["buildPrompt"],
                 "",
-                "## Image prompt",
+                "## Visual prompt",
                 "",
                 d["artPrompt"],
                 "",
@@ -417,6 +433,10 @@ def main():
         if op == "start":
             p.add_argument("--request", required=True)
             p.add_argument("--lang", choices=QUESTIONS, default="en")
+        if op in ("start", "board"):
+            p.add_argument("--directions", type=int, choices=(1, 2, 3),
+                           default=3 if op == "start" else None,
+                           help="Number of concepts requested for this brief or revision")
         if op in ("brief", "board", "feedback"):
             p.add_argument("file", type=Path)
         if op in ("brief", "board"):

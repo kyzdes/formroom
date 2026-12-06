@@ -69,7 +69,7 @@ class ProductWorkspaces(GalleryBrowser):
                         result = self.page.evaluate("""async () => {
                           await document.fonts.ready;
                           await Promise.all([...document.images].map(i=>i.decode()));
-                          return [document.documentElement.scrollWidth-innerWidth, document.querySelector('#workspace').dataset.view];
+                          return [document.documentElement.scrollWidth-document.documentElement.clientWidth, document.querySelector('#workspace').dataset.view];
                         }""")
                         self.assertEqual(result, [0, view])
                         self.assertEqual(self.page.locator(".design-prompt p").text_content(), item["designPrompt"])

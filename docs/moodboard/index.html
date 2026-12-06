@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ракурс · Luma 02. Свет для чтения</title><link rel="icon" href="../room/mark.png?v=1.1.0"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../room/site.css?v=1.1.0"><script defer src="../room/site.js?v=1.1.0"></script><script defer src="../room/analytics.js?v=1.1.0"></script><style>* {
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ракурс · Luma 02. Свет для чтения</title><link rel="icon" href="../room/mark.png?v=1.2.0"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../room/site.css?v=1.2.0"><script defer src="../room/site.js?v=1.2.0"></script><script defer src="../room/analytics.js?v=1.2.0"></script><style>* {
   box-sizing: border-box;
 }
 :root {
@@ -203,9 +203,12 @@ h2 {
 }
 .routes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--route-count, 3), minmax(0, 1fr));
   gap: clamp(12px, 2vw, 32px);
   align-items: start;
+}
+.routes[data-count='1'] {
+  max-width: 760px;
 }
 .route {
   border-top: 2px solid var(--edge);
@@ -556,8 +559,8 @@ footer {
 .confirm-box p {
   margin: 15px 0 20px;
 }
-</style><style>body[data-page=board]{background:#fff}body[data-page=board] .board-shell{padding:0}body[data-page=board] .board-top{height:47px;justify-content:flex-end}body[data-page=board] .board-top .brand{display:none}body[data-page=board] .brief-head{padding-top:30px}body[data-page=board] .board-shell footer{padding-bottom:24px}body[data-page=board] .board-shell .route .render{border-radius:4px}body[data-page=board] .tools{margin-top:25px}</style></head><body data-page="board"><a class="skip-main" href="#content">К содержанию</a><div class="mobile-bar"><a href="../index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i>Ракурс</a><button type="button" data-drawer aria-controls="rail" aria-expanded="false">Меню</button></div>
-<aside class="rail" id="rail"><div class="rail-head"><a href="../index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i>Ракурс</a><button type="button" data-drawer-close aria-label="Закрыть меню">×</button></div>
+</style><style>body[data-page=board]{background:#fff}body[data-page=board] .board-shell{padding:0}body[data-page=board] .board-top{height:47px;justify-content:flex-end}body[data-page=board] .board-top .brand{display:none}body[data-page=board] .brief-head{padding-top:30px}body[data-page=board] .board-shell footer{padding-bottom:24px}body[data-page=board] .board-shell .route .render{border-radius:4px}body[data-page=board] .tools{margin-top:25px}</style></head><body data-page="board"><a class="skip-main" href="#content">К содержанию</a><div class="mobile-bar"><a href="../index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i><span>Ракурс</span></a><button type="button" data-drawer aria-controls="rail" aria-expanded="false">Меню</button></div>
+<aside class="rail" id="rail"><div class="rail-head"><a href="../index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i><span>Ракурс</span></a><button type="button" data-drawer-close aria-label="Закрыть меню">×</button></div>
 <nav aria-label="Разделы сайта"><a href="../index.html"><i class="nav-icon tiles" aria-hidden="true"></i>Галерея</a><a href="../method/" data-event="open-method"><i class="nav-icon steps" aria-hidden="true"></i>Как работает</a><a href="../moodboard/" aria-current="page" data-event="open-board"><i class="nav-icon panels" aria-hidden="true"></i>Мудборд</a><a href="../get/" data-event="to-download"><i class="nav-icon down" aria-hidden="true"></i>Скачать плагин</a></nav><div class="rail-foot"><p>Бесплатный плагин для <br>Codex и Claude Code</p><a href="https://github.com/kyzdes/formroom" data-event="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></aside><button class="scrim" data-scrim type="button" aria-label="Закрыть меню" hidden></button><main id="content" tabindex="-1">
 <div class="board-shell"><header class="board-top"><span class="brand"><i class="angle-mark" aria-hidden="true"></i>Ракурс</span><span id="version"></span></header>
 <div class="board-main"><header class="brief-head"><div><p class="eyebrow" id="board-label"></p><h1 id="board-title"></h1></div><details class="brief"><summary id="brief-toggle"></summary><div id="brief-content"></div></details></header>
@@ -621,11 +624,17 @@ footer {
       'brief-toggle': t('Прочитать бриф', 'Read the brief'),
       'request-label': t('Запрос клиента', 'Client request'),
       request: board.request,
-      'compare-label': t('Три направления', 'Three directions'),
+      'compare-label': [
+        t('Одно направление', 'One direction'),
+        t('Два направления', 'Two directions'),
+        t('Три направления', 'Three directions'),
+      ][directions.length - 1],
       'inspect-label': t('Разбор направления', 'Direction details'),
       'close-inspect': t('Свернуть', 'Collapse'),
       'decision-label': t('Решение по версии ', 'Decision for version ') + board.version,
-      'decision-title': t('В какую сторону идём?', 'Which direction shall we take?'),
+      'decision-title': directions.length === 1
+        ? t('Готово к сборке?', 'Ready to build?')
+        : t('В какую сторону идём?', 'Which direction shall we take?'),
       revise: t('Передать правки', 'Request changes'),
       approve: t('Утвердить дизайн', 'Approve design'),
       'decision-hint': t(
@@ -639,6 +648,10 @@ footer {
     };
     Object.entries(texts).forEach(([k, v]) => ($(k).textContent = v));
     const dl = element('dl');
+    if (board.brief.surface) {
+      const surface = board.brief.surface === 'product' ? t('Рабочий сервис', 'Product workspace') : t('Лендинг', 'Landing page');
+      dl.append(element('dt', '', t('Формат', 'Format')), element('dd', '', surface));
+    }
     for (const [field, label] of [
       ['audience', t('Посетитель', 'Audience')],
       ['action', t('Главное действие', 'Primary action')],
@@ -650,6 +663,14 @@ footer {
       const v = board.brief[field];
       if (!v || !v.length) continue;
       dl.append(element('dt', '', label), element('dd', '', Array.isArray(v) ? v.join(' · ') : v));
+    }
+    for (const [key, label] of [
+      ['entry', t('С чего начинается работа', 'Starting state')],
+      ['result', t('Результат действия', 'Result')],
+      ['return', t('При возвращении', 'On return')],
+    ]) {
+      const value = board.brief.flow?.[key];
+      if (value) dl.append(element('dt', '', label), element('dd', '', value));
     }
     $('brief-content').append(dl);
     document.querySelectorAll('[data-device]').forEach((b) => {
@@ -944,6 +965,8 @@ footer {
     nodes.get(last)?.choose.focus();
   };
   initCopy();
+  $('routes').setAttribute('data-count', directions.length);
+  $('routes').style.setProperty('--route-count', directions.length);
   directions.forEach((d) => $('routes').append(card(d)));
   repaint();
   message();
