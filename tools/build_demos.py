@@ -1,4 +1,5 @@
 from pathlib import Path
+from build_site import with_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/moodboard/demos"
@@ -21,7 +22,7 @@ def build():
             + layout
             + '<a class="back" href="../">← Ракурс</a></body></html>'
         )
-        (OUT / (name + ".html")).write_text(page, encoding="utf-8")
+        (OUT / (name + ".html")).write_text(with_metadata(page, "demo"), encoding="utf-8")
 
 
 if __name__ == "__main__":

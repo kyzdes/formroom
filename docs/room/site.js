@@ -61,7 +61,8 @@
     const formatButtons = all('[data-format-choice]');
     const params = new URLSearchParams(location.search);
     let group = params.get('group') || 'all';
-    let format = params.get('format') || 'all';
+    const collection = gallery.dataset.collection || 'all';
+    let format = collection === 'all' ? params.get('format') || 'all' : collection;
     if (!formatButtons.some(b => b.dataset.formatChoice === format)) format = 'all';
     let device = params.get('screen') === 'mobile' ? 'mobile' : 'desktop';
     let visible = [];
@@ -133,6 +134,7 @@
         const column = order[i];
         place(project, column, bottom - levels[column]);
       });
+      gallery.dataset.laidOut = 'true';
     }
 
     function paint() {
@@ -147,7 +149,17 @@
         return !project.hidden;
       });
       deviceButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === device)));
-      formatButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.formatChoice === format)));
+      formatButtons.forEach(link => {
+        const active = link.dataset.formatChoice === format;
+        if (link.tagName === 'A') {
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+          const address = new URL(link.href);
+          if (device === 'mobile') address.searchParams.set('screen', device);
+          else address.searchParams.delete('screen');
+          link.href = address.toString();
+        } else link.setAttribute('aria-pressed', String(active));
+      });
       layout();
       visible.forEach(updatePreview);
       const selectedFormat = formatButtons.find(button => button.dataset.formatChoice === format);
@@ -156,7 +168,7 @@
     function applyFilters() {
       paint();
       const url = new URL(location.href);
-      if (format === 'all') url.searchParams.delete('format');
+      if (format === 'all' || collection !== 'all') url.searchParams.delete('format');
       else url.searchParams.set('format', format);
       if (group === 'all') url.searchParams.delete('group');
       else url.searchParams.set('group', group);
@@ -169,7 +181,7 @@
       group = topic.value;
       applyFilters();
     };
-    formatButtons.forEach(button => button.addEventListener('click', () => {
+    formatButtons.filter(button => button.tagName === 'BUTTON').forEach(button => button.addEventListener('click', () => {
       format = button.dataset.formatChoice;
       applyFilters();
     }));

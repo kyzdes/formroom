@@ -84,32 +84,7 @@ footer,
   letter-spacing: -0.06em;
   color: var(--ink);
 }
-.angle-mark {
-  display: inline-block;
-  position: relative;
-  width: 0.9em;
-  height: 0.9em;
-  flex: none;
-  color: #e64b2e;
-}
-.angle-mark::before,
-.angle-mark::after {
-  content: '';
-  position: absolute;
-  width: 66%;
-  height: 58%;
-  box-sizing: border-box;
-}
-.angle-mark::before {
-  inset: 0 auto auto 0;
-  border-top: 0.17em solid;
-  border-left: 0.17em solid;
-}
-.angle-mark::after {
-  inset: auto 0 0 auto;
-  border-bottom: 0.17em solid;
-  border-right: 0.17em solid;
-}
+.board-mark, .board-mark svg { display: block; width: 1.18em; height: 1.18em; flex: none; }
 .brief-head {
   padding: clamp(36px, 5vw, 82px) 0 20px;
   display: flex;

@@ -214,6 +214,7 @@ def make_board(project, directions, folder):
         page.replace("@@LANG@@", data["lang"])
         .replace("@@TITLE@@", html.escape(project["brief"]["summary"]))
         .replace("@@CSS@@", (ASSETS / "board.css").read_text(encoding="utf-8"))
+        .replace("@@MARK@@", (ASSETS / "mark.svg").read_text(encoding="utf-8"))
         .replace("@@SCRIPT@@", (ASSETS / "board.js").read_text(encoding="utf-8"))
     )
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")

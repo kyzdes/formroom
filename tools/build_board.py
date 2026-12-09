@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json, sys, tempfile
 from pathlib import Path
-from build_site import VERSION, sidebar
+from build_site import asset_version, sidebar, with_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugins/formroom/skills/formroom/scripts"))
@@ -24,7 +24,10 @@ def build():
     with tempfile.TemporaryDirectory() as temp:
         file = make_board(state, dirs, Path(temp))
         page = file.read_text()
-    head = f'<link rel="icon" href="../room/mark.png?v={VERSION}"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../room/site.css?v={VERSION}"><script defer src="../room/site.js?v={VERSION}"></script><script defer src="../room/analytics.js?v={VERSION}"></script>'
+    shared = ["assets/fonts.css", "room/editorial-fonts.css", "room/site.css"]
+    head = f'<link rel="icon" href="../room/mark.svg?v={asset_version("room/mark.svg")}">'
+    head += "".join(f'<link rel="stylesheet" href="../{file}?v={asset_version(file)}">' for file in shared)
+    head += "".join(f'<script defer src="../{file}?v={asset_version(file)}"></script>' for file in ["room/site.js","room/analytics.js"])
     page = page.replace("<style>", head + "<style>", 1)
     style = "<style>body[data-page=board]{background:#fff}body[data-page=board] .board-shell{padding:0}body[data-page=board] .board-top{height:47px;justify-content:flex-end}body[data-page=board] .board-top .brand{display:none}body[data-page=board] .brief-head{padding-top:30px}body[data-page=board] .board-shell footer{padding-bottom:24px}body[data-page=board] .board-shell .route .render{border-radius:4px}body[data-page=board] .tools{margin-top:25px}</style>"
     page = page.replace("</head>", style + "</head>", 1)
@@ -39,7 +42,7 @@ def build():
     page = page.replace(
         '<script type="application/json"', '</main><script type="application/json"', 1
     )
-    (docs / "moodboard/index.html").write_text(page, encoding="utf-8")
+    (docs / "moodboard/index.html").write_text(with_metadata(page, "board"), encoding="utf-8")
 
 
 if __name__ == "__main__":

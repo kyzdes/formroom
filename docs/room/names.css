@@ -1,45 +1,29 @@
-.name-proof {
-  margin: 0 var(--inset) 12px;
-  padding: 15px 0;
-  border-block: 1px solid var(--stroke);
-  display: flex;
-  align-items: center;
-  gap: 16px 32px;
-  flex-wrap: wrap;
-}
-.name-proof + .gallery-tools { border-top: 0; }
-.name-proof fieldset {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-.name-proof legend { padding: 0 0 8px; font-size: 13px; font-weight: 600; }
-.name-choices { display: flex; flex-wrap: wrap; gap: 4px; }
-.name-choices label { cursor: pointer; position: relative; }
-.name-choices input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-.name-choices span {
-  display: block;
-  padding: 9px 14px;
-  border: 1px solid #b6beb2;
-  border-radius: 3px;
-  font-size: 14px;
-}
-.name-choices input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
-.name-choices input:focus-visible + span { outline: 2px solid #1757ba; outline-offset: 2px; }
-.name-proof p {
-  margin: 0;
-  max-width: 40ch;
-  color: #485349;
-  font-size: 14px;
-  line-height: 1.4;
-}
-@media (max-width: 600px) {
-  .name-proof { gap: 10px; margin-bottom: 2px; }
-  .name-choices span { padding: 9px 11px; }
-}
+.name-proof{margin:0 var(--inset);padding:clamp(24px,4vw,55px) 0 24px}
+.name-proof header{display:flex;align-items:end;justify-content:space-between;gap:18px 32px;margin:0 0 22px}
+.name-proof header h1{font:400 clamp(40px,5vw,76px)/1.02 'PT Serif',Georgia,serif;letter-spacing:-.055em}
+.name-proof header p{max-width:34ch;color:#575750;font-size:14px;line-height:1.45}
+.name-sample{display:flex;align-items:center;flex-wrap:wrap;column-gap:24px;row-gap:10px;background:#eeeee8;border-block:1px solid #d5d5cd;padding:16px 20px;margin-bottom:18px}
+.name-sample>div{display:flex;align-items:center;gap:11px;min-width:185px}.name-sample img{width:40px;height:40px}
+#sample-name{font:650 32px/1 Inter,Arial,sans-serif;letter-spacing:-.07em}
+#name-note{flex:1 1 20ch;color:#515149;font-size:14px}
+.name-sample button,.name-address{font:550 13px/1.4 var(--font);padding:8px 0;color:#343ec7;text-decoration:underline;text-underline-offset:4px}
+.name-address{max-width:100%;padding:8px 10px;border:1px solid var(--stroke);background:var(--canvas);color:var(--ink)}
+.name-groups{display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:14px}
+.name-groups button{font:520 13px/1.3 var(--font);padding:7px 11px;border:1px solid transparent;border-radius:3px}
+.name-groups button[aria-pressed=true]{border-color:currentColor;color:#343ec7}
+.name-proof fieldset{border:0;margin:0;padding:0;min-width:0}
+.name-proof{container-type:inline-size}
+.name-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;border:1px solid var(--stroke);background:var(--stroke)}
+.name-jump{display:none;font-size:14px;font-weight:550;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#name-proof,#name-gallery{scroll-margin-top:65px}
+.name-choices label{min-width:0;position:relative;display:block;cursor:pointer}
+.name-choices label[hidden]{display:none}.name-choices input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.name-choices span{display:grid;place-items:center;height:100%;min-height:44px;text-align:center;padding:10px 6px;background:var(--canvas);font:500 16px/1.3 var(--font)}
+.rail .wordmark.long-name{font-size:clamp(21px,1.65vw,27px);line-height:1.04}
+.wordmark.long-name span{overflow-wrap:normal;text-wrap:balance}
+.name-choices label:hover span{background:#eeeee9}
+.name-choices input:checked+span{background:#343ec7;color:white}
+.name-choices input:focus-visible+span{outline:2px solid #343ec7;outline-offset:-3px}
+@media(max-width:760px){.name-proof header{display:block}.name-proof header p{margin-top:10px;max-width:40ch}.name-sample{padding:12px 13px;gap:7px 16px}.name-sample>div{min-width:130px}#sample-name{font-size:27px}.name-groups{gap:2px}.name-choices{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}.name-groups button{padding:7px}.name-choices span{font-size:15px;padding:10px 4px}.mobile-bar .wordmark.long-name{font-size:22px}}
+@container (min-width:1120px){.name-choices{grid-template-columns:repeat(10,minmax(0,1fr))}.name-choices span{font-size:15px}}
+@container (max-width:660px){.name-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.name-jump{display:inline-block}#name-gallery{margin-top:14px}}

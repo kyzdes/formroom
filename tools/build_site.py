@@ -9,10 +9,14 @@ import zipfile
 from pathlib import Path
 
 from editorial_images import update_images
+from gallery_surface import gallery_controls
+from gallery_seo import apply_seo, product_intro, sitemap_xml, write_work_cards
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 VERSION = json.loads((ROOT / "plugins/formroom/.codex-plugin/plugin.json").read_text())["version"]
+BRAND = "Ракурс"
+BRAND_EN = "Rakurs"
 GIT = "https://github.com/kyzdes/formroom"
 PUBLIC = "https://kyzdes.github.io/formroom/"
 RELEASE = GIT + "/releases/latest/download/formroom.zip"
@@ -42,24 +46,7 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-NAMES = [
-    ("rakurs", "Ракурс", "Рабочее название. Один бриф можно увидеть с разных сторон."),
-    (
-        "pocherk",
-        "Почерк",
-        "У каждого сайта свой характер. Его видно по шрифту, композиции и деталям.",
-    ),
-    (
-        "proba",
-        "Проба",
-        "Слово из мастерской печатника. Можно примерить несколько версий до выбора.",
-    ),
-    (
-        "kroy",
-        "Крой",
-        "Один материал даёт разные силуэты. У сайтов по одному брифу тоже бывает разный крой.",
-    ),
-]
+NAME_GROUPS = json.loads((ROOT / "tools/name_options.json").read_text(encoding="utf-8"))
 
 
 def asset_version(relative):
@@ -73,33 +60,44 @@ def sidebar(key, prefix):
         event = {"board": "open-board", "get": "to-download", "method": "open-method"}.get(k)
         attr = f' data-event="{event}"' if event else ""
         links.append(
-            f'<a href="{prefix}{path or "index.html"}"{active}{attr}><i class="nav-icon {icon}" aria-hidden="true"></i>{label}</a>'
+            f'<a href="{prefix}{path or "./"}"{active}{attr}><i class="nav-icon {icon}" aria-hidden="true"></i>{label}</a>'
         )
-    logo = f'<a href="{prefix}index.html" class="wordmark" aria-label="Ракурс, главная"><i class="angle-mark" aria-hidden="true"></i><span>Ракурс</span></a>'
-    return f'''<a class="skip-main" href="#content">К содержанию</a><div class="mobile-bar">{logo}<button type="button" data-drawer aria-controls="rail" aria-expanded="false">Меню</button></div>
+    home = prefix or "./"
+    mark = f'{prefix}room/mark.svg?v={asset_version("room/mark.svg")}'
+    logo = f'<a href="{home}" class="wordmark" aria-label="{BRAND}, главная"><img class="brand-symbol" src="{mark}" alt="" width="42" height="42"><span>{BRAND}</span></a>'
+    return f'''<a class="skip-main" href="#content">К содержанию</a>
+<div class="mobile-bar">{logo}<button class="menu-toggle" type="button" data-drawer aria-controls="rail" aria-expanded="false"><i aria-hidden="true"></i>Меню</button></div>
 <aside class="rail" id="rail"><div class="rail-head">{logo}<button type="button" data-drawer-close aria-label="Закрыть меню">×</button></div>
-<nav aria-label="Разделы сайта">{"".join(links)}</nav><div class="rail-foot"><p>Бесплатный плагин для <br>Codex и Claude Code</p><a href="{GIT}" data-event="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></aside><button class="scrim" data-scrim type="button" aria-label="Закрыть меню" hidden></button>'''
+<nav aria-label="Разделы сайта">{"".join(links)}</nav><div class="rail-foot"><p>Для Codex и Claude Code</p><a href="{GIT}" data-event="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></aside>
+<button class="scrim" data-scrim type="button" aria-label="Закрыть меню" hidden></button>
+<noscript><nav class="plain-nav" aria-label="Разделы сайта">{"".join(links)}</nav></noscript>'''
 
 
-def shell(key, title, prefix, body, *, name_preview=False):
-    gallery_css = (
-        f'<link rel="stylesheet" href="{prefix}room/gallery.css?v={asset_version("room/gallery.css")}">'
-        if key == "gallery"
-        else ""
-    )
-    url = PUBLIC + next(path for k, path, label, icon in NAV if k == key)
-    extras = f'<script defer src="{prefix}room/analytics.js?v={asset_version("room/analytics.js")}"></script>'
-    if name_preview:
-        url = PUBLIC + "names/"
-        extras = (
-            f'<meta name="robots" content="noindex,follow">'
-            f'<link rel="stylesheet" href="{prefix}room/names.css?v={asset_version("room/names.css")}">'
-            f'<script defer src="{prefix}room/names.js?v={asset_version("room/names.js")}"></script>'
-        )
-    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f4">
-<title>{esc(title)} — Ракурс</title><meta name="description" content="Галерея сайтов и приложений. С бесплатным плагином для Codex и Claude Code можно попробовать до трёх дизайнов по своему брифу и собрать выбранный.">
-<meta property="og:title" content="{esc(title)} — Ракурс"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{PUBLIC}room/share.jpg?v={asset_version("room/share.jpg")}"><link rel="canonical" href="{url}"><link rel="icon" href="{prefix}room/mark.png?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}room/site.css?v={VERSION}">{gallery_css}<script defer src="{prefix}room/site.js?v={asset_version("room/site.js")}"></script>{extras}</head>
-<body data-page="{key}">{sidebar(key, prefix)}<main id="content" tabindex="-1">{body}<footer class="site-foot"><span>Ракурс</span><a href="{GIT}" data-event="github" target="_blank" rel="noopener">Исходный код ↗</a><a href="#content">Наверх ↑</a></footer></main></body></html>'''
+def with_metadata(source, key, *, items=(), item=None):
+    return apply_seo(source, key=key, public=PUBLIC, brand=BRAND, brand_en=BRAND_EN,
+                     items=items, item=item, share_image="room/share.jpg?v="+asset_version("room/share.jpg"))
+
+
+def shell(key, prefix, body, items=()):
+    gallery_page = key in {"gallery", "products", "landings", "names"}
+    nav_key = "gallery" if gallery_page else key
+    styles = ["room/editorial-fonts.css", "room/site.css"]
+    scripts = ["room/site.js"]
+    if gallery_page:
+        styles.append("room/gallery.css")
+    if key == "names":
+        styles.append("room/names.css")
+        scripts.append("room/names.js")
+    else:
+        scripts.append("room/analytics.js")
+    head = "".join(f'<link rel="stylesheet" href="{prefix}{css}?v={asset_version(css)}">' for css in styles)
+    head += "".join(f'<script defer src="{prefix}{js}?v={asset_version(js)}"></script>' for js in scripts)
+    page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f2">
+<link rel="icon" type="image/svg+xml" href="{prefix}room/mark.svg?v={asset_version("room/mark.svg")}"><link rel="apple-touch-icon" href="{prefix}room/touch.png?v={asset_version("room/touch.png")}">
+<link rel="stylesheet" href="{prefix}assets/fonts.css">{head}
+<noscript><style>.flip,.view-mode,.topic-picker,.mobile-bar [data-drawer]{{display:none!important}}</style></noscript></head>
+<body data-page="{nav_key}">{sidebar(nav_key, prefix)}<main id="content" tabindex="-1">{body}<footer class="site-foot"><span>{BRAND}</span><a href="{GIT}" data-event="github" target="_blank" rel="noopener">Исходный код ↗</a><a href="#content">Наверх ↑</a></footer></main></body></html>'''
+    return with_metadata(page, key, items=items)
 
 
 # Taller desktop crops show the product story and action below the hero.
@@ -144,25 +142,31 @@ def tile(project, index, prefix):
 
 
 def naming_controls():
-    choices = []
-    for key, name, note in NAMES:
-        checked = " checked" if key == "rakurs" else ""
-        choices.append(
-            f'<label><input type="radio" name="name" value="{key}" data-note="{esc(note)}"{checked}><span>{name}</span></label>'
-        )
-    return f"""<section class="name-proof" aria-label="Сравнение названий"><fieldset><legend>Название в меню</legend><div class="name-choices">{"".join(choices)}</div></fieldset><p id="name-note" role="status">{NAMES[0][2]}</p></section>"""
+    tabs = ['<button type="button" data-name-group="all" aria-pressed="true">Все</button>']
+    options = []
+    for group, label, names in NAME_GROUPS:
+        tabs.append(f'<button type="button" data-name-group="{group}" aria-pressed="false">{esc(label)}</button>')
+        for key, name, idea in names:
+            options.append(f'<label data-family="{group}"><input type="radio" name="name" value="{key}" data-note="{esc(idea)}"><span lang="en">{esc(name)}</span></label>')
+    return f'''<section class="name-proof" id="name-proof" aria-label="Примерка названия">
+<header><h1>Имя в меню</h1><p>Примерьте 50 английских названий. Выбранное имя появится в меню галереи. На каждый вариант есть своя ссылка.</p></header>
+<div class="name-sample"><div><img src="../room/mark.svg" alt="" width="50" height="50"><strong id="sample-name">{BRAND}</strong></div><p role="status" id="name-note">Рабочее название галереи.</p><button type="button" data-share-name>Скопировать ссылку</button><a class="name-jump" href="#name-gallery">К работам ↓</a><span class="sr" role="status" id="name-copy-status"></span></div>
+<div class="name-groups" role="group" aria-label="Характер названия">{"".join(tabs)}</div>
+<fieldset><legend class="sr">Варианты названия</legend><div class="name-choices">{"".join(options)}</div></fieldset><a class="name-jump" id="name-gallery" href="#name-proof">К названиям ↑</a></section>'''
 
 
-def gallery(items, prefix="", *, name_preview=False):
+def gallery(items, prefix="", *, active="all", name_preview=False):
+    groups = {item["group"] for item in items}
     topics = "".join(
         f'<option value="{key}">{("Все темы" if key == "all" else label)}</option>'
-        for key, label in CATEGORIES.items()
+        for key, label in CATEGORIES.items() if key == "all" or key in groups
     )
-    return f"""<header class="gallery-head"><h1>Галерея сайтов</h1><div class="gallery-pitch"><p>Попробуйте до трёх дизайнов по своему брифу. Выберите один, и ИИ-агент соберёт ваш сайт или приложение.</p><a href="{prefix}get/" data-event="to-download">Скачать бесплатный плагин <span aria-hidden="true">↗</span></a></div></header>
-{naming_controls() if name_preview else ""}
-<div class="gallery-tools"><div class="gallery-filters"><div class="format-choices" role="group" aria-label="Тип сайта"><button type="button" data-format-choice="all" aria-pressed="true">Все работы</button><button type="button" data-format-choice="product" aria-pressed="false">Продукты</button><button type="button" data-format-choice="landing" aria-pressed="false">Лендинги</button></div><label class="topic-picker"><span class="sr">Тема галереи</span><select id="gallery-topic">{topics}</select></label></div><div class="view-mode" role="group" aria-label="Размер превью"><button type="button" data-device="desktop" aria-label="Превью компьютера" title="Компьютер" aria-pressed="true"><i class="screen" aria-hidden="true"></i></button><button type="button" data-device="mobile" aria-label="Превью телефона" title="Телефон" aria-pressed="false"><i class="phone" aria-hidden="true"></i></button></div></div>
-<p class="sr" role="status" id="gallery-status"></p><div class="wall-frame"><div class="gallery-wall" id="gallery" data-root="{prefix}">{"".join(tile(d, i, prefix) for i, d in enumerate(items))}</div></div>
-<section class="end-note"><div><h2>Сделайте свой сайт с агентом.</h2><p>Опишите задачу и попробуйте дизайн на мудборде. После вашего утверждения агент соберёт лендинг или веб-приложение.</p></div><a class="cta" href="{prefix}get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>"""
+    header, toolbar = gallery_controls(prefix, topics, active=active, name_preview=name_preview)
+    tiles = "".join(tile(d, i, prefix) for i, d in enumerate(items))
+    return f'''{naming_controls() if name_preview else header}{toolbar}
+<p class="sr" role="status" id="gallery-status"></p>
+<div class="wall-frame"><div class="gallery-wall" id="gallery" data-root="{prefix}" data-collection="{active}">{tiles}</div></div>
+<section class="end-note"><div><h2>Соберите свой сайт.</h2><p>Опишите задачу агенту, выберите направление на мудборде и превратите его в работающий сайт.</p></div><a class="cta" href="{prefix}get/" data-event="to-download">Скачать плагин <span aria-hidden="true">↗</span></a></section>'''
 
 
 def method():
@@ -250,7 +254,7 @@ def product_page(item):
     config = {"id": item["id"], "name": item["name"], "module": module, "views": item["states"]}
     theme = ";".join(f"--{key}:{value}" for key, value in zip(("paper", "ink", "accent", "sub"), item["palette"]))
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} · {esc(item["title"])}</title><meta name="theme-color" content="{esc(item["color"])}"><link rel="icon" href="../room/mark.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/extra-fonts.css"><link rel="stylesheet" href="{versioned("products/base.css")}"><link rel="stylesheet" href="{versioned("products/"+module+".css")}"><link rel="stylesheet" href="../visitor.css"><script type="importmap">{json.dumps({"imports": imports})}</script><script type="module" src="{versioned("products/app.js")}"></script><script defer src="../room/analytics.js"></script></head>
-<body class="{item["id"]}" style="{theme}"><a class="skip-product" href="#workspace">Skip to workspace</a><main id="workspace" tabindex="-1" aria-label="{name}"><noscript><h1>{name}</h1><p>Enable JavaScript to use this interactive workspace.</p></noscript></main>
+<body class="{item["id"]}" style="{theme}"><a class="skip-product" href="#workspace">Skip to workspace</a><main id="workspace" tabindex="-1" aria-label="{name}"><h1>{name}</h1><p>{esc(product_intro(item))}</p><noscript><p>Enable JavaScript to use the controls in this demo.</p></noscript></main>
 <dialog id="work-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="btn" data-do="close" aria-label="Close dialog">Close</button></div><div class="dialog-body"></div></dialog><div id="feedback" role="status" hidden></div>
 <details class="design-prompt" lang="ru"><summary>Промпт дизайна</summary><p>{esc(item["designPrompt"])}</p></details>
 <nav class="gallery-return" lang="ru" aria-label="Навигация по ленте"><a href="../index.html#site-{item["id"]}">← Вся лента</a><span>0 / 0</span><a class="next-work" href="">Следующая работа</a></nav><script type="application/json" id="product-config">{json.dumps(config, ensure_ascii=False).replace("<", "&lt;")}</script></body></html>'''
@@ -290,35 +294,31 @@ def sync_examples(items):
                 relative = f"assets/{script}.js"
                 updated = re.sub(rf'src="\.\./{re.escape(relative)}(?:\?[^"]*)?"',
                                  f'src="../{relative}?v={asset_version(relative)}"', updated)
+        updated = with_metadata(updated, "work", item=item)
         if previous != updated:
             page.write_text(updated, encoding="utf-8")
 
 
 def main():
     data = json.loads((DOCS / "catalog.json").read_text())
+    logo = ROOT / "plugins/formroom/skills/formroom/assets/mark.svg"
+    (DOCS / "room/mark.svg").write_bytes(logo.read_bytes())
+    write_work_cards(data, DOCS)
     sync_examples(data)
-    for key, path, title, body in [
-        ("gallery", "index.html", "Галерея сайтов", gallery(data)),
-        ("method", "method/index.html", "Как работает", method()),
-        ("get", "get/index.html", "Скачать плагин", get()),
+    products = [item for item in data if item.get("format") == "product"]
+    landings = [item for item in data if item.get("format") != "product"]
+    for key, path, collection, body in [
+        ("gallery", "", data, gallery(data)),
+        ("products", "catalog/products/", products, gallery(products, "../../", active="product")),
+        ("landings", "catalog/landings/", landings, gallery(landings, "../../", active="landing")),
+        ("method", "method/", (), method()),
+        ("get", "get/", (), get()),
+        ("names", "names/", (), gallery(data, "../", name_preview=True)),
     ]:
-        target = DOCS / path
+        target = DOCS / path / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(
-            shell(key, title, "" if key == "gallery" else "../", body), encoding="utf-8"
-        )
-    preview = DOCS / "names/index.html"
-    preview.parent.mkdir(exist_ok=True)
-    preview.write_text(
-        shell(
-            "gallery",
-            "Выбор названия",
-            "../",
-            gallery(data, "../", name_preview=True),
-            name_preview=True,
-        ),
-        encoding="utf-8",
-    )
+        target.write_text(shell(key, "../" * path.count("/"), body, collection), encoding="utf-8")
+    (DOCS / "sitemap.xml").write_text(sitemap_xml(data, PUBLIC), encoding="utf-8")
     package(data)
     (DOCS / ".nojekyll").touch()
 
