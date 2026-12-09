@@ -416,3 +416,4 @@
     flex: none;
   }
 }
+.spoke .wheel{background:#e3ece4;border-block:1px solid #788d87;height:clamp(200px,36vw,470px)}.spoke .bench-reading{font:600 13px/1.45 var(--mono);color:#21444d;margin:.55rem 0 0}.spoke .part-row[aria-pressed="true"]{box-shadow:inset 4px 0 #bd492a;background:#dde6db}.spoke .part-row{padding-left:12px}

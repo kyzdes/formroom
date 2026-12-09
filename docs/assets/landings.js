@@ -189,7 +189,8 @@
   function refresh() {
     editableFields();
     const photo=offer.querySelector('[data-lp-item-photo]');
-    if(photo){
+    const specimen=offer.querySelector('[data-lp-item-spec]');
+    if(photo || specimen){
       let src=product?.choice?.image, item=name(), detail=product?.choice?.facts?.find(([k])=>k==='Price')?.[1]||'';
       if(data.id==='p33'){
         item=form.elements.market.value;detail=shopping[item][0];
@@ -199,7 +200,13 @@
       if(data.id==='p14')item='Pro Status / '+name();
       if(data.id==='p03')item='Bench arm / '+name();
       if(data.id==='luma'){src=selected()==='amber'?'assets/luma-amber.webp':'assets/luma-studio.webp';item='Luma 02 / '+name();detail='€148'}
-      if(src && photo.getAttribute('src')!=='../'+src)photo.src='../'+src;
+      if(photo && src && photo.getAttribute('src')!=='../'+src)photo.src='../'+src;
+      if(specimen){
+        const field=specimen.parentElement.dataset.fact;
+        let value=facts().find(([label])=>label===field)?.[1] || name();
+        if(data.id==='p33')value=shopping[item][1]==='a'?'New arrivals':'Sale';
+        specimen.textContent=value;
+      }
       offer.querySelector('[data-lp-item-name]').textContent=item;
       offer.querySelector('[data-lp-item-detail]').textContent=detail;
     }

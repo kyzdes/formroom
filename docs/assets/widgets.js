@@ -9,11 +9,12 @@ window.DesignWidgets=(()=>{
     const lyrics=['The quay turns silver in the light','A thread of foam unwinds the night','The tide takes back the harbour line','And leaves a little morning behind.'];
     const ingredients=['1 whole chicken','2 lemons','4 garlic cloves','2 tbsp olive oil','4 thyme sprigs','1 onion','400 g waxy potatoes','1 tsp salt','Black pepper'];
     const steps=['Heat the oven to 200°C. Wash the produce and pat the chicken dry with paper towel.','Halve the lemons and onion. Put one lemon half, garlic and thyme in the cavity.','Rub the chicken with olive oil, salt and pepper.','Cut the potatoes and arrange them around the chicken with the remaining lemon and onion.','Roast until the thickest meat reaches 74°C. Use a food thermometer and extend cooking if needed.','Rest for 10 minutes, then carve and serve with the potatoes and pan juices.'];
-    const searchBank=[
+    const earlierPins=[
       ['Fluted glass','glass amber bottle still life','p28-1'],['Road shoe','object footwear trainer','p26-1'],['Arco chair','ash chair wool furniture','p54-1'],
       ['Crescent bag','bag oxblood fabric','p35-1'],['Celadon bowl','ceramic clay glaze','p32-2'],['Print pleats','print texture white','p04-1'],
       ['Cedar court','architecture daylight courtyard','p15-1'],['Textile mill','brick loft industrial architecture','p47-1'],['Dining alcove','lighting interior table','p23-2'],
       ['Harbour bath','water wood Copenhagen','p44-1'],['Kyoto house','cedar timber garden','p25-1'],['Alpine cabin','forest wood mountain','p29-1']];
+    const searchBank = s.archive ? [...s.archive, ...earlierPins] : earlierPins;
     const by=(sel)=>host?.querySelector(sel);
     const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
     const local=k=>api.get(k,[]);

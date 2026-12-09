@@ -38,6 +38,24 @@ class GalleryBrowser(unittest.TestCase):
 
 
 class Gallery(GalleryBrowser):
+    def test_pinfield_sheet_keeps_selected_work_from_both_drawers(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844})
+        self.addCleanup(page.close)
+        page.goto(self.base)
+        self.assertEqual(page.locator(".project").evaluate_all(
+            "items => items.slice(0, 3).map(item => item.dataset.series)"
+        ), ["afterframe", "stepwell", "p08"])
+        page.locator("#site-p19 .live").click()
+        page.locator('[data-pin="pin-letter"]').click()
+        page.locator('[data-ed-search="type"]').click()
+        page.locator('[data-pin="proof-type"]').click()
+        with page.expect_download() as result:
+            page.locator("[data-lp-form] button[type=submit]").click()
+        exported = result.value.path().read_text()
+        self.assertIn("Warehouse R", exported)
+        self.assertIn("Foundry blocks", exported)
+        self.assertEqual(exported.count("data:image/webp;base64,"), 2)
+
     def test_iris_lighting_plan_stays_inside_the_phone(self):
         page = self.browser.new_page(is_mobile=True, has_touch=True, reduced_motion="reduce")
         self.addCleanup(page.close)

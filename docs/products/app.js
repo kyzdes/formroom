@@ -1,5 +1,6 @@
 const config = JSON.parse(document.querySelector('#product-config').textContent);
 const modules = {
+  studio: () => import('./studio.js'),
   screen: () => import('./screen.js'),
   office: () => import('./office.js'),
   market: () => import('./market.js'),

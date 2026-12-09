@@ -301,14 +301,59 @@ const bikes = { city: ['City No. 3', 1240], tour: ['Long Distance', 2815] },
     ['Tyres', 1600],
   ];
 const odometer = (a) => a.get('odometer' + a.view, bikes[a.view][1]);
+const serviceDate = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric'});
+function serviceRecord(a, part) {
+  const saved = a.get('service' + a.view + part, null);
+  if (typeof saved === 'number') return {km:saved, date:null};
+  return saved || {km:bikes[a.view][1] - [185,430,790][part], date:Date.UTC(2026, [10,9,8][part], [19,22,3][part], 12)};
+}
+function drawBike(c,w,h,part,touring) {
+  const scale=Math.min(w/650,h/320), ox=(w-650*scale)/2, oy=(h-320*scale)/2;
+  c.save();c.translate(ox,oy);c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';
+  const line=(points,color,width)=>{
+    c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  };
+  const ring=(x,y,r,color,width)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.lineWidth=width;c.strokeStyle=color;c.stroke();};
+  c.strokeStyle='#8da9b03b';c.lineWidth=.7;
+  for(let x=20;x<650;x+=24){line([[x,24],[x,296]],'#7d9ca131',.7);}
+  for(let y=32;y<300;y+=24){line([[20,y],[630,y]],'#7d9ca131',.7);}
+  const ink='#344c53',metal='#859b9e',red='#bb4e35',active='#d14d24';
+  for(const x of [158,476]){
+    ring(x,202,83,part===2?active:ink,9);ring(x,202,77,'#c0c5b2',3);ring(x,202,73,metal,2);
+    for(let i=0;i<30;i++){const angle=i*Math.PI/15;line([[x+5*Math.cos(angle+.65),202+5*Math.sin(angle+.65)],[x+73*Math.cos(angle),202+73*Math.sin(angle)]],metal,1);}
+    ring(x,202,7,ink,3);
+  }
+  line([[158,202],[254,95],[296,215],[158,202]],red,7);
+  line([[254,95],[397,touring?87:105],[410,123],[296,215]],red,10);
+  line([[410,123],[476,202]],red,8);
+  line([[254,95],[242,62]],ink,5);line([[218,60],[240,62],[260,57]],ink,9);
+  line([[398,96],[388,66],[414,54],[446,56]],ink,5);
+  line(touring?[[431,55],[450,60],[452,76],[442,83]]:[[431,55],[446,55],[460,50]],ink,7);
+  line([[435,58],[419,75],[423,125],[445,149]],metal,2);
+  if(touring){line([[76,111],[187,111],[200,120],[158,202],[108,113]],ink,2);}
+  const chain=part===0?active:ink;
+  ring(295,215,20,chain,4);ring(158,202,11,chain,3);
+  line([[157,191],[296,195],[312,205]],chain,3);line([[158,213],[291,234],[307,232]],chain,3);
+  line([[295,215],[320,235],[332,235]],ink,4);line([[295,215],[272,198],[262,198]],ink,3);
+  for(const [x,y] of [[442,148],[203,143]]){
+    line([[x-11,y-6],[x,y-12],[x+8,y-2]],part===1?active:metal,4);
+    line([[x-10,y-2],[x-6,y+4]],part===1?active:ink,5);
+  }
+  const marks=[[268,198,325,38],[441,148,521,56],[108,262,49,92]];
+  const [x,y,end,labelY]=marks[part];ring(x,y,12,active,2);
+  line([[x,y-12],[end,labelY+10],[end+42,labelY+10]],active,1.8);
+  c.fillStyle='#163e47';c.font='bold 15px monospace';c.fillText(parts[part][0],end-4,labelY+4);c.restore();
+}
+
 const spoke = {
   render(a) {
-    const [name, base] = bikes[a.view],
+    const [name] = bikes[a.view],
       km = odometer(a),
-      part = a.ui.part ?? 0;
-    return `${bar(a)}<div class="bike-bench"><section><p class="meta">Workshop / ${a.view === 'city' ? 'Commuter' : 'Touring bike'}</p><h1>${name}</h1><canvas class="canvas wheel" role="img" aria-label="Wheel and frame schematic"></canvas><div class="bike-odo">${km.toLocaleString('en-US')} <small>km ridden</small></div></section><aside><h2>Service record</h2>${parts
+      part = a.ui.part ?? 0,
+      service = serviceRecord(a, part);
+    return `${bar(a)}<div class="bike-bench"><section><p class="meta">Workshop / ${a.view === 'city' ? 'Commuter' : 'Touring bike'}</p><h1>${name}</h1><canvas class="canvas wheel" role="img" aria-label="Bicycle schematic highlighting ${parts[part][0]}"></canvas><p class="bench-reading">${parts[part][0]} · last serviced at ${service.km.toLocaleString('en-US')} km${service.date ? ' · ' + serviceDate.format(service.date) : ''}</p><div class="bike-odo">${km.toLocaleString('en-US')} <small>km ridden</small></div></section><aside><h2>Service record</h2>${parts
       .map(([n, interval], i) => {
-        const last = a.get('service' + a.view + i, base - [185, 430, 790][i]);
+        const last = serviceRecord(a, i).km;
         return `<button class="part-row" data-do="part" data-val="${i}" aria-pressed="${part === i}"><b>${n}</b><small>${km - last} km since service</small><meter min="0" max="${interval}" value="${Math.min(interval, km - last)}"></meter></button>`;
       })
       .join(
@@ -316,49 +361,7 @@ const spoke = {
       )}${button('service', 'Log ' + parts[part][0].toLowerCase() + ' service', part)}${button('ride', '+ Log a ride', '', 'solid')}</aside></div>`;
   },
   after(a) {
-    canvasWatch(a, '.wheel', (c, w, h) => {
-      const r = Math.min(w * 0.16, h * 0.34),
-        y = h * 0.66,
-        x1 = w * 0.24,
-        x2 = w * 0.75;
-      c.strokeStyle = '#4d6674';
-      c.lineWidth = 3;
-      for (const x of [x1, x2]) {
-        c.beginPath();
-        c.arc(x, y, r, 0, 2 * Math.PI);
-        c.stroke();
-        for (let i = 0; i < 24; i++) {
-          const phi = (i * Math.PI) / 12;
-          c.beginPath();
-          c.moveTo(x, y);
-          c.lineTo(x + r * Math.cos(phi), y + r * Math.sin(phi));
-          c.lineWidth = 0.7;
-          c.stroke();
-        }
-      }
-      c.strokeStyle = '#b35136';
-      c.lineWidth = 6;
-      function path(coords) {
-        c.beginPath();
-        coords.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-        c.stroke();
-      }
-      path([
-        [x1, y],
-        [w * 0.4, y - r * 1.2],
-        [w * 0.5, y],
-        [x1, y],
-      ]);
-      path([
-        [w * 0.4, y - r * 1.2],
-        [w * 0.65, y - r * 1.35],
-        [x2, y],
-      ]);
-      path([
-        [w * 0.5, y],
-        [w * 0.65, y - r * 1.35],
-      ]);
-    });
+    canvasWatch(a, '.wheel', (c,w,h) => drawBike(c,w,h,a.ui.part ?? 0,a.view === 'tour'));
   },
   actions: {
     part(a, v) {
@@ -366,7 +369,7 @@ const spoke = {
       a.refresh();
     },
     service(a, v) {
-      a.change('service' + a.view + v, odometer(a), parts[+v][0] + ' service logged');
+      a.change('service' + a.view + v, {km:odometer(a), date:Date.now()}, parts[+v][0] + ' service logged');
     },
     ride(a) {
       a.modal(

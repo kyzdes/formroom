@@ -282,43 +282,69 @@ const smallhours = {
     },
   },
 };
-const shifts = [
-  ['Mon', '09.00', 'Food pantry', 3, 'Food team'],
-  ['Tue', '15.30', 'Garden crew', 2, 'Green team'],
-  ['Wed', '11.00', 'Book delivery', 4, 'Library'],
-  ['Thu', '16.00', 'Welcome desk', 2, 'Neighbourhood'],
-  ['Fri', '10.30', 'Cycle repair', 3, 'Workshop'],
-];
+// The first five keys on each week retain previous local bookings.
+const rota = {
+  week: [
+    [0, 540, 660, 'Food pantry', 'Food team', 1],
+    [1, 930, 1020, 'Garden crew', 'Green team', 2],
+    [2, 660, 750, 'Book delivery', 'Library', 4],
+    [3, 960, 1080, 'Welcome desk', 'Neighbourhood', 2],
+    [4, 630, 720, 'Cycle repair', 'Workshop', 3],
+    [0, 600, 720, 'Bread run', 'Food team', 2],
+    [1, 540, 630, 'Market lift', 'Neighbourhood', 0],
+    [2, 840, 960, 'Seed library', 'Green team', 1],
+    [4, 780, 855, 'Lunch counter', 'Food team', 0],
+  ],
+  next: [
+    [0, 600, 690, 'Pantry handover', 'Food team', 2],
+    [1, 780, 900, 'Greenhouse shift', 'Green team', 1],
+    [2, 540, 615, 'Library returns', 'Library', 3],
+    [3, 870, 990, 'Visitor welcome', 'Neighbourhood', 0],
+    [4, 690, 810, 'Wheel workshop', 'Workshop', 1],
+    [0, 630, 720, 'Produce pick-up', 'Food team', 2],
+    [2, 870, 930, 'Reading circle', 'Library', 2],
+    [3, 720, 810, 'Kitchen crew', 'Food team', 3],
+  ],
+};
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const clock = (minute) => Math.floor(minute / 60) + ':' + String(minute % 60).padStart(2, '0');
+const timeSlot = (s) => clock(s[1]) + '–' + clock(s[2]);
+function conflicts(rows, joined, shift) {
+  return joined.some(i => {
+    const other = rows[i];
+    return other && other[0] === shift[0] && other[1] < shift[2] && shift[1] < other[2];
+  });
+}
 const shiftfolk = {
   render(a) {
-    const next = a.view === 'next',
-      joined = a.get('joined' + a.view, []);
-    return side(
-      a,
-      'Neighbourhood rota',
-      `${heading(next ? 'The following week' : 'This week on shift', button('mine', `My shifts (${joined.length})`))}<div class="week-dates"><span>Volunteer schedule</span><b>${next ? '15–19 June' : '08–12 June'}</b></div><div class="shift-week">${shifts.map(([day, at, name, limit, team], i) => `<article><header><span>${day}</span><b>${(next ? 15 : 8) + i}</b></header><div class="shift-card s${i}"><small>${at}</small><h2>${name}</h2><p>${team}</p><small>${limit - (joined.includes(i) ? 1 : 0)} places open</small>${button('join', joined.includes(i) ? 'Leave shift' : 'Join shift', i, joined.includes(i) ? 'solid' : '')}</div></article>`).join('')}</div>`,
-    );
+    const rows = rota[a.view], start = a.view === 'week' ? 8 : 15;
+    const joined = a.get('joined' + a.view, []).filter(i => rows[i]);
+    const cards = weekdays.map((day, index) => {
+      const shifts = rows.map((row,id) => ({row,id})).filter(s => s.row[0] === index).sort((l,r) => l.row[1] - r.row[1]);
+      return `<article class="rota-day"><header><span>${day}</span><b>${start+index}</b></header>${shifts.map(({row,id}) => {
+        const [, , ,name,team,places] = row, mine = joined.includes(id);
+        const clash = !mine && conflicts(rows, joined, row);
+        const state = mine ? 'Your shift' : !places ? 'Full' : clash ? 'Time conflict' : places === 1 ? 'Last place' : places + ' places';
+        return `<section class="rota-shift tone-${['Food team','Green team','Library','Neighbourhood','Workshop'].indexOf(team)} ${mine?'is-mine':''} ${!places?'is-full':''}">
+          <small>${timeSlot(row)}</small><h2>${name}</h2><p>${team}</p><strong>${state}</strong>
+          ${button('join',mine?'Leave shift':clash?'Overlaps yours':!places?'Fully booked':'Join shift',id,'',!mine && (clash || !places)?'disabled':'')}</section>`;
+      }).join('')}</article>`;
+    }).join('');
+    const choices = joined.length ? joined.map(i=>`<li><b>${rows[i][3]}</b> ${weekdays[rows[i][0]]} · ${timeSlot(rows[i])}</li>`).join('') : '<li>Choose a shift above to add it to your rota.</li>';
+    return side(a,'Neighbourhood rota',`<div class="rota-title"><div><p>Volunteer calendar · June</p><h1>${a.view==='week'?'This week on shift':'The following week'}</h1></div>${button('mine',`My shifts (${joined.length})`)}</div><div class="rota-board">${cards}</div><section class="rota-pocket"><h2>Your week</h2><ul>${choices}</ul></section>`);
   },
   actions: {
-    join(a, v) {
-      const l = toggle(a.get('joined' + a.view, []), +v);
-      a.change(
-        'joined' + a.view,
-        l,
-        l.includes(+v) ? 'You joined the shift' : 'You left the shift',
-      );
+    join(a, value) {
+      const id = Number(value), rows = rota[a.view], row = rows[id];
+      const current = a.get('joined'+a.view,[]);
+      if (!row || (!current.includes(id) && (!row[5] || conflicts(rows,current,row)))) return;
+      const next = toggle(current,id);
+      a.change('joined'+a.view,next,next.includes(id)?'Added to your week':'Shift released');
     },
     mine(a) {
-      const l = a.get('joined' + a.view, []);
-      a.modal(
-        'My shifts',
-        l
-          .map(
-            (i) =>
-              `<div class="line-item"><b>${shifts[i][2]}</b>${shifts[i][0]} · ${shifts[i][1]}</div>`,
-          )
-          .join('') || '<p class="empty">Join a shift on the weekly schedule.</p>',
-      );
+      const rows=rota[a.view];
+      const items = a.get('joined'+a.view,[]).filter(i=>rows[i]).map(i=>`<div class="line-item"><b>${rows[i][3]}</b>${weekdays[rows[i][0]]} · ${timeSlot(rows[i])}</div>`);
+      a.modal('My shifts',items.join('') || '<p class="empty">Join a shift on the weekly schedule.</p>');
     },
   },
 };

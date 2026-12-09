@@ -13,10 +13,11 @@ window.DesignActivities=(()=>{
     }
     function catalogueEntries(){
       const format=document.body.dataset.end;
-      if(!s.edition||format==='counter')return cards();
+      const edited=Boolean(document.body.dataset.storyForm);
+      if(!s.edition||(!edited&&format==='counter'))return cards();
       return '<ol class="ed-inventory">'+s.choices.map((o,i)=>{
         let mark='';
-        if(format==='bound')mark=o.image?'<img src="'+asset(o.image)+'" alt="" loading="lazy">':'<span class="inventory-mark">'+String(i+1).padStart(2,'0')+'</span>';
+        if(format==='bound'||format==='counter')mark=o.image&&!edited?'<img src="'+asset(o.image)+'" alt="" loading="lazy">':'<span class="inventory-mark">'+String(i+1).padStart(2,'0')+'</span>';
         return '<li><button type="button" data-entry="'+i+'">'+mark+'<strong>'+e(o.en)+'</strong><small>'+o.facts.map(f=>e(f[1])).join(' · ')+'</small></button></li>';
       }).join('')+'</ol>';
     }
@@ -145,7 +146,7 @@ window.DesignActivities=(()=>{
       if(k==='clean'){const olog=api.get('cleans',{})[o.code];html+=block('Last room report',olog?'<p>'+e(olog.time)+'</p><ul>'+olog.jobs.map(j=>'<li>'+e(j)+'</li>').join('')+'</ul>':'<p>'+e(o.story)+'</p>')}
       if(k==='pet')html+=block('Memory','<form data-memory class="workline"><label>One thing to remember<input name="memory" maxlength="120" required></label><button>Save memory</button></form><p data-memory-text>'+e(api.get('memory',''))+'</p>');
       if(k==='travel')html+=block('Letters from the line','<p>Receive the next travel dispatch.</p><button data-news>Subscribe to letters</button>');
-      if(k==='garden')html+=block('Planting calendar','<ul class="list-data"><li>April <span>Radish · sow outdoors</span></li><li>May <span>Beans · add supports</span></li><li>July <span>Tomato · tie and water</span></li></ul>')+block('From the plot',photoRoll());
+      if(k==='garden')html+=block('Planting calendar','<ul class="list-data"><li>April <span>Radish · sow outdoors</span></li><li>May <span>Beans · add supports</span></li><li>July <span>Tomato · tie and water</span></li></ul>')+(s.edition?block('At the gate','<p>Bring a pencil to the tool shed. Mark the row you worked on the plot register before returning the hand tools.</p>'):block('From the plot',photoRoll()));
       if(k==='roof')html+=block('Repair in motion','<video controls playsinline preload="none" class="film-player" poster="../assets/originals/p21-1.webp" src="../assets/slate-film.mp4"></video>')+block('Services and process','<div class="detail-grid"><article><h4>Survey</h4><p>Measure the roof and record the slate condition.</p></article><article><h4>Repair</h4><p>Relay slate, replace flashing and finish the ridge.</p></article><article><h4>Handover</h4><p>Review the photographs and the agreed scope.</p></article></div>')+block('Project record','<p>18 example repairs · 4 local service areas · 2 inspection stages</p>')+block('Sample homeowner reviews','<p>“The before and after photographs made the repair easy to follow.” — Alex, sample project</p>')+block('Questions','<details><summary>What does the estimate include?</summary><p>A site survey, slate condition notes and an itemised repair scope.</p></details><details><summary>Do you repair flashing?</summary><p>Flashing and ridge details can be included in the survey.</p></details>');
       if(k==='kiln')html+=block('At the kiln','<video class="film-player" controls playsinline preload="none" src="../assets/kiln-film.mp4" poster="../assets/originals/p55b-3.webp"></video>')+block('Market dates','<ul class="list-data"><li>12 June · Truro <span>Market Square</span></li><li>26 June · St Ives <span>Harbour Hall</span></li></ul><button data-wholesale>Wholesale enquiry</button>');
       if(id==='p25')html+=block('Practice','<p>We set timber screens against concrete walls to bring a garden into the rooms of each house.</p>')+block('Studio distinctions','<ol class="distinctions">'+awards.map((p,i)=>'<li>'+e(p)+' · '+(2025-Math.floor(i/3))+'</li>').join('')+'</ol><p class="small-print">Fictional distinctions for this studio concept.</p>');
@@ -155,7 +156,7 @@ window.DesignActivities=(()=>{
       if(id==='p54')html+=block('Showrooms','<div class="detail-grid"><article><h4>Milan</h4><p>Via del Telaio 18, Milano</p></article><article><h4>New York</h4><p>42 Mercer Lane, New York</p></article></div><p class="small-print">Illustrative showroom addresses.</p>');
       if(id==='p47'||id==='p56')html+=block('The old textile mill','<p>The long brick bays once held looms under north-facing windows. Their iron columns now define the apartments. Residents share a planted winter garden and a canal-side courtyard.</p>');
       if(id==='p48')html+=block('Customer stories',s.choices.map(o=>'<article><h4>'+e(o.en)+' operation</h4><p>'+e(o.story)+'</p></article>').join(''));
-      if(k==='reserve'){html+=block('Optical specification',facts(o)+photoRoll());if(s.layout!=='plate')html+=block('Inspect the visor','<div class="model-stage"><div data-detail-model tabindex="0" role="img" aria-label="Rotate the visor"></div><div class="model-tools"><button data-turn="-1" aria-label="Rotate visor left">↶</button><span>Rotate model</span><button data-turn="1" aria-label="Rotate visor right">↷</button></div></div>')}
+      if(k==='reserve'){html+=block('Optical specification',facts(o)+(s.edition?'':photoRoll()));if(s.layout!=='plate')html+=block('Inspect the visor','<div class="model-stage"><div data-detail-model tabindex="0" role="img" aria-label="Rotate the visor"></div><div class="model-tools"><button data-turn="-1" aria-label="Rotate visor left">↶</button><span>Rotate model</span><button data-turn="1" aria-label="Rotate visor right">↷</button></div></div>')}
       if(!html&&!s.edition)html=block('Selected details',facts(o));
       api.detailModel?.destroy();api.detailModel=null;extra.innerHTML=html;commonBind(extra);
       const visor=extra.querySelector('[data-detail-model]');if(visor){api.detailModel=SubjectView.mount(visor,'visor',s);api.detailModel.set(api.i)}

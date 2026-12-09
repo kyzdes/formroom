@@ -19,16 +19,24 @@ def capture(page, url, destination, device, product_depth=None):
     if product_depth:
         depth = round(width * product_depth / 12) if device == "desktop" else SETTINGS["mobile"][2]
         page.set_viewport_size({"width": width, "height": depth if device == "desktop" else SETTINGS["mobile"][1]})
-    page.goto(url, wait_until="load")
-    if product_depth:
-        page.locator('#workspace[data-ready="true"]').wait_for()
-    # Load the actual photographs below the fold without resizing the initial viewport.
-    page.evaluate("""async () => {
-      for (const image of document.images) image.loading = 'eager';
-      await Promise.all([...document.images].filter(i => i.currentSrc || i.src).map(i => i.decode().catch(() => {})));
-      await document.fonts.ready;
-      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-    }""")
+    # A partial stylesheet response can otherwise become a perfectly decodable, unstyled wall tile.
+    for attempt in range(2):
+        page.goto(url, wait_until="load")
+        if product_depth:
+            page.locator('#workspace[data-ready="true"]').wait_for()
+        missing = page.evaluate("""async () => {
+          for (const image of document.images) image.loading = 'eager';
+          const images = [...document.images].filter(i => i.getAttribute('src') || i.currentSrc);
+          await Promise.all(images.map(i => i.decode().catch(() => {})));
+          await document.fonts.ready;
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+          return [...[...document.querySelectorAll('link[rel=stylesheet]')].filter(n => !n.sheet || !n.sheet.cssRules.length).map(n => n.href),
+                  ...images.filter(i => !i.naturalWidth).map(i => i.src)];
+        }""")
+        if not missing:
+            break
+        if attempt:
+            raise ValueError(f"Incomplete gallery capture at {url}: {missing}")
     height = min(depth, page.evaluate("document.documentElement.scrollHeight"))
     if product_depth:
         height = min(height, round(page.locator("#workspace").bounding_box()["height"]))

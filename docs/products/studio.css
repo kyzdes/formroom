@@ -1,0 +1,377 @@
+.auction-head,
+.supper-head,
+.cut-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px var(--edge);
+  border-bottom: 1px solid var(--line);
+}
+.auction-head > b {
+  font: 650 37px/0.95 var(--editorial);
+  letter-spacing: -0.065em;
+}
+.auction-head > span,
+.lot-id,
+.lot-photo figcaption,
+.hammer-price span,
+.auction-demo,
+.auction-bid h2 {
+  font: 12px/1.4 var(--mono);
+}
+.auction-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  min-height: 76svh;
+}
+.lot-photo {
+  position: relative;
+  background: #f5c39b;
+}
+.lot-photo img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.lot-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 12px 20px;
+  background: #f5f0e6;
+  color: #272a30;
+}
+.auction-bid {
+  padding: clamp(25px, 4.5vw, 76px);
+  align-self: center;
+}
+.auction-bid h1 {
+  font: 500 clamp(62px, 8.8vw, 152px)/0.84 var(--editorial);
+  letter-spacing: -0.077em;
+  margin: 23px 0;
+}
+.auction-bid > p {
+  margin: 10px 0;
+}
+.hammer-price {
+  display: grid;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 12px;
+  margin-top: 22px;
+}
+.hammer-price strong {
+  font: 600 clamp(36px, 4vw, 76px)/1 var(--sans);
+  letter-spacing: -0.07em;
+}
+.auction-bid .btn {
+  border-radius: 0;
+}
+.bid-record {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 170px;
+  overflow: auto;
+}
+.bid-record li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px dashed var(--line);
+  padding: 7px 0;
+  font-size: 14px;
+}
+.supper-head > strong {
+  font: 800 31px/1 var(--sans);
+  letter-spacing: -0.065em;
+}
+.supper .view-tabs .btn[aria-pressed='true'] {
+  background: #52253e;
+  color: #ffd5ba;
+}
+.supper-desk {
+  display: grid;
+  gap: 4vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  padding: clamp(24px, 4vw, 66px) var(--edge) 55px;
+  background: #fd9a61;
+}
+.supper-how {
+  padding: 1vw 3vw;
+}
+.supper-how h1 {
+  font: 800 clamp(65px, 9vw, 155px)/0.82 var(--sans);
+  letter-spacing: -0.09em;
+  margin: 22px 0 19px;
+}
+.supper-how > p {
+  max-width: 31ch;
+}
+.supper-totals {
+  margin: 20px 0;
+}
+.supper-totals > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #693b3952;
+}
+.supper-totals b {
+  margin-left: auto;
+}
+.seat {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #4c2840;
+  color: #ffddac;
+}
+.seat-1 {
+  background: #e6e29a;
+  color: #483844;
+}
+.seat-2 {
+  background: #f9d6cb;
+  color: #573747;
+}
+.receipt-paper {
+  background: #fff7dc;
+  color: #37283c;
+  padding: clamp(20px, 3.5vw, 52px);
+  box-shadow: 8px 12px 0 #b9583d;
+  align-self: start;
+  position: relative;
+  font-family: var(--mono);
+}
+.receipt-paper:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background:
+    linear-gradient(135deg, #fff7dc 25%, transparent 25%) -7px 0/14px 14px
+      repeat-x,
+    linear-gradient(225deg, #fff7dc 25%, transparent 25%) -7px 0/14px 14px
+      repeat-x;
+}
+.receipt-paper header {
+  text-align: center;
+  border-bottom: 2px dashed;
+  padding-bottom: 16px;
+}
+.receipt-paper header strong {
+  font: 700 clamp(32px, 4vw, 70px)/1 var(--mono);
+  letter-spacing: -0.085em;
+}
+.meal-row {
+  border-bottom: 1px dashed #8f877d;
+  padding: 9px 0;
+}
+.meal-row > div,
+.meal-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.meal-row label {
+  font-size: 12px;
+}
+.meal-row select {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px dotted;
+  font: inherit;
+  max-width: 100%;
+}
+.meal-total {
+  padding-top: 13px;
+  font-size: 19px;
+}
+.cut-head {
+  background: #292038;
+  color: #f5e4f9;
+}
+.cut-head > b {
+  font: 650 30px/1 var(--cond);
+  letter-spacing: -0.04em;
+}
+.cut-head .view-tabs button {
+  color: inherit;
+  border-color: #bb9fc7;
+}
+.cut-head .view-tabs button[aria-pressed='true'] {
+  background: #d8b1ff;
+  color: #34283c;
+}
+.cut-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  min-height: 79svh;
+}
+.cut-paper {
+  padding: clamp(20px, 4vw, 65px) var(--edge);
+  background: #f7f1e9;
+  color: #342639;
+}
+.cut-paper small,
+.cut-deck > p {
+  font: 12px/1.4 var(--mono);
+}
+.cut-paper h1 {
+  font: 500 clamp(54px, 7vw, 120px)/0.9 var(--editorial);
+  letter-spacing: -0.06em;
+  margin: 18px 0;
+}
+.cut-lines {
+  margin-top: 28px;
+}
+.tape-line {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 34px;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid #a69aa5;
+  background: transparent;
+  text-align: left;
+}
+.tape-line > span {
+  font: 450 clamp(20px, 2.05vw, 34px)/1.13 var(--editorial);
+}
+.tape-line > b {
+  font: 11px var(--mono);
+}
+.tape-line[aria-pressed='false'] > span {
+  color: #786675;
+  text-decoration: line-through;
+}
+.tape-line.is-playing {
+  background: #ead4ff;
+}
+.cut-deck {
+  align-self: stretch;
+  padding: clamp(24px, 4vw, 66px) var(--edge);
+  background: #bc93e5;
+  color: #30213e;
+}
+.cut-spools {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 6%;
+  padding: 15% 6%;
+  background: #34283b;
+  border: 8px solid #a17bbd;
+  border-radius: 8px;
+  margin: 0 0 28px;
+}
+.cut-spools i {
+  width: 43%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #32253b 0 8%, #c9a3e2 9% 16%, transparent 17%),
+    repeating-conic-gradient(
+      from 5deg,
+      #584262 0 38deg,
+      #cba8d8 39deg 95deg,
+      #432f50 96deg 120deg
+    );
+  box-shadow:
+    inset 0 0 0 4px #debce7,
+    0 0 0 5px #564061;
+}
+.cut-time {
+  font: 550 clamp(45px, 7vw, 104px)/1 var(--mono);
+  letter-spacing: -0.09em;
+}
+.cut-strip {
+  display: flex;
+  gap: 3px;
+  margin: 14px 0 20px;
+}
+.cut-strip span {
+  display: block;
+  padding: 6px 0;
+  text-align: center;
+  background: #39253f;
+  color: #f7d5fa;
+  font: 12px var(--mono);
+}
+.cut-strip .out {
+  background: #d0b4e1;
+  color: #553d67;
+  text-decoration: line-through;
+}
+.cut-now {
+  margin-top: 16px;
+  min-height: 2em;
+}
+.cut-deck .btn {
+  margin: 0 3px 6px 0;
+}
+@media (max-width: 720px) {
+  .auction-room,
+  .supper-desk,
+  .cut-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lot-photo {
+    aspect-ratio: 1.3;
+  }
+  .auction-bid {
+    padding: 24px var(--edge);
+  }
+  .supper-how {
+    padding: 0;
+  }
+  .supper-how h1 br {
+    display: none;
+  }
+  .supper-how h1 {
+    font-size: 58px;
+  }
+  .supper-totals {
+    margin: 12px 0;
+  }
+  .supper-desk {
+    gap: 28px;
+  }
+  .cut-deck {
+    padding: 20px var(--edge);
+  }
+  .cut-spools {
+    padding: 5% 15%;
+    max-width: 360px;
+    margin-bottom: 15px;
+  }
+  .auction-head > span {
+    display: none;
+  }
+  .tape-line {
+    grid-template-columns: 45px minmax(0, 1fr) 29px;
+  }
+  .cut-lines {
+    margin-top: 12px;
+  }
+  .auction-room,
+  .supper-desk,
+  .cut-desk {
+    min-height: 0;
+  }
+}

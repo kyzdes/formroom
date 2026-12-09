@@ -195,70 +195,70 @@ const trails = {
     ],
   },
 };
-function terrain(c, w, h, t) {
-  c.fillStyle = '#d9ddbc';
-  c.fillRect(0, 0, w, h);
-  for (let ring = 1; ring < 29; ring++) {
-    c.beginPath();
-    for (let i = 0; i <= 160; i++) {
-      const angle = (i * Math.PI) / 80;
-      const r =
-        (ring / 29) * (0.87 + 0.13 * Math.sin(angle * 3 + 0.4) + 0.09 * Math.cos(angle * 5));
-      const x = w * (0.57 + Math.cos(angle) * r),
-        y = h * (0.5 + Math.sin(angle) * r * 1.35);
-      i ? c.lineTo(x, y) : c.moveTo(x, y);
+function terrain(c, w, h, trail, stops) {
+  c.fillStyle = '#e9e6c9'; c.fillRect(0, 0, w, h);
+  const hill = (x,y) => 0.6*Math.sin(x*6.5+y*2.8)+0.45*Math.sin(y*8-x*2)+0.19*Math.cos(x*12+y*3);
+  // Linear crossings trace contours of one continuous terrain surface.
+  const step=9;
+  for(let y=0;y<h;y+=step) for(let x=0;x<w;x+=step) {
+    const corners=[[x,y],[x+step,y],[x+step,y+step],[x,y+step]];
+    const heights=corners.map(([a,b])=>hill(a/w,b/h));
+    for(let band=Math.ceil(Math.min(...heights)*11);band<=Math.floor(Math.max(...heights)*11);band++){
+      const level=band/11, cross=[];
+      for(let j=0;j<4;j++){
+        const k=(j+1)%4;
+        if((heights[j]<level)===(heights[k]<level)) continue;
+        const f=(level-heights[j])/(heights[k]-heights[j]);
+        cross.push([corners[j][0]+(corners[k][0]-corners[j][0])*f,corners[j][1]+(corners[k][1]-corners[j][1])*f]);
+      }
+      c.strokeStyle=band%4===0?'#919273':'#b6b59b'; c.lineWidth=band%4===0?1.25:.65;
+      c.beginPath();for(let n=1;n<cross.length;n+=2){c.moveTo(...cross[n-1]);c.lineTo(...cross[n]);}c.stroke();
     }
-    c.strokeStyle = ring % 5 === 0 ? '#768b6e' : '#a5b299';
-    c.lineWidth = ring % 5 === 0 ? 1.3 : 0.7;
-    c.stroke();
   }
-  c.beginPath();
-  t.xy.forEach(([x, y], i) => (i ? c.lineTo(x * w, y * h) : c.moveTo(x * w, y * h)));
-  c.strokeStyle = '#a93c25';
-  c.lineWidth = 4;
-  c.stroke();
-  t.xy.forEach(([x, y], i) => {
-    c.beginPath();
-    c.arc(x * w, y * h, 8, 0, Math.PI * 2);
-    c.fillStyle = '#f7edcf';
-    c.fill();
-    c.strokeStyle = '#803827';
-    c.lineWidth = 2;
-    c.stroke();
-    c.fillStyle = '#493327';
-    c.font = '10px monospace';
-    c.fillText(String(i + 1), x * w - 3, y * h + 3);
+  c.fillStyle='#b5d4c8';c.strokeStyle='#638c83';c.lineWidth=1.2;c.beginPath();
+  if(trail===trails.lake){c.ellipse(w*.47,h*.55,w*.19,h*.105,-.33,0,Math.PI*2);c.fill();c.stroke();}
+  else {c.moveTo(-10,h*.47);c.bezierCurveTo(w*.38,h*.2,w*.47,h,w*1.02,h*.79);c.strokeStyle='#a1c5bb';c.lineWidth=5;c.stroke();}
+  c.strokeStyle='#b34424';c.lineWidth=3.5;c.lineJoin='round';c.lineCap='round';c.beginPath();
+  trail.xy.forEach(([x,y],i)=>{
+    if(!i){c.moveTo(x*w,y*h);return;}
+    const [px,py]=trail.xy[i-1];
+    c.lineTo((px*.65+x*.35)*w,(py*.55+y*.45)*h-11);
+    c.lineTo((px*.38+x*.62)*w,(py*.35+y*.65)*h+8);
+    c.lineTo(x*w,y*h);
+  });c.stroke();
+  trail.xy.forEach(([x,y],i)=>{
+    const active=stops.includes(i);
+    c.fillStyle=active?'#214c3e':'#f8f1d8';c.strokeStyle=active?'#f9f4df':'#87553d';c.lineWidth=2;
+    c.beginPath();c.arc(x*w,y*h,active?10:6,0,Math.PI*2);c.fill();c.stroke();
+    if(active){c.fillStyle='#fffdf2';c.textAlign='center';c.font='bold 10px monospace';c.fillText(i+1,x*w,y*h+3);}
+    c.textAlign=x>.63?'right':'left';c.font='600 '+(w<480?11:14)+'px sans-serif';
+    const lx=x*w+(x>.63?-9:9), ly=y*h-13;
+    c.lineWidth=4;c.strokeStyle='#f2efd6';c.strokeText(trail.places[i],lx,ly);c.fillStyle=active?'#1d4536':'#5e5d4c';c.fillText(trail.places[i],lx,ly);
   });
+  c.textAlign='left';
+  c.fillStyle='#3d6257';c.font='italic '+(w<480?13:18)+'px Georgia';c.fillText(trail===trails.lake?'Alder Water':'Copper Burn',w*.38,h*.87);
 }
+const trailDetails = {
+  ridge: {scale:'500 m', elevations:[240,548,612,492], km:[0,2.2,4.9,8.4], agency:'West Range', notes:'Open fell, a stony saddle and a final shelf above Copper Burn.'},
+  lake: {scale:'300 m', elevations:[94,164,108,132], km:[0,1.3,3.6,5.7], agency:'Water District', notes:'An easy lakeside traverse through alder woods, returning along the low shore.'},
+};
 const ridgebook = {
   render(a) {
-    const t = trails[a.view],
-      stops = a.get('stops' + a.view, [0, 3]);
-    return `${bar(a)}<div class="atlas-layout"><section class="atlas-map"><canvas class="canvas terrain" role="img" aria-label="Contour map of ${t.name} with four numbered stops"></canvas><p class="map-key">Route study · ${t.distance}</p></section><aside><h1>${t.name}</h1><p class="meta">${t.distance} / ${t.height} ascent</p><h2>Itinerary stops</h2>${t.places.map((n, i) => `<label class="stop"><input type="checkbox" data-field="stop" data-i="${i}" ${stops.includes(i) ? 'checked' : ''}><span>${i + 1}. ${n}</span></label>`).join('')}${button('save', 'Download itinerary', '', 'solid', stops.length ? '' : 'disabled')}</aside></div>`;
+    const t=trails[a.view], d=trailDetails[a.view], stops=a.get('stops'+a.view,[0,3]);
+    return `${bar(a)}<div class="atlas-layout"><section class="atlas-map"><canvas class="canvas terrain" role="img" aria-label="${t.name}. Selected stops: ${t.places.filter((_,i)=>stops.includes(i)).join(', ')||'none'}"></canvas><div class="trail-north" aria-hidden="true">↑ N</div><p class="map-key">${d.agency} <span>⊢ ${d.scale} ⊣</span></p></section><aside><p class="meta">Field map / ${d.agency}</p><h1>${t.name}</h1><p class="trail-note">${d.notes}</p><p class="meta">${t.distance} · ${t.height} ascent</p><h2>Itinerary stops</h2>${t.places.map((n,i)=>`<label class="stop"><input type="checkbox" data-field="stop" data-i="${i}" ${stops.includes(i)?'checked':''}><span>${n}</span><small>${d.km[i]} km</small></label>`).join('')}<p class="trail-count">${stops.length} of ${t.places.length} stops in your notes</p>${button('save','Download itinerary','','solid',stops.length?'':'disabled')}</aside></div>`;
   },
-  after(a) {
-    canvasWatch(a, '.terrain', (c, w, h) => terrain(c, w, h, trails[a.view]));
-  },
+  after(a) {canvasWatch(a,'.terrain',(c,w,h)=>terrain(c,w,h,trails[a.view],a.get('stops'+a.view,[0,3])));},
   change: {
-    stop(a, el) {
-      a.change(
-        'stops' + a.view,
-        toggle(a.get('stops' + a.view, [0, 3]), +el.dataset.i),
-        'Itinerary updated',
-      );
+    stop(a,el) {
+      const i=Number(el.dataset.i);
+      a.change('stops'+a.view,toggle(a.get('stops'+a.view,[0,3]),i),'Itinerary updated');
+      a.root.querySelector(`[data-field="stop"][data-i="${i}"]`)?.focus({preventScroll:true});
     },
   },
   actions: {
     save(a) {
-      const t = trails[a.view];
-      download(
-        'ridgebook-itinerary.txt',
-        [
-          t.name,
-          t.distance + ' / ' + t.height + ' ascent',
-          ...t.places.filter((_, i) => a.get('stops' + a.view, [0, 3]).includes(i)),
-        ].join('\n'),
-      );
+      const t=trails[a.view],d=trailDetails[a.view],stops=a.get('stops'+a.view,[0,3]);
+      download('ridgebook-itinerary.txt',[t.name,t.distance+' / '+t.height+' ascent',...t.places.flatMap((p,i)=>stops.includes(i)?[p+' · '+d.km[i]+' km · '+d.elevations[i]+' m']:[])].join('\n'));
     },
   },
 };

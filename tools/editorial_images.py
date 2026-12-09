@@ -14,8 +14,8 @@ def update_images(series, source):
                 "Lemon roast chicken · Serves four", "Carving the roast at the table"
             )
         if series == "luma":
-            return markup.replace("../assets/luma-studio.webp", "../assets/editorial/book-detail.webp").replace(
-                "../assets/luma-amber.webp", "../assets/editorial/book-detail.webp"
+            return markup.replace("../assets/luma-studio.webp", "../assets/editorial/read-cool.webp").replace(
+                "../assets/luma-amber.webp", "../assets/editorial/read-amber.webp"
             )
         changes = [
             ("glass-caustic", "Facet Glass · Refraction", "Amber glass · Caustic study"),

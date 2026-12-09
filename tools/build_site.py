@@ -281,6 +281,15 @@ def sync_examples(items):
                 f'<link data-wall-edition rel="stylesheet" href="../{css}?v={asset_version(css)}">'
             )
             updated = updated.replace("</head>", link + "</head>", 1)
+        if item.get("format") != "product":
+            shared = "room/editions/chapters.css"
+            updated = re.sub(r"<link data-editorial-style[^>]+>", "", updated)
+            link = f'<link data-editorial-style rel="stylesheet" href="../{shared}?v={asset_version(shared)}">'
+            updated = updated.replace("</head>", link + "</head>", 1)
+            for script in ("activities", "editions", "landings", "widgets"):
+                relative = f"assets/{script}.js"
+                updated = re.sub(rf'src="\.\./{re.escape(relative)}(?:\?[^"]*)?"',
+                                 f'src="../{relative}?v={asset_version(relative)}"', updated)
         if previous != updated:
             page.write_text(updated, encoding="utf-8")
 

@@ -148,7 +148,10 @@ class ProductWorkspaces(GalleryBrowser):
                 act("grade", "known")
                 self.assertIn("1 of 6 learned", p.locator(".phrase-ledger").inner_text())
             elif series == "ridgebook":
+                before = p.locator(".terrain").evaluate("c => c.toDataURL()")
                 p.locator("[data-field=stop]").nth(1).check()
+                self.assertIn("High saddle", p.locator(".terrain").get_attribute("aria-label"))
+                self.assertNotEqual(before, p.locator(".terrain").evaluate("c => c.toDataURL()"))
                 self.assertIn(b"High saddle", self.download("save", ".txt"))
             elif series == "smallhours":
                 act("new")
@@ -211,14 +214,24 @@ class ProductWorkspaces(GalleryBrowser):
                 self.assertIn("Squash", p.locator('[data-do=plant][data-val="2"]').get_attribute("aria-label"))
             elif series == "shiftfolk":
                 act("join", 0)
+                self.assertTrue(p.locator('[data-do=join][data-val="5"]').is_disabled())
+                self.assertTrue(p.locator('[data-do=join][data-val="6"]').is_disabled())
                 act("mine")
                 self.assertIn("Food pantry", p.locator("dialog").inner_text())
+                act("close")
+                act("view", "next")
+                self.assertIn("Pantry handover", p.locator(".rota-board").inner_text())
             elif series == "matinee":
                 act("vote", "green-beacon")
                 self.assertIn("Your vote", p.locator('[data-do=vote][data-val=green-beacon]').inner_text())
                 act("play", "green-beacon")
                 p.wait_for_function("document.querySelector('video')?.currentTime > 0")
             elif series == "spoke":
+                before = p.locator(".wheel").evaluate("c => c.toDataURL()")
+                act("part", 1)
+                self.assertNotEqual(before, p.locator(".wheel").evaluate("c => c.toDataURL()"))
+                act("service", 1)
+                self.assertIn("0 km since service", p.locator('[data-do=part][data-val="1"]').inner_text())
                 act("ride")
                 self.submit("ride", km="25")
                 self.assertIn("1,265", p.locator("#workspace").inner_text())
@@ -231,6 +244,30 @@ class ProductWorkspaces(GalleryBrowser):
                 self.submit("goal", goal="45")
                 self.assertIn("4:30", p.locator(".race-poster h1").inner_text())
                 self.assertIn(b"45:00", self.download("export", ".csv"))
+            elif series == "lotline":
+                act("condition")
+                self.assertIn("flip mechanism", p.locator("dialog").inner_text())
+                act("close")
+                act("offer")
+                self.submit("bid", amount="180")
+                self.assertIn("£180", p.locator(".bid-record").inner_text())
+                act("view", "fan")
+                self.assertEqual(p.locator(".hammer-price strong").inner_text(), "£220")
+            elif series == "supper":
+                p.locator('[data-field=payer]').first.select_option("0")
+                bill = self.download("slip", ".txt").decode()
+                self.assertIn("Charred peppers / £12.00 / Rae", bill)
+                self.assertIn("Total £59.00", bill)
+                shares = p.locator(".supper-totals b").all_text_contents()
+                self.assertEqual(sum(int(s[1:].replace(".", "")) for s in shares), 5900)
+            elif series == "roughcut":
+                act("keepLine", 1)
+                act("audition")
+                p.locator(".tape-line.is-playing").first.wait_for()
+                act("audition")
+                captions = self.download("captions", ".vtt").decode()
+                self.assertNotIn("bell rings", captions)
+                self.assertIn("00:00:01.867 --> 00:00:04.307", captions)
             else:
                 self.fail(f"Missing product workflow for {series}")
 

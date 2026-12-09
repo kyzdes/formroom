@@ -8,7 +8,7 @@
       "name": "formroom",
       "source": "./plugins/formroom",
       "description": "Ракурс (Rakurs). Art direction for landing pages and product workspaces with interactive client review.",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ],
   "metadata": {

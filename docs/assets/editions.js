@@ -50,8 +50,9 @@
     }
     if (b.hasAttribute('data-ed-zoom') && box) {
       const img = q('img',b), full = q('img',box);
-      full.src = img.currentSrc || img.src; full.alt = img.alt;
-      q('[data-ed-caption]',box).textContent = img.alt;
+      full.src = img?.currentSrc || img?.src || b.dataset.edImage;
+      full.alt = img?.alt || b.dataset.edAlt || '';
+      q('[data-ed-caption]',box).textContent = full.alt;
       box.showModal();
     }
     if (b.hasAttribute('data-ed-close')) box?.close();

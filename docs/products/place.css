@@ -539,3 +539,8 @@
     height: 180px;
   }
 }
+.ridgebook .atlas-map{position:relative;background:#e9e6c9}.ridgebook .terrain{height:clamp(340px,50vw,700px)}
+.ridgebook .map-key{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;color:#193b30;background:#f4f1d8}
+.trail-north{position:absolute;top:12px;right:14px;font:700 15px var(--mono);color:#26483a;background:#f4f1d8;padding:5px}
+.trail-note{max-width:32ch}.trail-count,.ridgebook .stop small{font:12px var(--mono)}.ridgebook .stop small{margin-left:auto}.ridgebook .stop:has(:checked){color:#21573d;font-weight:650}
+@media(max-width:680px){.ridgebook .terrain{height:325px}}
